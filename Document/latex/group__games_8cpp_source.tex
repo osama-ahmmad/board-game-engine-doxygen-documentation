@@ -1,0 +1,574 @@
+\doxysection{group\+\_\+games.\+cpp}
+\hypertarget{group__games_8cpp_source}{}\label{group__games_8cpp_source}\index{src/group\_games.cpp@{src/group\_games.cpp}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#}\textcolor{comment}{/***************************************}}
+\DoxyCodeLine{00002\ \textcolor{comment}{\#\ *\ @file\ group\_games.cpp}}
+\DoxyCodeLine{00003\ \textcolor{comment}{\#\ *\ @brief\ Implementations\ for\ Numerical,\ Infinity,\ Obstacles\ and\ related\ game\ logic.}}
+\DoxyCodeLine{00004\ \textcolor{comment}{\#\ *}}
+\DoxyCodeLine{00005\ \textcolor{comment}{\#\ *\ Contains\ the\ function\ definitions\ for\ classes\ declared\ in\ \`{}group\_games.h`.}}
+\DoxyCodeLine{00006\ \textcolor{comment}{\#\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ \textcolor{comment}{//-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ IMPLEMENTATION}}
+\DoxyCodeLine{00009\ }
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ "{}../include/group\_games.h"{}}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ <algorithm>}}
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#include\ <cctype>}}
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#include\ <iomanip>}}
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#include\ <iostream>}}
+\DoxyCodeLine{00015\ }
+\DoxyCodeLine{00016\ \textcolor{keyword}{using\ namespace\ }std;}
+\DoxyCodeLine{00017\ }
+\DoxyCodeLine{00018\ \textcolor{comment}{//-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ Numerical\_Board\ Implementation}}
+\DoxyCodeLine{00019\ }
+\DoxyCodeLine{00020\ \mbox{\hyperlink{class_numerical___board_a4fb0e1b6e368c8b6a591fb1d95b19077}{Numerical\_Board::Numerical\_Board}}()\ :\ \mbox{\hyperlink{class_board_ae5dfded241ee3644196e2f6074d1d0b1}{Board}}<int>(3,\ 3)\ \{}
+\DoxyCodeLine{00021\ \ \ \ \ \textcolor{comment}{//\ Initialize\ all\ cells\ with\ blank\_symbol}}
+\DoxyCodeLine{00022\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\&\ row\ :\ \mbox{\hyperlink{class_board_af00c1fc363eb640ca276b8a572040040}{board}})}
+\DoxyCodeLine{00023\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\&\ cell\ :\ row)}
+\DoxyCodeLine{00024\ \ \ \ \ \ \ \ \ \ \ \ \ cell\ =\ blank\_symbol;}
+\DoxyCodeLine{00025\ }
+\DoxyCodeLine{00026\ \ \ \ \ \textcolor{comment}{//\ Initialize\ used\_numbers\ array}}
+\DoxyCodeLine{00027\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ i\ =\ 0;\ i\ <\ 10;\ i++)}
+\DoxyCodeLine{00028\ \ \ \ \ \ \ \ \ used\_numbers[i]\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00029\ \}}
+\DoxyCodeLine{00030\ }
+\DoxyCodeLine{00031\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_numerical___board_a28020ed5677f1a6b77589f0322b02669}{Numerical\_Board::update\_board}}(\mbox{\hyperlink{class_move}{Move<int>}}*\ move)\ \{}
+\DoxyCodeLine{00032\ \ \ \ \ \textcolor{keywordtype}{int}\ x\ \ \ \ \ \ =\ move-\/>\mbox{\hyperlink{class_move_a9d4f543a81e361f872d37bcfb64d5b55}{get\_x}}();}
+\DoxyCodeLine{00033\ \ \ \ \ \textcolor{keywordtype}{int}\ y\ \ \ \ \ \ =\ move-\/>\mbox{\hyperlink{class_move_a96469802a55c9083a1e93c7edec8a00c}{get\_y}}();}
+\DoxyCodeLine{00034\ \ \ \ \ \textcolor{keywordtype}{int}\ number\ =\ move-\/>\mbox{\hyperlink{class_move_a595bf740852c05a1cb425ef2640fd4ff}{get\_symbol}}();}
+\DoxyCodeLine{00035\ }
+\DoxyCodeLine{00036\ \ \ \ \ \textcolor{keywordflow}{if}\ (x\ <\ 0\ ||\ x\ >=\ 3\ ||\ y\ <\ 0\ ||\ y\ >=\ 3)}
+\DoxyCodeLine{00037\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00038\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{class_board_af00c1fc363eb640ca276b8a572040040}{board}}[x][y]\ !=\ blank\_symbol)}
+\DoxyCodeLine{00039\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00040\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{class_numerical___board_af53cf7c90a0b5cb01fae31f73c477ed8}{is\_number\_used}}(number))}
+\DoxyCodeLine{00041\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00042\ }
+\DoxyCodeLine{00043\ \ \ \ \ \mbox{\hyperlink{class_board_af00c1fc363eb640ca276b8a572040040}{board}}[x][y]\ \ \ \ \ \ \ \ \ \ =\ number;}
+\DoxyCodeLine{00044\ \ \ \ \ used\_numbers[number]\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00045\ \ \ \ \ \mbox{\hyperlink{class_board_a5952baefabced65fecec333de638408d}{n\_moves}}++;}
+\DoxyCodeLine{00046\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00047\ \}}
+\DoxyCodeLine{00048\ }
+\DoxyCodeLine{00049\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_numerical___board_aae10be94151c42e6f3cb9ab8fe45616e}{Numerical\_Board::is\_win}}(\mbox{\hyperlink{class_player}{Player<int>}}*\ player)\ \{}
+\DoxyCodeLine{00050\ \ \ \ \ \textcolor{keyword}{auto}\ check\_line\_sum\ =\ [](\textcolor{keywordtype}{int}\ a,\ \textcolor{keywordtype}{int}\ b,\ \textcolor{keywordtype}{int}\ c)\ \{}
+\DoxyCodeLine{00051\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ (a\ +\ b\ +\ c\ ==\ 15)\ \&\&\ (a\ !=\ 0)\ \&\&\ (b\ !=\ 0)\ \&\&\ (c\ !=\ 0);}
+\DoxyCodeLine{00052\ \ \ \ \ \};}
+\DoxyCodeLine{00053\ }
+\DoxyCodeLine{00054\ \ \ \ \ \textcolor{comment}{//\ Check\ rows}}
+\DoxyCodeLine{00055\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ i\ =\ 0;\ i\ <\ 3;\ i++)\ \{}
+\DoxyCodeLine{00056\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (check\_line\_sum(\mbox{\hyperlink{class_board_af00c1fc363eb640ca276b8a572040040}{board}}[i][0],\ \mbox{\hyperlink{class_board_af00c1fc363eb640ca276b8a572040040}{board}}[i][1],\ \mbox{\hyperlink{class_board_af00c1fc363eb640ca276b8a572040040}{board}}[i][2]))}
+\DoxyCodeLine{00057\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00058\ \ \ \ \ \}}
+\DoxyCodeLine{00059\ }
+\DoxyCodeLine{00060\ \ \ \ \ \textcolor{comment}{//\ Check\ columns}}
+\DoxyCodeLine{00061\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ i\ =\ 0;\ i\ <\ 3;\ i++)\ \{}
+\DoxyCodeLine{00062\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (check\_line\_sum(\mbox{\hyperlink{class_board_af00c1fc363eb640ca276b8a572040040}{board}}[0][i],\ \mbox{\hyperlink{class_board_af00c1fc363eb640ca276b8a572040040}{board}}[1][i],\ \mbox{\hyperlink{class_board_af00c1fc363eb640ca276b8a572040040}{board}}[2][i]))}
+\DoxyCodeLine{00063\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00064\ \ \ \ \ \}}
+\DoxyCodeLine{00065\ }
+\DoxyCodeLine{00066\ \ \ \ \ \textcolor{comment}{//\ Check\ diagonals}}
+\DoxyCodeLine{00067\ \ \ \ \ \textcolor{keywordflow}{if}\ (check\_line\_sum(\mbox{\hyperlink{class_board_af00c1fc363eb640ca276b8a572040040}{board}}[0][0],\ \mbox{\hyperlink{class_board_af00c1fc363eb640ca276b8a572040040}{board}}[1][1],\ \mbox{\hyperlink{class_board_af00c1fc363eb640ca276b8a572040040}{board}}[2][2])\ ||}
+\DoxyCodeLine{00068\ \ \ \ \ \ \ \ \ check\_line\_sum(\mbox{\hyperlink{class_board_af00c1fc363eb640ca276b8a572040040}{board}}[0][2],\ \mbox{\hyperlink{class_board_af00c1fc363eb640ca276b8a572040040}{board}}[1][1],\ \mbox{\hyperlink{class_board_af00c1fc363eb640ca276b8a572040040}{board}}[2][0]))}
+\DoxyCodeLine{00069\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00070\ }
+\DoxyCodeLine{00071\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00072\ \}}
+\DoxyCodeLine{00073\ }
+\DoxyCodeLine{00074\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_numerical___board_aeed87eaf1055fefff316d33e32959eab}{Numerical\_Board::is\_draw}}(\mbox{\hyperlink{class_player}{Player<int>}}*\ player)\ \{\ \textcolor{keywordflow}{return}\ (\mbox{\hyperlink{class_board_a5952baefabced65fecec333de638408d}{n\_moves}}\ ==\ 9\ \&\&\ !\mbox{\hyperlink{class_numerical___board_aae10be94151c42e6f3cb9ab8fe45616e}{is\_win}}(player));\ \}}
+\DoxyCodeLine{00075\ }
+\DoxyCodeLine{00076\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_numerical___board_af99571b4b13a158516702a9f1ab2bba9}{Numerical\_Board::game\_is\_over}}(\mbox{\hyperlink{class_player}{Player<int>}}*\ player)\ \{}
+\DoxyCodeLine{00077\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_numerical___board_aae10be94151c42e6f3cb9ab8fe45616e}{is\_win}}(player)\ ||\ \mbox{\hyperlink{class_numerical___board_aeed87eaf1055fefff316d33e32959eab}{is\_draw}}(player);}
+\DoxyCodeLine{00078\ \}}
+\DoxyCodeLine{00079\ }
+\DoxyCodeLine{00080\ \textcolor{keywordtype}{bool}\ Numerical\_Board::is\_valid\_number(\textcolor{keywordtype}{int}\ number,\ \textcolor{keywordtype}{int}\ player\_symbol)\ \{}
+\DoxyCodeLine{00081\ \ \ \ \ \textcolor{keywordflow}{if}\ (number\ <\ 1\ ||\ number\ >\ 9)}
+\DoxyCodeLine{00082\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00083\ }
+\DoxyCodeLine{00084\ \ \ \ \ \textcolor{keywordflow}{if}\ (player\_symbol\ ==\ 1)\ \{\ \ \ \ \ \textcolor{comment}{//\ Player\ 1\ -\/\ odd\ numbers}}
+\DoxyCodeLine{00085\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ (number\ \%\ 2\ ==\ 1);\ \textcolor{comment}{//\ 1,3,5,7,9}}
+\DoxyCodeLine{00086\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Player\ 2\ -\/\ even\ numbers}}
+\DoxyCodeLine{00087\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ (number\ \%\ 2\ ==\ 0);\ \textcolor{comment}{//\ 2,4,6,8}}
+\DoxyCodeLine{00088\ \ \ \ \ \}}
+\DoxyCodeLine{00089\ \}}
+\DoxyCodeLine{00090\ }
+\DoxyCodeLine{00091\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_numerical___board_af53cf7c90a0b5cb01fae31f73c477ed8}{Numerical\_Board::is\_number\_used}}(\textcolor{keywordtype}{int}\ number)\ \{}
+\DoxyCodeLine{00092\ \ \ \ \ \textcolor{keywordflow}{if}\ (number\ <\ 1\ ||\ number\ >\ 9)}
+\DoxyCodeLine{00093\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00094\ \ \ \ \ \textcolor{keywordflow}{return}\ used\_numbers[number];}
+\DoxyCodeLine{00095\ \}}
+\DoxyCodeLine{00096\ }
+\DoxyCodeLine{00097\ \textcolor{comment}{//-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ Numerical\_UI\ Implementation}}
+\DoxyCodeLine{00098\ }
+\DoxyCodeLine{00099\ \mbox{\hyperlink{class_numerical___u_i_a2df77448a71627dbeb30f4c1694e5b2d}{Numerical\_UI::Numerical\_UI}}()\ :\ \mbox{\hyperlink{class_u_i_ae50eed41905ca2f8dc103d9bef427fe6}{UI}}<int>(\textcolor{stringliteral}{"{}Welcome\ to\ FCAI\ Numerical\ Tic-\/Tac-\/Toe\ Game"{}},\ 3)\ \{\}}
+\DoxyCodeLine{00100\ }
+\DoxyCodeLine{00101\ \mbox{\hyperlink{class_player}{Player<int>}}*\ \mbox{\hyperlink{class_numerical___u_i_a877118eca08b1864619094bdf9dd4ec2}{Numerical\_UI::create\_player}}(\textcolor{keywordtype}{string}\&\ name,\ \textcolor{keywordtype}{int}\ symbol,\ \mbox{\hyperlink{_board_game___classes_8h_abe590f3c9109f404f003d5d7e4f0fccf}{PlayerType}}\ type)\ \{}
+\DoxyCodeLine{00102\ \ \ \ \ \textcolor{comment}{//\ Create\ player\ based\ on\ type}}
+\DoxyCodeLine{00103\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}Creating\ "{}}\ <<\ (type\ ==\ \mbox{\hyperlink{_board_game___classes_8h_abe590f3c9109f404f003d5d7e4f0fccfaa36c6719f4d3207d858cf956ef1e93b6}{PlayerType::HUMAN}}\ ?\ \textcolor{stringliteral}{"{}human"{}}\ :\ \textcolor{stringliteral}{"{}computer"{}})\ <<\ \textcolor{stringliteral}{"{}\ player:\ "{}}\ <<\ name}
+\DoxyCodeLine{00104\ \ \ \ \ \ \ \ \ \ <<\ \textcolor{stringliteral}{"{}\ ("{}}\ <<\ symbol\ <<\ \textcolor{stringliteral}{"{})\(\backslash\)n"{}};}
+\DoxyCodeLine{00105\ }
+\DoxyCodeLine{00106\ \ \ \ \ \textcolor{comment}{//\ Assign\ numbers\ based\ on\ player\ symbol\ (1\ for\ odd,\ 2\ for\ even)}}
+\DoxyCodeLine{00107\ \ \ \ \ vector<int>\ numbers;}
+\DoxyCodeLine{00108\ \ \ \ \ \textcolor{keywordflow}{if}\ (symbol\ ==\ 1)\ \{}
+\DoxyCodeLine{00109\ \ \ \ \ \ \ \ \ numbers\ =\ \{1,\ 3,\ 5,\ 7,\ 9\};\ \textcolor{comment}{//\ Odd\ numbers}}
+\DoxyCodeLine{00110\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{00111\ \ \ \ \ \ \ \ \ numbers\ =\ \{2,\ 4,\ 6,\ 8\};\ \textcolor{comment}{//\ Even\ numbers}}
+\DoxyCodeLine{00112\ \ \ \ \ \}}
+\DoxyCodeLine{00113\ }
+\DoxyCodeLine{00114\ \ \ \ \ player\_numbers[name]\ =\ numbers;}
+\DoxyCodeLine{00115\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{new}\ \mbox{\hyperlink{class_player}{Player<int>}}(name,\ symbol,\ type);}
+\DoxyCodeLine{00116\ \}}
+\DoxyCodeLine{00117\ }
+\DoxyCodeLine{00118\ \mbox{\hyperlink{class_move}{Move<int>}}*\ \mbox{\hyperlink{class_numerical___u_i_a29f2b736f05100b3204ba5289bc01625}{Numerical\_UI::get\_move}}(\mbox{\hyperlink{class_player}{Player<int>}}*\ player)\ \{}
+\DoxyCodeLine{00119\ \ \ \ \ \textcolor{keywordtype}{int}\ \ \ \ \ \ \ \ \ \ x,\ y,\ num;}
+\DoxyCodeLine{00120\ \ \ \ \ \textcolor{keywordtype}{string}\ \ \ \ \ \ \ player\_name\ \ \ \ =\ player-\/>\mbox{\hyperlink{class_player_aed2af19790ba73190e3ebeea589518e1}{get\_name}}();}
+\DoxyCodeLine{00121\ \ \ \ \ vector<int>\&\ available\_nums\ =\ player\_numbers[player\_name];}
+\DoxyCodeLine{00122\ }
+\DoxyCodeLine{00123\ \ \ \ \ \textcolor{keywordtype}{int}\ rows\ =\ 3,\ cols\ =\ 3;}
+\DoxyCodeLine{00124\ \ \ \ \ \textcolor{keywordflow}{if}\ (player-\/>\mbox{\hyperlink{class_player_a508617eddfae8915d098102d480fc888}{get\_board\_ptr}}())\ \{}
+\DoxyCodeLine{00125\ \ \ \ \ \ \ \ \ rows\ =\ player-\/>\mbox{\hyperlink{class_player_a508617eddfae8915d098102d480fc888}{get\_board\_ptr}}()-\/>get\_rows();}
+\DoxyCodeLine{00126\ \ \ \ \ \ \ \ \ cols\ =\ player-\/>\mbox{\hyperlink{class_player_a508617eddfae8915d098102d480fc888}{get\_board\_ptr}}()-\/>get\_columns();}
+\DoxyCodeLine{00127\ \ \ \ \ \}}
+\DoxyCodeLine{00128\ }
+\DoxyCodeLine{00129\ \ \ \ \ \textcolor{keywordflow}{if}\ (player-\/>\mbox{\hyperlink{class_player_a2df3bd299bf7aecfa2275ec6902a60f8}{get\_type}}()\ ==\ \mbox{\hyperlink{_board_game___classes_8h_abe590f3c9109f404f003d5d7e4f0fccfaa36c6719f4d3207d858cf956ef1e93b6}{PlayerType::HUMAN}})\ \{}
+\DoxyCodeLine{00130\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{while}\ (\textcolor{keyword}{true})\ \{\ \textcolor{comment}{//\ Keep\ asking\ until\ valid\ move}}
+\DoxyCodeLine{00131\ \ \ \ \ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)n"{}}\ <<\ player\_name\ <<\ \textcolor{stringliteral}{"{}'s\ available\ numbers:\ "{}};}
+\DoxyCodeLine{00132\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ n\ :\ available\_nums)}
+\DoxyCodeLine{00133\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ cout\ <<\ n\ <<\ \textcolor{stringliteral}{"{}\ "{}};}
+\DoxyCodeLine{00134\ \ \ \ \ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)nEnter\ your\ move\ (x\ y\ number):\ "{}};}
+\DoxyCodeLine{00135\ \ \ \ \ \ \ \ \ \ \ \ \ cin\ >>\ x\ >>\ y\ >>\ num;}
+\DoxyCodeLine{00136\ }
+\DoxyCodeLine{00137\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Check\ number\ availability}}
+\DoxyCodeLine{00138\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ it\ =\ find(available\_nums.begin(),\ available\_nums.end(),\ num);}
+\DoxyCodeLine{00139\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (it\ ==\ available\_nums.end())\ \{}
+\DoxyCodeLine{00140\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}Invalid\ number!\ Try\ again.\(\backslash\)n"{}};}
+\DoxyCodeLine{00141\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{continue};}
+\DoxyCodeLine{00142\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00143\ }
+\DoxyCodeLine{00144\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Check\ board\ bounds}}
+\DoxyCodeLine{00145\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (x\ <\ 0\ ||\ x\ >=\ rows\ ||\ y\ <\ 0\ ||\ y\ >=\ cols)\ \{}
+\DoxyCodeLine{00146\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}Invalid\ position!\ Try\ again.\(\backslash\)n"{}};}
+\DoxyCodeLine{00147\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{continue};}
+\DoxyCodeLine{00148\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00149\ }
+\DoxyCodeLine{00150\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Check\ if\ cell\ is\ empty}}
+\DoxyCodeLine{00151\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (player-\/>\mbox{\hyperlink{class_player_a508617eddfae8915d098102d480fc888}{get\_board\_ptr}}()-\/>get\_board\_matrix()[x][y]\ !=\ 0)\ \{}
+\DoxyCodeLine{00152\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}Cell\ is\ already\ occupied!\ Try\ again.\(\backslash\)n"{}};}
+\DoxyCodeLine{00153\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{continue};}
+\DoxyCodeLine{00154\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00155\ }
+\DoxyCodeLine{00156\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Remove\ the\ used\ number\ from\ available\ numbers}}
+\DoxyCodeLine{00157\ \ \ \ \ \ \ \ \ \ \ \ \ available\_nums.erase(it);}
+\DoxyCodeLine{00158\ }
+\DoxyCodeLine{00159\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{new}\ \mbox{\hyperlink{class_move}{Move<int>}}(x,\ y,\ num);}
+\DoxyCodeLine{00160\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00161\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{\ \textcolor{comment}{//\ COMPUTER}}
+\DoxyCodeLine{00162\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{while}\ (\textcolor{keyword}{true})\ \{}
+\DoxyCodeLine{00163\ \ \ \ \ \ \ \ \ \ \ \ \ x\ =\ rand()\ \%\ rows;}
+\DoxyCodeLine{00164\ \ \ \ \ \ \ \ \ \ \ \ \ y\ =\ rand()\ \%\ cols;}
+\DoxyCodeLine{00165\ }
+\DoxyCodeLine{00166\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (available\_nums.empty())}
+\DoxyCodeLine{00167\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{new}\ \mbox{\hyperlink{class_move}{Move<int>}}(-\/1,\ -\/1,\ -\/1);}
+\DoxyCodeLine{00168\ }
+\DoxyCodeLine{00169\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ idx\ =\ rand()\ \%\ available\_nums.size();}
+\DoxyCodeLine{00170\ \ \ \ \ \ \ \ \ \ \ \ \ num\ \ \ \ \ =\ available\_nums[idx];}
+\DoxyCodeLine{00171\ }
+\DoxyCodeLine{00172\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (player-\/>\mbox{\hyperlink{class_player_a508617eddfae8915d098102d480fc888}{get\_board\_ptr}}()-\/>get\_board\_matrix()[x][y]\ !=\ 0)}
+\DoxyCodeLine{00173\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{continue};}
+\DoxyCodeLine{00174\ }
+\DoxyCodeLine{00175\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Remove\ number\ after\ using}}
+\DoxyCodeLine{00176\ \ \ \ \ \ \ \ \ \ \ \ \ available\_nums.erase(available\_nums.begin()\ +\ idx);}
+\DoxyCodeLine{00177\ }
+\DoxyCodeLine{00178\ \ \ \ \ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}Computer\ chose:\ ("{}}\ <<\ x\ <<\ \textcolor{stringliteral}{"{},\ "{}}\ <<\ y\ <<\ \textcolor{stringliteral}{"{})\ number:\ "{}}\ <<\ num\ <<\ endl;}
+\DoxyCodeLine{00179\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{new}\ \mbox{\hyperlink{class_move}{Move<int>}}(x,\ y,\ num);}
+\DoxyCodeLine{00180\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00181\ \ \ \ \ \}}
+\DoxyCodeLine{00182\ \}}
+\DoxyCodeLine{00183\ }
+\DoxyCodeLine{00184\ \mbox{\hyperlink{class_player}{Player<int>}}**\ \mbox{\hyperlink{class_numerical___u_i_a04803c425d64f478554d7c2794a277e5}{Numerical\_UI::setup\_players}}()\ \{}
+\DoxyCodeLine{00185\ \ \ \ \ \mbox{\hyperlink{class_player}{Player<int>}}**\ \ players\ \ \ \ \ \ =\ \textcolor{keyword}{new}\ \mbox{\hyperlink{class_player}{Player<int>}}*[2];}
+\DoxyCodeLine{00186\ \ \ \ \ vector<string>\ type\_options\ =\ \{\textcolor{stringliteral}{"{}Human"{}},\ \textcolor{stringliteral}{"{}Computer"{}}\};}
+\DoxyCodeLine{00187\ }
+\DoxyCodeLine{00188\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)n===\ Player\ Setup\ ===\(\backslash\)n"{}};}
+\DoxyCodeLine{00189\ }
+\DoxyCodeLine{00190\ \ \ \ \ \textcolor{keywordtype}{string}\ \ \ \ \ name1\ =\ \mbox{\hyperlink{class_u_i_a8617bbf64a9ddf11ea6231912044805d}{get\_player\_name}}(\textcolor{stringliteral}{"{}Player\ 1\ (Odd\ numbers:\ 1,3,5,7,9)"{}});}
+\DoxyCodeLine{00191\ \ \ \ \ \mbox{\hyperlink{_board_game___classes_8h_abe590f3c9109f404f003d5d7e4f0fccf}{PlayerType}}\ type1\ =\ \mbox{\hyperlink{class_u_i_ae62d61367ea51a5d7532db3b830c6445}{get\_player\_type\_choice}}(\textcolor{stringliteral}{"{}Player\ 1"{}},\ type\_options);}
+\DoxyCodeLine{00192\ \ \ \ \ players[0]\ \ \ \ \ \ \ =\ \mbox{\hyperlink{class_numerical___u_i_a877118eca08b1864619094bdf9dd4ec2}{create\_player}}(name1,\ 1,\ type1);\ \textcolor{comment}{//\ Symbol\ =\ 1\ (odd)}}
+\DoxyCodeLine{00193\ }
+\DoxyCodeLine{00194\ \ \ \ \ \textcolor{keywordtype}{string}\ \ \ \ \ name2\ =\ \mbox{\hyperlink{class_u_i_a8617bbf64a9ddf11ea6231912044805d}{get\_player\_name}}(\textcolor{stringliteral}{"{}Player\ 2\ (Even\ numbers:\ 2,4,6,8)"{}});}
+\DoxyCodeLine{00195\ \ \ \ \ \mbox{\hyperlink{_board_game___classes_8h_abe590f3c9109f404f003d5d7e4f0fccf}{PlayerType}}\ type2\ =\ \mbox{\hyperlink{class_u_i_ae62d61367ea51a5d7532db3b830c6445}{get\_player\_type\_choice}}(\textcolor{stringliteral}{"{}Player\ 2"{}},\ type\_options);}
+\DoxyCodeLine{00196\ \ \ \ \ players[1]\ \ \ \ \ \ \ =\ \mbox{\hyperlink{class_numerical___u_i_a877118eca08b1864619094bdf9dd4ec2}{create\_player}}(name2,\ 2,\ type2);\ \textcolor{comment}{//\ Symbol\ =\ 2\ (even)}}
+\DoxyCodeLine{00197\ }
+\DoxyCodeLine{00198\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)nGame\ Rules:\(\backslash\)n"{}};}
+\DoxyCodeLine{00199\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}-\/\ Each\ player\ uses\ their\ assigned\ numbers\(\backslash\)n"{}};}
+\DoxyCodeLine{00200\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}-\/\ Goal:\ Create\ a\ line\ (row/column/diagonal)\ that\ sums\ to\ 15\(\backslash\)n"{}};}
+\DoxyCodeLine{00201\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}-\/\ Each\ number\ can\ only\ be\ used\ once\(\backslash\)n\(\backslash\)n"{}};}
+\DoxyCodeLine{00202\ }
+\DoxyCodeLine{00203\ \ \ \ \ \textcolor{keywordflow}{return}\ players;}
+\DoxyCodeLine{00204\ \}}
+\DoxyCodeLine{00205\ }
+\DoxyCodeLine{00206\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_numerical___u_i_aa81a3a41684b272b0a8558a38ddaaf25}{Numerical\_UI::display\_board\_matrix}}(\textcolor{keyword}{const}\ vector<vector<int>>\&\ matrix)\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00207\ \ \ \ \ \textcolor{keywordflow}{if}\ (matrix.empty()\ ||\ matrix[0].empty())}
+\DoxyCodeLine{00208\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00209\ }
+\DoxyCodeLine{00210\ \ \ \ \ \textcolor{keywordtype}{int}\ rows\ =\ matrix.size();}
+\DoxyCodeLine{00211\ \ \ \ \ \textcolor{keywordtype}{int}\ cols\ =\ matrix[0].size();}
+\DoxyCodeLine{00212\ }
+\DoxyCodeLine{00213\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)n\ \ \ \ "{}};}
+\DoxyCodeLine{00214\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ j\ =\ 0;\ j\ <\ cols;\ ++j)}
+\DoxyCodeLine{00215\ \ \ \ \ \ \ \ \ cout\ <<\ setw(4)\ <<\ j;}
+\DoxyCodeLine{00216\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)n\ \ \ "{}}\ <<\ string(5\ *\ cols,\ \textcolor{charliteral}{'-\/'})\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)n"{}};}
+\DoxyCodeLine{00217\ }
+\DoxyCodeLine{00218\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ i\ =\ 0;\ i\ <\ rows;\ ++i)\ \{}
+\DoxyCodeLine{00219\ \ \ \ \ \ \ \ \ cout\ <<\ setw(2)\ <<\ i\ <<\ \textcolor{stringliteral}{"{}\ |"{}};}
+\DoxyCodeLine{00220\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ j\ =\ 0;\ j\ <\ cols;\ ++j)\ \{}
+\DoxyCodeLine{00221\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (matrix[i][j]\ ==\ 0)}
+\DoxyCodeLine{00222\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ cout\ <<\ setw(3)\ <<\ \textcolor{stringliteral}{"{}-\/"{}}\ <<\ \textcolor{stringliteral}{"{}\ |"{}};\ \textcolor{comment}{//\ Display\ "{}-\/"{}\ for\ empty\ cells}}
+\DoxyCodeLine{00223\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{00224\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ cout\ <<\ setw(3)\ <<\ matrix[i][j]\ <<\ \textcolor{stringliteral}{"{}\ |"{}};}
+\DoxyCodeLine{00225\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00226\ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)n\ \ \ "{}}\ <<\ string(5\ *\ cols,\ \textcolor{charliteral}{'-\/'})\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)n"{}};}
+\DoxyCodeLine{00227\ \ \ \ \ \}}
+\DoxyCodeLine{00228\ \ \ \ \ cout\ <<\ endl;}
+\DoxyCodeLine{00229\ \}}
+\DoxyCodeLine{00231\ }
+\DoxyCodeLine{00232\ \mbox{\hyperlink{class_infinity___board_a70c26a8f29d4d3ba36e948e7b2400a5d}{Infinity\_Board::Infinity\_Board}}()\ :\ \mbox{\hyperlink{class_board_ae5dfded241ee3644196e2f6074d1d0b1}{Board}}<char>(3,\ 3)\ \{}
+\DoxyCodeLine{00233\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\&\ row\ :\ \mbox{\hyperlink{class_board_af00c1fc363eb640ca276b8a572040040}{board}})}
+\DoxyCodeLine{00234\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\&\ cell\ :\ row)}
+\DoxyCodeLine{00235\ \ \ \ \ \ \ \ \ \ \ \ \ cell\ =\ blank\_symbol;}
+\DoxyCodeLine{00236\ \}}
+\DoxyCodeLine{00237\ }
+\DoxyCodeLine{00238\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_infinity___board_a73168748decfd8a3bfa9044409d728aa}{Infinity\_Board::update\_board}}(\mbox{\hyperlink{class_move}{Move<char>}}*\ move)\ \{}
+\DoxyCodeLine{00239\ \ \ \ \ \textcolor{keywordtype}{int}\ \ x\ \ \ \ \ \ =\ move-\/>\mbox{\hyperlink{class_move_a9d4f543a81e361f872d37bcfb64d5b55}{get\_x}}();}
+\DoxyCodeLine{00240\ \ \ \ \ \textcolor{keywordtype}{int}\ \ y\ \ \ \ \ \ =\ move-\/>\mbox{\hyperlink{class_move_a96469802a55c9083a1e93c7edec8a00c}{get\_y}}();}
+\DoxyCodeLine{00241\ \ \ \ \ \textcolor{keywordtype}{char}\ symbol\ =\ move-\/>\mbox{\hyperlink{class_move_a595bf740852c05a1cb425ef2640fd4ff}{get\_symbol}}();}
+\DoxyCodeLine{00242\ }
+\DoxyCodeLine{00243\ \ \ \ \ \textcolor{keywordflow}{if}\ (x\ <\ 0\ ||\ x\ >=\ \mbox{\hyperlink{class_board_a948d978e3b5fc460559b588f5dee9572}{rows}}\ ||\ y\ <\ 0\ ||\ y\ >=\ \mbox{\hyperlink{class_board_afaf8842d9d52ac724e8c2f5642ecafc7}{columns}})}
+\DoxyCodeLine{00244\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00245\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{class_board_af00c1fc363eb640ca276b8a572040040}{board}}[x][y]\ !=\ blank\_symbol)}
+\DoxyCodeLine{00246\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00247\ }
+\DoxyCodeLine{00248\ \ \ \ \ \textcolor{comment}{//\ Remove\ oldest\ move\ BEFORE\ placing\ move\ 4,\ 7,\ 10,\ etc.}}
+\DoxyCodeLine{00249\ \ \ \ \ \textcolor{comment}{//\ This\ happens\ before\ moves\ that\ are\ multiples\ of\ 3\ +\ 1\ (4th,\ 7th,\ 10th,\ etc.)}}
+\DoxyCodeLine{00250\ \ \ \ \ \textcolor{keywordflow}{if}\ (counter\ >=\ 3\ \&\&\ counter\ \%\ 3\ ==\ 0)\ \{}
+\DoxyCodeLine{00251\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_infinity___board_a1236c8de9abe09644df325a7794dd0a6}{remove\_oldest}}();}
+\DoxyCodeLine{00252\ \ \ \ \ \}}
+\DoxyCodeLine{00253\ }
+\DoxyCodeLine{00254\ \ \ \ \ \textcolor{comment}{//\ Add\ the\ new\ move}}
+\DoxyCodeLine{00255\ \ \ \ \ \mbox{\hyperlink{class_board_af00c1fc363eb640ca276b8a572040040}{board}}[x][y]\ =\ symbol;}
+\DoxyCodeLine{00256\ \ \ \ \ move\_history.push\_back(\mbox{\hyperlink{structmove_info}{moveInfo}}(x,\ y,\ symbol));}
+\DoxyCodeLine{00257\ \ \ \ \ \mbox{\hyperlink{class_board_a5952baefabced65fecec333de638408d}{n\_moves}}++;}
+\DoxyCodeLine{00258\ \ \ \ \ counter++;}
+\DoxyCodeLine{00259\ }
+\DoxyCodeLine{00260\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00261\ \}}
+\DoxyCodeLine{00262\ }
+\DoxyCodeLine{00263\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_infinity___board_a1236c8de9abe09644df325a7794dd0a6}{Infinity\_Board::remove\_oldest}}()\ \{}
+\DoxyCodeLine{00264\ \ \ \ \ \textcolor{keywordflow}{if}\ (!move\_history.empty())\ \{}
+\DoxyCodeLine{00265\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structmove_info}{moveInfo}}\ oldest\_move\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ =\ move\_history.front();}
+\DoxyCodeLine{00266\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_board_af00c1fc363eb640ca276b8a572040040}{board}}[oldest\_move.\mbox{\hyperlink{structmove_info_aa0903cbf2140cf296edec5318635b250}{row}}][oldest\_move.\mbox{\hyperlink{structmove_info_a75e0593c1cc776bd89275620d32d3355}{col}}]\ =\ blank\_symbol;}
+\DoxyCodeLine{00267\ \ \ \ \ \ \ \ \ move\_history.pop\_front();}
+\DoxyCodeLine{00268\ \ \ \ \ \}}
+\DoxyCodeLine{00269\ \}}
+\DoxyCodeLine{00270\ }
+\DoxyCodeLine{00271\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_infinity___board_a0d93549c5b8a55ce0e02f1b2514d6649}{Infinity\_Board::is\_win}}(\mbox{\hyperlink{class_player}{Player<char>}}*\ player)\ \{}
+\DoxyCodeLine{00272\ \ \ \ \ \textcolor{keywordtype}{char}\ symbol\ =\ player-\/>\mbox{\hyperlink{class_player_af56f0bf98c0423a3a75b0848607d03a4}{get\_symbol}}();}
+\DoxyCodeLine{00273\ }
+\DoxyCodeLine{00274\ \ \ \ \ \textcolor{comment}{//\ Check\ rows}}
+\DoxyCodeLine{00275\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ i\ =\ 0;\ i\ <\ \mbox{\hyperlink{class_board_a948d978e3b5fc460559b588f5dee9572}{rows}};\ i++)\ \{}
+\DoxyCodeLine{00276\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{class_board_af00c1fc363eb640ca276b8a572040040}{board}}[i][0]\ ==\ symbol\ \&\&\ \mbox{\hyperlink{class_board_af00c1fc363eb640ca276b8a572040040}{board}}[i][1]\ ==\ symbol\ \&\&\ \mbox{\hyperlink{class_board_af00c1fc363eb640ca276b8a572040040}{board}}[i][2]\ ==\ symbol)\ \{}
+\DoxyCodeLine{00277\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00278\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00279\ \ \ \ \ \}}
+\DoxyCodeLine{00280\ }
+\DoxyCodeLine{00281\ \ \ \ \ \textcolor{comment}{//\ Check\ columns}}
+\DoxyCodeLine{00282\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ i\ =\ 0;\ i\ <\ \mbox{\hyperlink{class_board_afaf8842d9d52ac724e8c2f5642ecafc7}{columns}};\ i++)\ \{}
+\DoxyCodeLine{00283\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{class_board_af00c1fc363eb640ca276b8a572040040}{board}}[0][i]\ ==\ symbol\ \&\&\ \mbox{\hyperlink{class_board_af00c1fc363eb640ca276b8a572040040}{board}}[1][i]\ ==\ symbol\ \&\&\ \mbox{\hyperlink{class_board_af00c1fc363eb640ca276b8a572040040}{board}}[2][i]\ ==\ symbol)\ \{}
+\DoxyCodeLine{00284\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00285\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00286\ \ \ \ \ \}}
+\DoxyCodeLine{00287\ }
+\DoxyCodeLine{00288\ \ \ \ \ \textcolor{comment}{//\ Check\ diagonals}}
+\DoxyCodeLine{00289\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{class_board_af00c1fc363eb640ca276b8a572040040}{board}}[0][0]\ ==\ symbol\ \&\&\ \mbox{\hyperlink{class_board_af00c1fc363eb640ca276b8a572040040}{board}}[1][1]\ ==\ symbol\ \&\&\ \mbox{\hyperlink{class_board_af00c1fc363eb640ca276b8a572040040}{board}}[2][2]\ ==\ symbol)\ \{}
+\DoxyCodeLine{00290\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00291\ \ \ \ \ \}}
+\DoxyCodeLine{00292\ }
+\DoxyCodeLine{00293\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{class_board_af00c1fc363eb640ca276b8a572040040}{board}}[0][2]\ ==\ symbol\ \&\&\ \mbox{\hyperlink{class_board_af00c1fc363eb640ca276b8a572040040}{board}}[1][1]\ ==\ symbol\ \&\&\ \mbox{\hyperlink{class_board_af00c1fc363eb640ca276b8a572040040}{board}}[2][0]\ ==\ symbol)\ \{}
+\DoxyCodeLine{00294\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00295\ \ \ \ \ \}}
+\DoxyCodeLine{00296\ }
+\DoxyCodeLine{00297\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00298\ \}}
+\DoxyCodeLine{00299\ }
+\DoxyCodeLine{00300\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_infinity___board_a8fd0b622495f2ccf2eed22ea0f8b1205}{Infinity\_Board::is\_lose}}(\mbox{\hyperlink{class_player}{Player<char>}}*\ player)\ \{\ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};\ \}}
+\DoxyCodeLine{00301\ }
+\DoxyCodeLine{00302\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_infinity___board_ab0ea3f487553c34a33af3e99550b264e}{Infinity\_Board::is\_draw}}(\mbox{\hyperlink{class_player}{Player<char>}}*\ player)\ \{\ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};\ \}}
+\DoxyCodeLine{00303\ }
+\DoxyCodeLine{00304\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_infinity___board_a269b17b6ede5bd97bcf60a28e04a83d3}{Infinity\_Board::game\_is\_over}}(\mbox{\hyperlink{class_player}{Player<char>}}*\ player)\ \{}
+\DoxyCodeLine{00305\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_infinity___board_a0d93549c5b8a55ce0e02f1b2514d6649}{is\_win}}(player)\ ||\ \mbox{\hyperlink{class_infinity___board_ab0ea3f487553c34a33af3e99550b264e}{is\_draw}}(player);}
+\DoxyCodeLine{00306\ \}}
+\DoxyCodeLine{00307\ }
+\DoxyCodeLine{00308\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_infinity___board_abecdfc94a31287fb3331b6bd1bb3ccd9}{Infinity\_Board::undo\_move}}()\ \{}
+\DoxyCodeLine{00309\ \ \ \ \ \textcolor{keywordflow}{if}\ (!move\_history.empty())\ \{}
+\DoxyCodeLine{00310\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structmove_info}{moveInfo}}\ last\_move\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ =\ move\_history.back();}
+\DoxyCodeLine{00311\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_board_af00c1fc363eb640ca276b8a572040040}{board}}[last\_move.\mbox{\hyperlink{structmove_info_aa0903cbf2140cf296edec5318635b250}{row}}][last\_move.\mbox{\hyperlink{structmove_info_a75e0593c1cc776bd89275620d32d3355}{col}}]\ =\ blank\_symbol;}
+\DoxyCodeLine{00312\ \ \ \ \ \ \ \ \ move\_history.pop\_back();}
+\DoxyCodeLine{00313\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_board_a5952baefabced65fecec333de638408d}{n\_moves}}-\/-\/;}
+\DoxyCodeLine{00314\ \ \ \ \ \ \ \ \ counter-\/-\/;}
+\DoxyCodeLine{00315\ \ \ \ \ \}}
+\DoxyCodeLine{00316\ \}}
+\DoxyCodeLine{00317\ }
+\DoxyCodeLine{00318\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_infinity___board_acad97750e168d754fc85d3080bbed72b}{Infinity\_Board::is\_cell\_in\_deque}}(\textcolor{keywordtype}{int}\ row,\ \textcolor{keywordtype}{int}\ col)\ \{}
+\DoxyCodeLine{00319\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{const}\ \textcolor{keyword}{auto}\&\ move\ :\ move\_history)\ \{}
+\DoxyCodeLine{00320\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (move.row\ ==\ row\ \&\&\ move.col\ ==\ col)\ \{}
+\DoxyCodeLine{00321\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00322\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00323\ \ \ \ \ \}}
+\DoxyCodeLine{00324\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00325\ \}}
+\DoxyCodeLine{00326\ }
+\DoxyCodeLine{00327\ \textcolor{keyword}{using\ namespace\ }std;}
+\DoxyCodeLine{00328\ }
+\DoxyCodeLine{00329\ \textcolor{comment}{//\ Constructor\ implementation}}
+\DoxyCodeLine{00330\ Infinity\_UI::Infinity\_UI(\textcolor{keywordtype}{string}\ message,\ \textcolor{keywordtype}{int}\ cell\_display\_width)}
+\DoxyCodeLine{00331\ \ \ \ \ :\ \mbox{\hyperlink{class_u_i}{UI}}<char>(message,\ cell\_display\_width)\ \{}
+\DoxyCodeLine{00332\ \ \ \ \ srand(time(0));\ \textcolor{comment}{//\ Seed\ random\ number\ generator}}
+\DoxyCodeLine{00333\ \ \ \ \ \textcolor{comment}{//\ Display\ game\ rules\ when\ UI\ is\ created}}
+\DoxyCodeLine{00334\ \ \ \ \ display\_game\_rules();}
+\DoxyCodeLine{00335\ \}}
+\DoxyCodeLine{00336\ }
+\DoxyCodeLine{00337\ \textcolor{comment}{//\ Get\ move\ from\ player\ implementation}}
+\DoxyCodeLine{00338\ \mbox{\hyperlink{class_move}{Move<char>}}*\ \mbox{\hyperlink{class_infinity___u_i_af1c9a4dfd24ae5ceb2e2813b19407845}{Infinity\_UI::get\_move}}(\mbox{\hyperlink{class_player}{Player<char>}}*\ player)\ \{}
+\DoxyCodeLine{00339\ \ \ \ \ \textcolor{keywordtype}{int}\ x,\ y;\ \textcolor{comment}{//\ Variables\ to\ store\ row\ and\ column\ coordinates}}
+\DoxyCodeLine{00340\ }
+\DoxyCodeLine{00341\ \ \ \ \ \textcolor{comment}{//\ Check\ if\ player\ is\ human\ or\ computer}}
+\DoxyCodeLine{00342\ \ \ \ \ \textcolor{keywordflow}{if}\ (player-\/>\mbox{\hyperlink{class_player_a2df3bd299bf7aecfa2275ec6902a60f8}{get\_type}}()\ ==\ \mbox{\hyperlink{_board_game___classes_8h_abe590f3c9109f404f003d5d7e4f0fccfaa36c6719f4d3207d858cf956ef1e93b6}{PlayerType::HUMAN}})\ \{}
+\DoxyCodeLine{00343\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Human\ player:\ prompt\ for\ input}}
+\DoxyCodeLine{00344\ \ \ \ \ \ \ \ \ cout\ <<\ player-\/>\mbox{\hyperlink{class_player_aed2af19790ba73190e3ebeea589518e1}{get\_name}}()\ <<\ \textcolor{stringliteral}{"{}\ ("{}}\ <<\ player-\/>\mbox{\hyperlink{class_player_af56f0bf98c0423a3a75b0848607d03a4}{get\_symbol}}()}
+\DoxyCodeLine{00345\ \ \ \ \ \ \ \ \ \ \ \ \ \ <<\ \textcolor{stringliteral}{"{}),\ enter\ your\ move\ (row\ and\ column,\ 0-\/2):\ "{}};}
+\DoxyCodeLine{00346\ \ \ \ \ \ \ \ \ cin\ >>\ x\ >>\ y;\ \textcolor{comment}{//\ Read\ row\ and\ column\ from\ input}}
+\DoxyCodeLine{00347\ }
+\DoxyCodeLine{00348\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Input\ validation\ loop\ -\/\ ensure\ coordinates\ are\ valid}}
+\DoxyCodeLine{00349\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{while}\ (cin.fail()\ ||\ x\ <\ 0\ ||\ x\ >\ 2\ ||\ y\ <\ 0\ ||\ y\ >\ 2)\ \{}
+\DoxyCodeLine{00350\ \ \ \ \ \ \ \ \ \ \ \ \ cin.clear();\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Clear\ error\ flags\ if\ input\ failed}}
+\DoxyCodeLine{00351\ \ \ \ \ \ \ \ \ \ \ \ \ cin.ignore(10000,\ \textcolor{charliteral}{'\(\backslash\)n'});\ \textcolor{comment}{//\ Discard\ invalid\ input}}
+\DoxyCodeLine{00352\ \ \ \ \ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}Invalid\ input.\ Please\ enter\ row\ and\ column\ (0-\/2):\ "{}};}
+\DoxyCodeLine{00353\ \ \ \ \ \ \ \ \ \ \ \ \ cin\ >>\ x\ >>\ y;\ \textcolor{comment}{//\ Try\ reading\ input\ again}}
+\DoxyCodeLine{00354\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00355\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{00356\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Computer\ player:\ generate\ random\ move}}
+\DoxyCodeLine{00357\ \ \ \ \ \ \ \ \ x\ =\ rand()\ \%\ 3;\ \textcolor{comment}{//\ Random\ row\ (0-\/2)}}
+\DoxyCodeLine{00358\ \ \ \ \ \ \ \ \ y\ =\ rand()\ \%\ 3;\ \textcolor{comment}{//\ Random\ column\ (0-\/2)}}
+\DoxyCodeLine{00359\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Display\ computer's\ move\ to\ human\ player}}
+\DoxyCodeLine{00360\ \ \ \ \ \ \ \ \ cout\ <<\ player-\/>\mbox{\hyperlink{class_player_aed2af19790ba73190e3ebeea589518e1}{get\_name}}()\ <<\ \textcolor{stringliteral}{"{}\ ("{}}\ <<\ player-\/>\mbox{\hyperlink{class_player_af56f0bf98c0423a3a75b0848607d03a4}{get\_symbol}}()\ <<\ \textcolor{stringliteral}{"{})\ plays\ at\ position\ ("{}}\ <<\ x}
+\DoxyCodeLine{00361\ \ \ \ \ \ \ \ \ \ \ \ \ \ <<\ \textcolor{stringliteral}{"{},\ "{}}\ <<\ y\ <<\ \textcolor{stringliteral}{"{})\(\backslash\)n"{}};}
+\DoxyCodeLine{00362\ \ \ \ \ \}}
+\DoxyCodeLine{00363\ }
+\DoxyCodeLine{00364\ \ \ \ \ \textcolor{comment}{//\ Create\ and\ return\ new\ Move\ object\ with\ coordinates\ and\ player\ symbol}}
+\DoxyCodeLine{00365\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{new}\ \mbox{\hyperlink{class_move}{Move<char>}}(x,\ y,\ player-\/>\mbox{\hyperlink{class_player_af56f0bf98c0423a3a75b0848607d03a4}{get\_symbol}}());}
+\DoxyCodeLine{00366\ \}}
+\DoxyCodeLine{00367\ }
+\DoxyCodeLine{00368\ \textcolor{comment}{//\ Create\ player\ implementation}}
+\DoxyCodeLine{00369\ \mbox{\hyperlink{class_player}{Player<char>}}*\ \mbox{\hyperlink{class_infinity___u_i_a53a5386f88fc799512023584a0cef274}{Infinity\_UI::create\_player}}(\textcolor{keywordtype}{string}\&\ name,\ \textcolor{keywordtype}{char}\ symbol,\ \mbox{\hyperlink{_board_game___classes_8h_abe590f3c9109f404f003d5d7e4f0fccf}{PlayerType}}\ type)\ \{}
+\DoxyCodeLine{00370\ \ \ \ \ \textcolor{comment}{//\ Create\ new\ Player\ object\ with\ provided\ name,\ symbol,\ and\ type}}
+\DoxyCodeLine{00371\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{new}\ \mbox{\hyperlink{class_player}{Player<char>}}(name,\ symbol,\ type);}
+\DoxyCodeLine{00372\ \}}
+\DoxyCodeLine{00373\ }
+\DoxyCodeLine{00374\ \textcolor{comment}{//\ Display\ game\ rules\ implementation}}
+\DoxyCodeLine{00375\ \textcolor{keywordtype}{void}\ Infinity\_UI::display\_game\_rules()\ \{}
+\DoxyCodeLine{00376\ \ \ \ \ \textcolor{comment}{//\ Print\ game\ title\ and\ separator}}
+\DoxyCodeLine{00377\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)n===\ Infinity\ Tic-\/Tac-\/Toe\ Rules\ ==="{}}\ <<\ endl;}
+\DoxyCodeLine{00378\ \ \ \ \ \textcolor{comment}{//\ Explain\ board\ size}}
+\DoxyCodeLine{00379\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}-\/\ Game\ is\ played\ on\ a\ 3x3\ grid"{}}\ <<\ endl;}
+\DoxyCodeLine{00380\ \ \ \ \ \textcolor{comment}{//\ Explain\ player\ turns}}
+\DoxyCodeLine{00381\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}-\/\ Players\ alternate\ placing\ X\ and\ O"{}}\ <<\ endl;}
+\DoxyCodeLine{00382\ \ \ \ \ \textcolor{comment}{//\ Explain\ the\ core\ infinity\ mechanic\ -\/\ moves\ disappear}}
+\DoxyCodeLine{00383\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}-\/\ After\ every\ 3\ moves,\ the\ OLDEST\ move\ disappears\ from\ the\ board"{}}\ <<\ endl;}
+\DoxyCodeLine{00384\ \ \ \ \ \textcolor{comment}{//\ Explain\ win\ condition\ with\ the\ twist}}
+\DoxyCodeLine{00385\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}-\/\ Win\ by\ getting\ 3\ in\ a\ row\ BEFORE\ any\ of\ your\ marks\ disappear"{}}\ <<\ endl;}
+\DoxyCodeLine{00386\ \ \ \ \ \textcolor{comment}{//\ Explain\ input\ format\ for\ coordinates}}
+\DoxyCodeLine{00387\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}-\/\ Use\ coordinates\ 0-\/2\ for\ row\ and\ column\ (e.g.,\ '1\ 1'\ for\ center)"{}}\ <<\ endl;}
+\DoxyCodeLine{00388\ \ \ \ \ \textcolor{comment}{//\ Closing\ separator}}
+\DoxyCodeLine{00389\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}===================================\(\backslash\)n"{}}\ <<\ endl;}
+\DoxyCodeLine{00390\ \}}
+\DoxyCodeLine{00391\ }
+\DoxyCodeLine{00393\ \textcolor{preprocessor}{\#include\ <random>}}
+\DoxyCodeLine{00400\ \mbox{\hyperlink{class_obstacles___board_ab219a07e9715b32d2ce8dcbacd653447}{Obstacles\_Board::Obstacles\_Board}}()\ :\ \mbox{\hyperlink{class_board_ae5dfded241ee3644196e2f6074d1d0b1}{Board}}<char>(6,\ 6)\ \{}
+\DoxyCodeLine{00401\ }
+\DoxyCodeLine{00402\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\&\ row\ :\ \mbox{\hyperlink{class_board_af00c1fc363eb640ca276b8a572040040}{board}})}
+\DoxyCodeLine{00403\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\&\ cell\ :\ row)}
+\DoxyCodeLine{00404\ \ \ \ \ \ \ \ \ \ \ \ \ cell\ =\ EMPTY;\ \textcolor{comment}{//\ to\ initialize\ board\ with\ EMPTY}}
+\DoxyCodeLine{00405\ \ \ \ \ \mbox{\hyperlink{class_board_a5952baefabced65fecec333de638408d}{n\_moves}}\ =\ 0;\ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ number\ of\ moving\ =\ 0}}
+\DoxyCodeLine{00406\ \ \ \ \ srand(\textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\textcolor{keyword}{>}(time(\textcolor{keyword}{nullptr})));}
+\DoxyCodeLine{00407\ \}}
+\DoxyCodeLine{00415\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_obstacles___board_a51f3c83c61219c03b6c66231448b93b8}{Obstacles\_Board::update\_board}}(\mbox{\hyperlink{class_move}{Move<char>}}*\ move)\ \{}
+\DoxyCodeLine{00416\ \ \ \ \ \textcolor{keywordtype}{int}\ \ x\ \ \ =\ move-\/>\mbox{\hyperlink{class_move_a9d4f543a81e361f872d37bcfb64d5b55}{get\_x}}();}
+\DoxyCodeLine{00417\ \ \ \ \ \textcolor{keywordtype}{int}\ \ y\ \ \ =\ move-\/>\mbox{\hyperlink{class_move_a96469802a55c9083a1e93c7edec8a00c}{get\_y}}();}
+\DoxyCodeLine{00418\ \ \ \ \ \textcolor{keywordtype}{char}\ sym\ =\ move-\/>\mbox{\hyperlink{class_move_a595bf740852c05a1cb425ef2640fd4ff}{get\_symbol}}();}
+\DoxyCodeLine{00419\ }
+\DoxyCodeLine{00420\ \ \ \ \ \textcolor{keywordflow}{if}\ (x\ <\ 0\ ||\ x\ >=\ \mbox{\hyperlink{class_board_a948d978e3b5fc460559b588f5dee9572}{rows}}\ ||\ y\ <\ 0\ ||\ y\ >=\ \mbox{\hyperlink{class_board_afaf8842d9d52ac724e8c2f5642ecafc7}{columns}})\ \{\ \textcolor{comment}{//\ the\ bounds}}
+\DoxyCodeLine{00421\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00422\ \ \ \ \ \}}
+\DoxyCodeLine{00423\ }
+\DoxyCodeLine{00424\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{class_board_af00c1fc363eb640ca276b8a572040040}{board}}[x][y]\ !=\ EMPTY)\ \{\ \textcolor{comment}{//\ cannot\ place\ on\ obstacle\ orr\ non-\/empty}}
+\DoxyCodeLine{00425\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00426\ \ \ \ \ \}}
+\DoxyCodeLine{00427\ \ \ \ \ \mbox{\hyperlink{class_board_af00c1fc363eb640ca276b8a572040040}{board}}[x][y]\ =\ sym;}
+\DoxyCodeLine{00428\ \ \ \ \ \mbox{\hyperlink{class_board_a5952baefabced65fecec333de638408d}{n\_moves}}++;\ \textcolor{comment}{//\ inc\ moving}}
+\DoxyCodeLine{00429\ \ \ \ \ moves\_in\_round++;}
+\DoxyCodeLine{00430\ \ \ \ \ \textcolor{keywordflow}{if}\ (moves\_in\_round\ ==\ 2)\ \{}
+\DoxyCodeLine{00431\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_obstacles___board_a9b0e45d8d3d42d52c6785391e1da46b4}{add\_random\_obstacles}}(2);}
+\DoxyCodeLine{00432\ \ \ \ \ \ \ \ \ moves\_in\_round\ =\ 0;}
+\DoxyCodeLine{00433\ \ \ \ \ \}}
+\DoxyCodeLine{00434\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00435\ \}}
+\DoxyCodeLine{00441\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_obstacles___board_af5db20ed9854fee20ca8d74f0009437b}{Obstacles\_Board::end\_round}}()\ \{}
+\DoxyCodeLine{00442\ \ \ \ \ \textcolor{keywordflow}{if}\ (moves\_in\_round\ >\ 0)\ \{}
+\DoxyCodeLine{00443\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_obstacles___board_a9b0e45d8d3d42d52c6785391e1da46b4}{add\_random\_obstacles}}(2);}
+\DoxyCodeLine{00444\ \ \ \ \ \ \ \ \ moves\_in\_round\ =\ 0;}
+\DoxyCodeLine{00445\ \ \ \ \ \}}
+\DoxyCodeLine{00446\ \}}
+\DoxyCodeLine{00457\ \textcolor{keywordtype}{bool}\ Obstacles\_Board::four\_in\_a\_row\_at(\textcolor{keywordtype}{int}\ r,\ \textcolor{keywordtype}{int}\ c,\ \textcolor{keywordtype}{int}\ dr,\ \textcolor{keywordtype}{int}\ dc,\ \textcolor{keywordtype}{char}\ sym)\ \{}
+\DoxyCodeLine{00458\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ k\ =\ 0;\ k\ <\ 4;\ ++k)\ \{}
+\DoxyCodeLine{00459\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ rr\ =\ r\ +\ k\ *\ dr;}
+\DoxyCodeLine{00460\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ cc\ =\ c\ +\ k\ *\ dc;}
+\DoxyCodeLine{00461\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (rr\ <\ 0\ ||\ rr\ >=\ \mbox{\hyperlink{class_board_a948d978e3b5fc460559b588f5dee9572}{rows}}\ ||\ cc\ <\ 0\ ||\ cc\ >=\ \mbox{\hyperlink{class_board_afaf8842d9d52ac724e8c2f5642ecafc7}{columns}})\ \{}
+\DoxyCodeLine{00462\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00463\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00464\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{class_board_af00c1fc363eb640ca276b8a572040040}{board}}[rr][cc]\ !=\ sym)\ \{}
+\DoxyCodeLine{00465\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00466\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00467\ \ \ \ \ \}}
+\DoxyCodeLine{00468\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00469\ \}}
+\DoxyCodeLine{00480\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_obstacles___board_aac85c909cd7d0e59c4ba2dea35789c26}{Obstacles\_Board::is\_win}}(\mbox{\hyperlink{class_player}{Player<char>}}*\ player)\ \{}
+\DoxyCodeLine{00481\ \ \ \ \ \textcolor{comment}{//\ \ is\_win\ used\ for\ positive\ win\ ,\ our\ game\ treats\ 4-\/in-\/row\ as\ win}}
+\DoxyCodeLine{00482\ \ \ \ \ \textcolor{keywordtype}{char}\ sym\ =\ player-\/>\mbox{\hyperlink{class_player_af56f0bf98c0423a3a75b0848607d03a4}{get\_symbol}}();}
+\DoxyCodeLine{00483\ \ \ \ \ \textcolor{comment}{//\ horizontal}}
+\DoxyCodeLine{00484\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ r\ =\ 0;\ r\ <\ \mbox{\hyperlink{class_board_a948d978e3b5fc460559b588f5dee9572}{rows}};\ ++r)}
+\DoxyCodeLine{00485\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ c\ =\ 0;\ c\ <=\ \mbox{\hyperlink{class_board_afaf8842d9d52ac724e8c2f5642ecafc7}{columns}}\ -\/\ 4;\ ++c)}
+\DoxyCodeLine{00486\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (four\_in\_a\_row\_at(r,\ c,\ 0,\ 1,\ sym))\ \{}
+\DoxyCodeLine{00487\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00488\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00489\ \ \ \ \ \textcolor{comment}{//\ vertical}}
+\DoxyCodeLine{00490\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ c\ =\ 0;\ c\ <\ \mbox{\hyperlink{class_board_afaf8842d9d52ac724e8c2f5642ecafc7}{columns}};\ ++c)}
+\DoxyCodeLine{00491\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ r\ =\ 0;\ r\ <=\ \mbox{\hyperlink{class_board_a948d978e3b5fc460559b588f5dee9572}{rows}}\ -\/\ 4;\ ++r)}
+\DoxyCodeLine{00492\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (four\_in\_a\_row\_at(r,\ c,\ 1,\ 0,\ sym))\ \{}
+\DoxyCodeLine{00493\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00494\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00495\ \ \ \ \ \textcolor{comment}{//\ diagonal\ down-\/right}}
+\DoxyCodeLine{00496\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ r\ =\ 0;\ r\ <=\ \mbox{\hyperlink{class_board_a948d978e3b5fc460559b588f5dee9572}{rows}}\ -\/\ 4;\ ++r)}
+\DoxyCodeLine{00497\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ c\ =\ 0;\ c\ <=\ \mbox{\hyperlink{class_board_afaf8842d9d52ac724e8c2f5642ecafc7}{columns}}\ -\/\ 4;\ ++c)}
+\DoxyCodeLine{00498\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (four\_in\_a\_row\_at(r,\ c,\ 1,\ 1,\ sym))\ \{}
+\DoxyCodeLine{00499\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00500\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00501\ \ \ \ \ \textcolor{comment}{//\ diagonal\ up-\/right}}
+\DoxyCodeLine{00502\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ r\ =\ 3;\ r\ <\ \mbox{\hyperlink{class_board_a948d978e3b5fc460559b588f5dee9572}{rows}};\ ++r)}
+\DoxyCodeLine{00503\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ c\ =\ 0;\ c\ <=\ \mbox{\hyperlink{class_board_afaf8842d9d52ac724e8c2f5642ecafc7}{columns}}\ -\/\ 4;\ ++c)}
+\DoxyCodeLine{00504\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (four\_in\_a\_row\_at(r,\ c,\ -\/1,\ 1,\ sym))\ \{}
+\DoxyCodeLine{00505\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00506\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00507\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00508\ \}}
+\DoxyCodeLine{00515\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_obstacles___board_a8cfc2aeca16df3eed8c6fa739a7c1a4d}{Obstacles\_Board::is\_lose}}(\mbox{\hyperlink{class_player}{Player<char>}}*\ player)\ \{}
+\DoxyCodeLine{00516\ \ \ \ \ \textcolor{comment}{//\ lose\ is\ same\ as\ opponent\ win\ in\ this\ game}}
+\DoxyCodeLine{00517\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};\ \textcolor{comment}{//\ not\ used}}
+\DoxyCodeLine{00518\ \}}
+\DoxyCodeLine{00525\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_obstacles___board_a727f0d88ad486a7fb74142f590f7eda0}{Obstacles\_Board::is\_draw}}(\mbox{\hyperlink{class_player}{Player<char>}}*\ player)\ \{}
+\DoxyCodeLine{00526\ \ \ \ \ \textcolor{comment}{//\ draw\ when\ no\ empty\ cells\ remain\ -\/-\/\ excluding\ obstacles\ -\/-\/\ \ and\ no\ winner}}
+\DoxyCodeLine{00527\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ r\ =\ 0;\ r\ <\ \mbox{\hyperlink{class_board_a948d978e3b5fc460559b588f5dee9572}{rows}};\ ++r)}
+\DoxyCodeLine{00528\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ c\ =\ 0;\ c\ <\ \mbox{\hyperlink{class_board_afaf8842d9d52ac724e8c2f5642ecafc7}{columns}};\ ++c)}
+\DoxyCodeLine{00529\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{class_board_af00c1fc363eb640ca276b8a572040040}{board}}[r][c]\ ==\ EMPTY)}
+\DoxyCodeLine{00530\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00531\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00532\ \}}
+\DoxyCodeLine{00538\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_obstacles___board_aa1db0075134ef87705583442ca91ca4a}{Obstacles\_Board::game\_is\_over}}(\mbox{\hyperlink{class_player}{Player<char>}}*\ player)\ \{}
+\DoxyCodeLine{00539\ \ \ \ \ \textcolor{comment}{//\ game\ over\ if\ this\ player\ has\ 4-\/in-\/row\ or\ board\ filled}}
+\DoxyCodeLine{00540\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{class_obstacles___board_aac85c909cd7d0e59c4ba2dea35789c26}{is\_win}}(player))\ \{}
+\DoxyCodeLine{00541\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00542\ \ \ \ \ \}}
+\DoxyCodeLine{00543\ \ \ \ \ \mbox{\hyperlink{class_player}{Player<char>}}*\ opp\ =}
+\DoxyCodeLine{00544\ \ \ \ \ \ \ \ \ \textcolor{keyword}{nullptr};\ \textcolor{comment}{//\ cannot\ access\ players\ from\ Board;\ GameManager\ will\ check\ both\ players\ in\ loop}}
+\DoxyCodeLine{00545\ \ \ \ \ \textcolor{comment}{//\ so\ here\ only\ check\ draw}}
+\DoxyCodeLine{00546\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_obstacles___board_a727f0d88ad486a7fb74142f590f7eda0}{is\_draw}}(player);}
+\DoxyCodeLine{00547\ \}}
+\DoxyCodeLine{00554\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_obstacles___board_a9b0e45d8d3d42d52c6785391e1da46b4}{Obstacles\_Board::add\_random\_obstacles}}(\textcolor{keywordtype}{int}\ count)\ \{}
+\DoxyCodeLine{00555\ \ \ \ \ vector<pair<int,\ int>>\ empties;}
+\DoxyCodeLine{00556\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ r\ =\ 0;\ r\ <\ \mbox{\hyperlink{class_board_a948d978e3b5fc460559b588f5dee9572}{rows}};\ ++r)}
+\DoxyCodeLine{00557\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ c\ =\ 0;\ c\ <\ \mbox{\hyperlink{class_board_afaf8842d9d52ac724e8c2f5642ecafc7}{columns}};\ ++c)}
+\DoxyCodeLine{00558\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{class_board_af00c1fc363eb640ca276b8a572040040}{board}}[r][c]\ ==\ EMPTY)\ \{}
+\DoxyCodeLine{00559\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ empties.emplace\_back(r,\ c);}
+\DoxyCodeLine{00560\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00561\ \ \ \ \ \textcolor{keywordflow}{if}\ (empties.empty())\ \{}
+\DoxyCodeLine{00562\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00563\ \ \ \ \ \}}
+\DoxyCodeLine{00564\ \ \ \ \ shuffle(empties.begin(),\ empties.end(),\ default\_random\_engine(rand()));}
+\DoxyCodeLine{00565\ \ \ \ \ \textcolor{keywordtype}{int}\ placed\ =\ 0;}
+\DoxyCodeLine{00566\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\&\ p\ :\ empties)\ \{}
+\DoxyCodeLine{00567\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_board_af00c1fc363eb640ca276b8a572040040}{board}}[p.first][p.second]\ =\ OBST;}
+\DoxyCodeLine{00568\ \ \ \ \ \ \ \ \ placed++;}
+\DoxyCodeLine{00569\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (placed\ >=\ 2)\ \{}
+\DoxyCodeLine{00570\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00571\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00572\ \ \ \ \ \}}
+\DoxyCodeLine{00573\ \}}
+\DoxyCodeLine{00578\ \mbox{\hyperlink{class_obstacles___u_i_a0e526cd8d24fd30a388cd363d2ce7e4c}{Obstacles\_UI::Obstacles\_UI}}()}
+\DoxyCodeLine{00579\ \ \ \ \ :\ \mbox{\hyperlink{class_u_i_ae50eed41905ca2f8dc103d9bef427fe6}{UI}}<char>(\textcolor{stringliteral}{"{}Welcome\ to\ Obstacles\ Tic-\/Tac-\/Toe\ (6x6).\ Obstacle='\#'"{}},\ 6)\ \{\}}
+\DoxyCodeLine{00588\ \mbox{\hyperlink{class_player}{Player<char>}}*\ \mbox{\hyperlink{class_obstacles___u_i_a2558b22c959e23a7a6b61e1ff7055981}{Obstacles\_UI::create\_player}}(\textcolor{keywordtype}{string}\&\ name,\ \textcolor{keywordtype}{char}\ symbol,\ \mbox{\hyperlink{_board_game___classes_8h_abe590f3c9109f404f003d5d7e4f0fccf}{PlayerType}}\ type)\ \{}
+\DoxyCodeLine{00589\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}Creating\ "{}}\ <<\ (type\ ==\ \mbox{\hyperlink{_board_game___classes_8h_abe590f3c9109f404f003d5d7e4f0fccfaa36c6719f4d3207d858cf956ef1e93b6}{PlayerType::HUMAN}}\ ?\ \textcolor{stringliteral}{"{}human"{}}\ :\ \textcolor{stringliteral}{"{}computer"{}})\ <<\ \textcolor{stringliteral}{"{}\ player:\ "{}}\ <<\ name}
+\DoxyCodeLine{00590\ \ \ \ \ \ \ \ \ \ <<\ \textcolor{stringliteral}{"{}\ ("{}}\ <<\ symbol\ <<\ \textcolor{stringliteral}{"{})\(\backslash\)n"{}};}
+\DoxyCodeLine{00591\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{new}\ \mbox{\hyperlink{class_player}{Player<char>}}(name,\ symbol,\ type);}
+\DoxyCodeLine{00592\ \}}
+\DoxyCodeLine{00600\ \mbox{\hyperlink{class_move}{Move<char>}}*\ \mbox{\hyperlink{class_obstacles___u_i_aaf8a700063b544107b0ec92929b7242d}{Obstacles\_UI::get\_move}}(\mbox{\hyperlink{class_player}{Player<char>}}*\ player)\ \{}
+\DoxyCodeLine{00601\ \ \ \ \ \textcolor{keywordtype}{int}\ x,\ y;}
+\DoxyCodeLine{00602\ \ \ \ \ \textcolor{keywordflow}{if}\ (player-\/>\mbox{\hyperlink{class_player_a2df3bd299bf7aecfa2275ec6902a60f8}{get\_type}}()\ ==\ \mbox{\hyperlink{_board_game___classes_8h_abe590f3c9109f404f003d5d7e4f0fccfaa36c6719f4d3207d858cf956ef1e93b6}{PlayerType::HUMAN}})\ \{}
+\DoxyCodeLine{00603\ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)n"{}}\ <<\ player-\/>\mbox{\hyperlink{class_player_aed2af19790ba73190e3ebeea589518e1}{get\_name}}()\ <<\ \textcolor{stringliteral}{"{}'s\ turn\ ("{}}\ <<\ player-\/>\mbox{\hyperlink{class_player_af56f0bf98c0423a3a75b0848607d03a4}{get\_symbol}}()\ <<\ \textcolor{stringliteral}{"{})\(\backslash\)n"{}};}
+\DoxyCodeLine{00604\ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}Enter\ row\ and\ column\ (0-\/5):\ "{}};}
+\DoxyCodeLine{00605\ \ \ \ \ \ \ \ \ cin\ >>\ x\ >>\ y;}
+\DoxyCodeLine{00606\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{00607\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ computer:\ random\ empty\ cell}}
+\DoxyCodeLine{00608\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_obstacles___board}{Obstacles\_Board}}*\ b\ =\ \textcolor{keyword}{dynamic\_cast<}\mbox{\hyperlink{class_obstacles___board}{Obstacles\_Board}}*\textcolor{keyword}{>}(player-\/>\mbox{\hyperlink{class_player_a508617eddfae8915d098102d480fc888}{get\_board\_ptr}}());}
+\DoxyCodeLine{00609\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!b)\ \{}
+\DoxyCodeLine{00610\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{new}\ \mbox{\hyperlink{class_obstacles___move}{Obstacles\_Move}}(0,\ 0,\ player-\/>\mbox{\hyperlink{class_player_af56f0bf98c0423a3a75b0848607d03a4}{get\_symbol}}());}
+\DoxyCodeLine{00611\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00612\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ find\ empties}}
+\DoxyCodeLine{00613\ \ \ \ \ \ \ \ \ vector<pair<int,\ int>>\ empties;}
+\DoxyCodeLine{00614\ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ mat\ =\ b-\/>\mbox{\hyperlink{class_board_a117f2e61fdb7deccca333bbbc9c62d3a}{get\_board\_matrix}}();}
+\DoxyCodeLine{00615\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ r\ =\ 0;\ r\ <\ 6;\ r++)}
+\DoxyCodeLine{00616\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ c\ =\ 0;\ c\ <\ 6;\ c++)}
+\DoxyCodeLine{00617\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (mat[r][c]\ ==\ Obstacles\_Board::EMPTY)\ \{}
+\DoxyCodeLine{00618\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ empties.emplace\_back(r,\ c);}
+\DoxyCodeLine{00619\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00620\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (empties.empty())\ \{}
+\DoxyCodeLine{00621\ \ \ \ \ \ \ \ \ \ \ \ \ x\ =\ 0;}
+\DoxyCodeLine{00622\ \ \ \ \ \ \ \ \ \ \ \ \ y\ =\ 0;}
+\DoxyCodeLine{00623\ \ \ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{00624\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ p\ =\ empties[rand()\ \%\ empties.size()];}
+\DoxyCodeLine{00625\ \ \ \ \ \ \ \ \ \ \ \ \ x\ \ \ \ \ \ =\ p.first;}
+\DoxyCodeLine{00626\ \ \ \ \ \ \ \ \ \ \ \ \ y\ \ \ \ \ \ =\ p.second;}
+\DoxyCodeLine{00627\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00628\ \ \ \ \ \}}
+\DoxyCodeLine{00629\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{new}\ \mbox{\hyperlink{class_obstacles___move}{Obstacles\_Move}}(x,\ y,\ player-\/>\mbox{\hyperlink{class_player_af56f0bf98c0423a3a75b0848607d03a4}{get\_symbol}}());}
+\DoxyCodeLine{00630\ \}}
+\DoxyCodeLine{00639\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_obstacles___u_i_adeacdd639165000a929dcf97613461a4}{Obstacles\_UI::display\_board\_matrix}}(\textcolor{keyword}{const}\ vector<vector<char>>\&\ matrix)\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00640\ \ \ \ \ \textcolor{keywordtype}{int}\ rows\ =\ matrix.size();}
+\DoxyCodeLine{00641\ \ \ \ \ \textcolor{keywordtype}{int}\ cols\ =\ matrix[0].size();}
+\DoxyCodeLine{00642\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)n\ "{}};}
+\DoxyCodeLine{00643\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ c\ =\ 0;\ c\ <\ cols;\ c++)}
+\DoxyCodeLine{00644\ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}\ "{}}\ <<\ c\ <<\ \textcolor{stringliteral}{"{}\ "{}};}
+\DoxyCodeLine{00645\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)n\ "{}};}
+\DoxyCodeLine{00646\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ c\ =\ 0;\ c\ <\ cols;\ c++)}
+\DoxyCodeLine{00647\ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}-\/-\/-\/"{}};}
+\DoxyCodeLine{00648\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)n"{}};}
+\DoxyCodeLine{00649\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ r\ =\ 0;\ r\ <\ rows;\ r++)\ \{}
+\DoxyCodeLine{00650\ \ \ \ \ \ \ \ \ cout\ <<\ r\ <<\ \textcolor{stringliteral}{"{}\ |\ "{}};}
+\DoxyCodeLine{00651\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ c\ =\ 0;\ c\ <\ cols;\ c++)}
+\DoxyCodeLine{00652\ \ \ \ \ \ \ \ \ \ \ \ \ cout\ <<\ matrix[r][c]\ <<\ \textcolor{stringliteral}{"{}\ |\ "{}};}
+\DoxyCodeLine{00653\ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)n\ "{}};}
+\DoxyCodeLine{00654\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ c\ =\ 0;\ c\ <\ cols;\ c++)}
+\DoxyCodeLine{00655\ \ \ \ \ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}-\/-\/-\/"{}};}
+\DoxyCodeLine{00656\ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)n"{}};}
+\DoxyCodeLine{00657\ \ \ \ \ \}}
+\DoxyCodeLine{00658\ \}}
+
+\end{DoxyCode}

@@ -1,0 +1,312 @@
+\doxysection{SUS\+\_\+\+Board Class Reference}
+\hypertarget{class_s_u_s___board}{}\label{class_s_u_s___board}\index{SUS\_Board@{SUS\_Board}}
+
+
+\doxylink{class_board}{Board} implementation for the S-\/\+U-\/S scoring game.  
+
+
+
+
+{\ttfamily \#include $<$Four-\/individual-\/games-\/part1.\+h$>$}
+
+Inheritance diagram for SUS\+\_\+\+Board\+:\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=2.000000cm]{class_s_u_s___board}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_s_u_s___board_a653be0dfe8070a59361bd228c0b54f71}{SUS\+\_\+\+Board}} ()
+\begin{DoxyCompactList}\small\item\em Construct a new \doxylink{class_s_u_s___board}{SUS\+\_\+\+Board} and initialize cells. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_s_u_s___board_a22679cdc9a91a17fea898c66ad821e45}{update\+\_\+board}} (\mbox{\hyperlink{class_move}{Move}}$<$ char $>$ \texorpdfstring{$\ast$}{*}move) override
+\begin{DoxyCompactList}\small\item\em Apply a move to the board. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_s_u_s___board_a338dc516eaff49482bd4bb79f0b110aa}{display\+\_\+board}} ()
+\begin{DoxyCompactList}\small\item\em Print the current board to standard output. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_s_u_s___board_a2230a0e70a119a14e7e7380ba9b2cb90}{is\+\_\+win}} (\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*}player) override
+\begin{DoxyCompactList}\small\item\em Determine whether the given player has a winning result. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_s_u_s___board_a3761b3ce05e2194ff95893b494a3c933}{is\+\_\+lose}} (\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*}player) override
+\begin{DoxyCompactList}\small\item\em Misere-\/style loss detection not used for SUS. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_s_u_s___board_aeb2ad5ce9bdd10ecf2d3cf06be14e6ca}{is\+\_\+draw}} (\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*}player) override
+\begin{DoxyCompactList}\small\item\em Determine whether the game ended in a draw. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_s_u_s___board_acd2c39612239065da3aea67ac7c27aa4}{game\+\_\+is\+\_\+over}} (\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*}player) override
+\begin{DoxyCompactList}\small\item\em Check if the game is over (any terminal condition). \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{class_s_u_s___board_aa809547a93529d1cd0d5e56698074950}{count\+\_\+\+SUS\+\_\+sequences}} (char player\+\_\+symbol)
+\begin{DoxyCompactList}\small\item\em Count SUS sequences (public wrapper). \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_s_u_s___board_a8c08d00c6ebc118e5f4db67874fb085c}{display\+\_\+final\+\_\+scores}} ()
+\begin{DoxyCompactList}\small\item\em Display final scores and the winner message to stdout. \end{DoxyCompactList}\item 
+string \mbox{\hyperlink{class_s_u_s___board_a6f5774522abc6b748367017b6cd82efe}{get\+\_\+winner\+\_\+message}} ()
+\begin{DoxyCompactList}\small\item\em Build a human-\/readable winner message based on scores. \end{DoxyCompactList}\item 
+\Hypertarget{class_s_u_s___board_aba2532d787404633a6f6884e1d719ddb}\label{class_s_u_s___board_aba2532d787404633a6f6884e1d719ddb} 
+int {\bfseries get\+\_\+player1\+\_\+score} () const
+\item 
+int \mbox{\hyperlink{class_s_u_s___board_a50861f57deec711ec9f0621fc0b062a2}{get\+\_\+player2\+\_\+score}} () const
+\begin{DoxyCompactList}\small\item\em Get \doxylink{class_player}{Player} 2\textquotesingle{}s current score. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{class_board}{Board$<$ char $>$}}}
+\begin{DoxyCompactItemize}
+\item 
+{\bfseries Board} (int \mbox{\hyperlink{class_board_a948d978e3b5fc460559b588f5dee9572}{rows}}, int \mbox{\hyperlink{class_board_afaf8842d9d52ac724e8c2f5642ecafc7}{columns}})
+\begin{DoxyCompactList}\small\item\em Construct a board with given dimensions. \end{DoxyCompactList}\item 
+virtual {\bfseries \texorpdfstring{$\sim$}{\string~}\+Board} ()
+\begin{DoxyCompactList}\small\item\em Virtual destructor. Frees allocated board memory. \end{DoxyCompactList}\item 
+vector$<$ vector$<$ char $>$ $>$ {\bfseries get\+\_\+board\+\_\+matrix} () const
+\begin{DoxyCompactList}\small\item\em Return a copy of the current board as a 2D vector. \end{DoxyCompactList}\item 
+int {\bfseries get\+\_\+rows} () const
+\begin{DoxyCompactList}\small\item\em Get number of rows. \end{DoxyCompactList}\item 
+int {\bfseries get\+\_\+columns} () const
+\begin{DoxyCompactList}\small\item\em Get number of columns. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Additional Inherited Members}
+\doxysubsection*{Protected Attributes inherited from \mbox{\hyperlink{class_board}{Board$<$ char $>$}}}
+\begin{DoxyCompactItemize}
+\item 
+int {\bfseries rows}
+\begin{DoxyCompactList}\small\item\em Number of rows. \end{DoxyCompactList}\item 
+int {\bfseries columns}
+\begin{DoxyCompactList}\small\item\em Number of columns. \end{DoxyCompactList}\item 
+vector$<$ vector$<$ char $>$ $>$ {\bfseries board}
+\begin{DoxyCompactList}\small\item\em 2D vector for the board \end{DoxyCompactList}\item 
+int {\bfseries n\+\_\+moves}
+\begin{DoxyCompactList}\small\item\em Number of moves made. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\doxylink{class_board}{Board} implementation for the S-\/\+U-\/S scoring game. 
+
+A 3x3 board where players place \textquotesingle{}S\textquotesingle{} or \textquotesingle{}U\textquotesingle{} and score points for occurrences of the pattern "{}\+S U S"{} in any row, column, or diagonal. 
+
+\label{doc-constructors}
+\Hypertarget{class_s_u_s___board_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_s_u_s___board_a653be0dfe8070a59361bd228c0b54f71}\index{SUS\_Board@{SUS\_Board}!SUS\_Board@{SUS\_Board}}
+\index{SUS\_Board@{SUS\_Board}!SUS\_Board@{SUS\_Board}}
+\doxysubsubsection{\texorpdfstring{SUS\_Board()}{SUS\_Board()}}
+{\footnotesize\ttfamily \label{class_s_u_s___board_a653be0dfe8070a59361bd228c0b54f71} 
+SUS\+\_\+\+Board\+::\+SUS\+\_\+\+Board (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Construct a new \doxylink{class_s_u_s___board}{SUS\+\_\+\+Board} and initialize cells. 
+
+Constructs a \doxylink{class_s_u_s___board}{SUS\+\_\+\+Board} object.
+
+\begin{DoxyPostcond}{Postcondition}
+All board cells are set to blank\+\_\+symbol, scores are zeroed.
+\end{DoxyPostcond}
+Initializes a 3x3 board with blank symbols (\textquotesingle{}.\textquotesingle{}) and sets both player scores to zero. 
+
+\label{doc-func-members}
+\Hypertarget{class_s_u_s___board_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_s_u_s___board_aa809547a93529d1cd0d5e56698074950}\index{SUS\_Board@{SUS\_Board}!count\_SUS\_sequences@{count\_SUS\_sequences}}
+\index{count\_SUS\_sequences@{count\_SUS\_sequences}!SUS\_Board@{SUS\_Board}}
+\doxysubsubsection{\texorpdfstring{count\_SUS\_sequences()}{count\_SUS\_sequences()}}
+{\footnotesize\ttfamily \label{class_s_u_s___board_aa809547a93529d1cd0d5e56698074950} 
+int SUS\+\_\+\+Board\+::count\+\_\+\+SUS\+\_\+sequences (\begin{DoxyParamCaption}\item[{char}]{player\+\_\+symbol}{}\end{DoxyParamCaption})}
+
+
+
+Count SUS sequences (public wrapper). 
+
+Counts all S-\/\+U-\/S sequences on the board.
+
+
+\begin{DoxyParams}{Parameters}
+{\em player\+\_\+symbol} & Symbol for player (\textquotesingle{}S\textquotesingle{} or \textquotesingle{}U\textquotesingle{}) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Number of SUS sequences (same for both players in this implementation)
+
+Total number of S-\/\+U-\/S sequences found.
+\end{DoxyReturn}
+Checks all 8 possible lines (3 rows, 3 columns, 2 diagonals). \Hypertarget{class_s_u_s___board_a338dc516eaff49482bd4bb79f0b110aa}\index{SUS\_Board@{SUS\_Board}!display\_board@{display\_board}}
+\index{display\_board@{display\_board}!SUS\_Board@{SUS\_Board}}
+\doxysubsubsection{\texorpdfstring{display\_board()}{display\_board()}}
+{\footnotesize\ttfamily \label{class_s_u_s___board_a338dc516eaff49482bd4bb79f0b110aa} 
+void SUS\+\_\+\+Board\+::display\+\_\+board (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Print the current board to standard output. 
+
+Displays the current board state.
+
+Displays a 3x3 grid with \textquotesingle{}S\textquotesingle{}, \textquotesingle{}U\textquotesingle{}, or \textquotesingle{}.\textquotesingle{} for empty cells.
+
+Prints a 3x3 grid with vertical and horizontal separators. \Hypertarget{class_s_u_s___board_a8c08d00c6ebc118e5f4db67874fb085c}\index{SUS\_Board@{SUS\_Board}!display\_final\_scores@{display\_final\_scores}}
+\index{display\_final\_scores@{display\_final\_scores}!SUS\_Board@{SUS\_Board}}
+\doxysubsubsection{\texorpdfstring{display\_final\_scores()}{display\_final\_scores()}}
+{\footnotesize\ttfamily \label{class_s_u_s___board_a8c08d00c6ebc118e5f4db67874fb085c} 
+void SUS\+\_\+\+Board\+::display\+\_\+final\+\_\+scores (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Display final scores and the winner message to stdout. 
+
+Displays final scores and winner declaration.
+
+\begin{DoxyPostcond}{Postcondition}
+Prints both players\textquotesingle{} scores and declares winner or draw.
+\end{DoxyPostcond}
+Shows both players\textquotesingle{} scores and announces winner or draw. \Hypertarget{class_s_u_s___board_acd2c39612239065da3aea67ac7c27aa4}\index{SUS\_Board@{SUS\_Board}!game\_is\_over@{game\_is\_over}}
+\index{game\_is\_over@{game\_is\_over}!SUS\_Board@{SUS\_Board}}
+\doxysubsubsection{\texorpdfstring{game\_is\_over()}{game\_is\_over()}}
+{\footnotesize\ttfamily \label{class_s_u_s___board_acd2c39612239065da3aea67ac7c27aa4} 
+bool SUS\+\_\+\+Board\+::game\+\_\+is\+\_\+over (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*}}]{player}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Check if the game is over (any terminal condition). 
+
+
+\begin{DoxyParams}{Parameters}
+{\em player} & \doxylink{class_player}{Player} pointer (unused) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if the game can no longer continue (board full) 
+\end{DoxyReturn}
+
+
+Implements \mbox{\hyperlink{class_board_ae0e4575ec3cc4b6eb9f367ffb2beed13}{Board$<$ char $>$}}.
+
+\Hypertarget{class_s_u_s___board_a50861f57deec711ec9f0621fc0b062a2}\index{SUS\_Board@{SUS\_Board}!get\_player2\_score@{get\_player2\_score}}
+\index{get\_player2\_score@{get\_player2\_score}!SUS\_Board@{SUS\_Board}}
+\doxysubsubsection{\texorpdfstring{get\_player2\_score()}{get\_player2\_score()}}
+{\footnotesize\ttfamily \label{class_s_u_s___board_a50861f57deec711ec9f0621fc0b062a2} 
+int SUS\+\_\+\+Board\+::get\+\_\+player2\+\_\+score (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Get \doxylink{class_player}{Player} 2\textquotesingle{}s current score. 
+
+\begin{DoxyReturn}{Returns}
+\doxylink{class_player}{Player} 2 score (player using \textquotesingle{}U\textquotesingle{} symbol) 
+\end{DoxyReturn}
+\Hypertarget{class_s_u_s___board_a6f5774522abc6b748367017b6cd82efe}\index{SUS\_Board@{SUS\_Board}!get\_winner\_message@{get\_winner\_message}}
+\index{get\_winner\_message@{get\_winner\_message}!SUS\_Board@{SUS\_Board}}
+\doxysubsubsection{\texorpdfstring{get\_winner\_message()}{get\_winner\_message()}}
+{\footnotesize\ttfamily \label{class_s_u_s___board_a6f5774522abc6b748367017b6cd82efe} 
+string SUS\+\_\+\+Board\+::get\+\_\+winner\+\_\+message (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Build a human-\/readable winner message based on scores. 
+
+\begin{DoxyReturn}{Returns}
+Formatted string with winner/draw information 
+\end{DoxyReturn}
+\Hypertarget{class_s_u_s___board_aeb2ad5ce9bdd10ecf2d3cf06be14e6ca}\index{SUS\_Board@{SUS\_Board}!is\_draw@{is\_draw}}
+\index{is\_draw@{is\_draw}!SUS\_Board@{SUS\_Board}}
+\doxysubsubsection{\texorpdfstring{is\_draw()}{is\_draw()}}
+{\footnotesize\ttfamily \label{class_s_u_s___board_aeb2ad5ce9bdd10ecf2d3cf06be14e6ca} 
+bool SUS\+\_\+\+Board\+::is\+\_\+draw (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*}}]{player}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Determine whether the game ended in a draw. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em player} & \doxylink{class_player}{Player} pointer (unused) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if the board is full and scores are equal 
+\end{DoxyReturn}
+
+
+Implements \mbox{\hyperlink{class_board_a8dbe2a243881986f3e53b45799d377fc}{Board$<$ char $>$}}.
+
+\Hypertarget{class_s_u_s___board_a3761b3ce05e2194ff95893b494a3c933}\index{SUS\_Board@{SUS\_Board}!is\_lose@{is\_lose}}
+\index{is\_lose@{is\_lose}!SUS\_Board@{SUS\_Board}}
+\doxysubsubsection{\texorpdfstring{is\_lose()}{is\_lose()}}
+{\footnotesize\ttfamily \label{class_s_u_s___board_a3761b3ce05e2194ff95893b494a3c933} 
+bool SUS\+\_\+\+Board\+::is\+\_\+lose (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*}}]{player}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Misere-\/style loss detection not used for SUS. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em player} & \doxylink{class_player}{Player} pointer (unused) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Always false for this game implementation. 
+\end{DoxyReturn}
+
+
+Implements \mbox{\hyperlink{class_board_a207d5f6feb77f81c51d1462f0245890d}{Board$<$ char $>$}}.
+
+\Hypertarget{class_s_u_s___board_a2230a0e70a119a14e7e7380ba9b2cb90}\index{SUS\_Board@{SUS\_Board}!is\_win@{is\_win}}
+\index{is\_win@{is\_win}!SUS\_Board@{SUS\_Board}}
+\doxysubsubsection{\texorpdfstring{is\_win()}{is\_win()}}
+{\footnotesize\ttfamily \label{class_s_u_s___board_a2230a0e70a119a14e7e7380ba9b2cb90} 
+bool SUS\+\_\+\+Board\+::is\+\_\+win (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*}}]{player}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Determine whether the given player has a winning result. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em player} & \doxylink{class_player}{Player} pointer to evaluate \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if the game ended and this player has higher score 
+\end{DoxyReturn}
+\begin{DoxyNote}{Note}
+Called only when board is full (9 moves completed) 
+\end{DoxyNote}
+
+
+Implements \mbox{\hyperlink{class_board_ab316fe3e79677b4617fc3d90d6c48f33}{Board$<$ char $>$}}.
+
+\Hypertarget{class_s_u_s___board_a22679cdc9a91a17fea898c66ad821e45}\index{SUS\_Board@{SUS\_Board}!update\_board@{update\_board}}
+\index{update\_board@{update\_board}!SUS\_Board@{SUS\_Board}}
+\doxysubsubsection{\texorpdfstring{update\_board()}{update\_board()}}
+{\footnotesize\ttfamily \label{class_s_u_s___board_a22679cdc9a91a17fea898c66ad821e45} 
+bool SUS\+\_\+\+Board\+::update\+\_\+board (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_move}{Move}}$<$ char $>$ \texorpdfstring{$\ast$}{*}}]{move}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Apply a move to the board. 
+
+Updates the board with a player\textquotesingle{}s move.
+
+\begin{DoxyPrecond}{Precondition}
+move coordinates must be within 0..2 
+\end{DoxyPrecond}
+
+\begin{DoxyParams}{Parameters}
+{\em move} & Pointer to move describing (x,y) and symbol \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if move was valid and applied, false otherwise 
+\end{DoxyReturn}
+\begin{DoxyPostcond}{Postcondition}
+n\+\_\+moves is incremented on successful move and scores updated
+\end{DoxyPostcond}
+
+\begin{DoxyParams}{Parameters}
+{\em move} & Pointer to \doxylink{class_move}{Move} object containing coordinates and symbol. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if move valid and applied, false if invalid.
+\end{DoxyReturn}
+Checks for valid coordinates, empty cell, then places symbol. Updates scores based on newly created S-\/\+U-\/S sequences. 
+
+Implements \mbox{\hyperlink{class_board_a93d9dec601dda58b7e206ccb47633e57}{Board$<$ char $>$}}.
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+include/Four-\/individual-\/games-\/part1.\+h\item 
+src/Four-\/individual-\/games-\/part1.\+cpp\end{DoxyCompactItemize}

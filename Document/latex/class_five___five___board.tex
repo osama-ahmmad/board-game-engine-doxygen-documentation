@@ -1,0 +1,316 @@
+\doxysection{Five\+\_\+\+Five\+\_\+\+Board Class Reference}
+\hypertarget{class_five___five___board}{}\label{class_five___five___board}\index{Five\_Five\_Board@{Five\_Five\_Board}}
+
+
+Represents the 5x5 Tic-\/\+Tac-\/\+Toe board used in the 5x5 variant.  
+
+
+
+
+{\ttfamily \#include $<$Four-\/individual-\/games-\/part2.\+h$>$}
+
+Inheritance diagram for Five\+\_\+\+Five\+\_\+\+Board\+:\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=2.000000cm]{class_five___five___board}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_five___five___board_a1abe9105d05055d4aa8dec7fdff02461}{Five\+\_\+\+Five\+\_\+\+Board}} ()
+\begin{DoxyCompactList}\small\item\em Construct a new 5x5 board and initialize empty cells. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_five___five___board_a4cc2eba1d275b585de837c16a93c4240}{update\+\_\+board}} (\mbox{\hyperlink{class_move}{Move}}$<$ char $>$ \texorpdfstring{$\ast$}{*}move) override
+\begin{DoxyCompactList}\small\item\em Place a symbol on the board. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_five___five___board_ac2d8d897549ccc84c42871c933430064}{is\+\_\+win}} (\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*}player) override
+\begin{DoxyCompactList}\small\item\em Determine whether the given player is a winner after 24 moves. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_five___five___board_a4ae462edd729dd6c3ec679bc6d619e25}{is\+\_\+lose}} (\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*}player) override
+\begin{DoxyCompactList}\small\item\em Not used for this game variant. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_five___five___board_ab21deaaae9ad82e2e655a57018cb7e67}{is\+\_\+draw}} (\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*}player) override
+\begin{DoxyCompactList}\small\item\em Check whether the game resulted in a draw. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_five___five___board_aa48a943a73cca86d6b404b430ac24eeb}{game\+\_\+is\+\_\+over}} (\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*}player) override
+\begin{DoxyCompactList}\small\item\em Determine if the game is over (24 moves reached). \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{class_five___five___board_aa399d87bdf13e3381cd853cacffcc52c}{count\+\_\+threes}} (char sym)
+\begin{DoxyCompactList}\small\item\em Count number of three-\/in-\/a-\/row sequences for a symbol. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_five___five___board_a3d1bd771b28f7ffbe856b76da91aa623}{display\+\_\+final\+\_\+scores}} ()
+\begin{DoxyCompactList}\small\item\em Print final scores and announce the winner. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{class_board}{Board$<$ char $>$}}}
+\begin{DoxyCompactItemize}
+\item 
+{\bfseries Board} (int \mbox{\hyperlink{class_board_a948d978e3b5fc460559b588f5dee9572}{rows}}, int \mbox{\hyperlink{class_board_afaf8842d9d52ac724e8c2f5642ecafc7}{columns}})
+\begin{DoxyCompactList}\small\item\em Construct a board with given dimensions. \end{DoxyCompactList}\item 
+virtual {\bfseries \texorpdfstring{$\sim$}{\string~}\+Board} ()
+\begin{DoxyCompactList}\small\item\em Virtual destructor. Frees allocated board memory. \end{DoxyCompactList}\item 
+vector$<$ vector$<$ char $>$ $>$ {\bfseries get\+\_\+board\+\_\+matrix} () const
+\begin{DoxyCompactList}\small\item\em Return a copy of the current board as a 2D vector. \end{DoxyCompactList}\item 
+int {\bfseries get\+\_\+rows} () const
+\begin{DoxyCompactList}\small\item\em Get number of rows. \end{DoxyCompactList}\item 
+int {\bfseries get\+\_\+columns} () const
+\begin{DoxyCompactList}\small\item\em Get number of columns. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Additional Inherited Members}
+\doxysubsection*{Protected Attributes inherited from \mbox{\hyperlink{class_board}{Board$<$ char $>$}}}
+\begin{DoxyCompactItemize}
+\item 
+int {\bfseries rows}
+\begin{DoxyCompactList}\small\item\em Number of rows. \end{DoxyCompactList}\item 
+int {\bfseries columns}
+\begin{DoxyCompactList}\small\item\em Number of columns. \end{DoxyCompactList}\item 
+vector$<$ vector$<$ char $>$ $>$ {\bfseries board}
+\begin{DoxyCompactList}\small\item\em 2D vector for the board \end{DoxyCompactList}\item 
+int {\bfseries n\+\_\+moves}
+\begin{DoxyCompactList}\small\item\em Number of moves made. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Represents the 5x5 Tic-\/\+Tac-\/\+Toe board used in the 5x5 variant. 
+
+Players place marks until 24 moves are made. The winner is the player with the most three-\/in-\/a-\/row sequences after 24 moves. 
+
+\label{doc-constructors}
+\Hypertarget{class_five___five___board_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_five___five___board_a1abe9105d05055d4aa8dec7fdff02461}\index{Five\_Five\_Board@{Five\_Five\_Board}!Five\_Five\_Board@{Five\_Five\_Board}}
+\index{Five\_Five\_Board@{Five\_Five\_Board}!Five\_Five\_Board@{Five\_Five\_Board}}
+\doxysubsubsection{\texorpdfstring{Five\_Five\_Board()}{Five\_Five\_Board()}}
+{\footnotesize\ttfamily \label{class_five___five___board_a1abe9105d05055d4aa8dec7fdff02461} 
+Five\+\_\+\+Five\+\_\+\+Board\+::\+Five\+\_\+\+Five\+\_\+\+Board (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Construct a new 5x5 board and initialize empty cells. 
+
+Construct a new \doxylink{class_five___five___board}{Five\+\_\+\+Five\+\_\+\+Board} object and initialize the board.
+
+Initializes a 5x5 board with blank spaces and resets the move counter. \begin{DoxyPostcond}{Postcondition}
+All board cells are set to \textquotesingle{} \textquotesingle{}. 
+\end{DoxyPostcond}
+
+
+\label{doc-func-members}
+\Hypertarget{class_five___five___board_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_five___five___board_aa399d87bdf13e3381cd853cacffcc52c}\index{Five\_Five\_Board@{Five\_Five\_Board}!count\_threes@{count\_threes}}
+\index{count\_threes@{count\_threes}!Five\_Five\_Board@{Five\_Five\_Board}}
+\doxysubsubsection{\texorpdfstring{count\_threes()}{count\_threes()}}
+{\footnotesize\ttfamily \label{class_five___five___board_aa399d87bdf13e3381cd853cacffcc52c} 
+int Five\+\_\+\+Five\+\_\+\+Board\+::count\+\_\+threes (\begin{DoxyParamCaption}\item[{char}]{sym}{}\end{DoxyParamCaption})}
+
+
+
+Count number of three-\/in-\/a-\/row sequences for a symbol. 
+
+Count all three-\/in-\/a-\/row sequences for the given symbol.
+
+
+\begin{DoxyParams}{Parameters}
+{\em sym} & Character symbol (\textquotesingle{}X\textquotesingle{} or \textquotesingle{}O\textquotesingle{}) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Integer count of three-\/in-\/a-\/row sequences for sym
+\end{DoxyReturn}
+
+\begin{DoxyParams}{Parameters}
+{\em sym} & Character symbol to search for (\textquotesingle{}X\textquotesingle{} or \textquotesingle{}O\textquotesingle{}) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Number of distinct three-\/in-\/a-\/row occurrences on the 5x5 board 
+\end{DoxyReturn}
+\begin{DoxyNote}{Note}
+Sequences are counted in horizontal, vertical and both diagonal directions. 
+\end{DoxyNote}
+\Hypertarget{class_five___five___board_a3d1bd771b28f7ffbe856b76da91aa623}\index{Five\_Five\_Board@{Five\_Five\_Board}!display\_final\_scores@{display\_final\_scores}}
+\index{display\_final\_scores@{display\_final\_scores}!Five\_Five\_Board@{Five\_Five\_Board}}
+\doxysubsubsection{\texorpdfstring{display\_final\_scores()}{display\_final\_scores()}}
+{\footnotesize\ttfamily \label{class_five___five___board_a3d1bd771b28f7ffbe856b76da91aa623} 
+void Five\+\_\+\+Five\+\_\+\+Board\+::display\+\_\+final\+\_\+scores (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Print final scores and announce the winner. 
+
+Display final scores and announce the winner to standard output.
+
+\begin{DoxyPostcond}{Postcondition}
+Prints counts of three-\/in-\/a-\/rows and declares winner or draw. 
+\end{DoxyPostcond}
+\Hypertarget{class_five___five___board_aa48a943a73cca86d6b404b430ac24eeb}\index{Five\_Five\_Board@{Five\_Five\_Board}!game\_is\_over@{game\_is\_over}}
+\index{game\_is\_over@{game\_is\_over}!Five\_Five\_Board@{Five\_Five\_Board}}
+\doxysubsubsection{\texorpdfstring{game\_is\_over()}{game\_is\_over()}}
+{\footnotesize\ttfamily \label{class_five___five___board_aa48a943a73cca86d6b404b430ac24eeb} 
+bool Five\+\_\+\+Five\+\_\+\+Board\+::game\+\_\+is\+\_\+over (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*}}]{player}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Determine if the game is over (24 moves reached). 
+
+Check whether the 5x5 game is over.
+
+
+\begin{DoxyParams}{Parameters}
+{\em player} & Pointer to player (unused) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if the final move count has been reached
+\end{DoxyReturn}
+
+\begin{DoxyParams}{Parameters}
+{\em player} & Unused \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if the final move count (24) has been reached 
+\end{DoxyReturn}
+
+
+Implements \mbox{\hyperlink{class_board_ae0e4575ec3cc4b6eb9f367ffb2beed13}{Board$<$ char $>$}}.
+
+\Hypertarget{class_five___five___board_ab21deaaae9ad82e2e655a57018cb7e67}\index{Five\_Five\_Board@{Five\_Five\_Board}!is\_draw@{is\_draw}}
+\index{is\_draw@{is\_draw}!Five\_Five\_Board@{Five\_Five\_Board}}
+\doxysubsubsection{\texorpdfstring{is\_draw()}{is\_draw()}}
+{\footnotesize\ttfamily \label{class_five___five___board_ab21deaaae9ad82e2e655a57018cb7e67} 
+bool Five\+\_\+\+Five\+\_\+\+Board\+::is\+\_\+draw (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*}}]{player}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Check whether the game resulted in a draw. 
+
+Check whether the 5x5 game ended in a draw.
+
+
+\begin{DoxyParams}{Parameters}
+{\em player} & Pointer to player (unused) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if both players have the same number of three-\/in-\/a-\/rows
+\end{DoxyReturn}
+
+\begin{DoxyParams}{Parameters}
+{\em player} & Unused \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if n\+\_\+moves == 24 and both players have equal three-\/in-\/a-\/row counts 
+\end{DoxyReturn}
+
+
+Implements \mbox{\hyperlink{class_board_a8dbe2a243881986f3e53b45799d377fc}{Board$<$ char $>$}}.
+
+\Hypertarget{class_five___five___board_a4ae462edd729dd6c3ec679bc6d619e25}\index{Five\_Five\_Board@{Five\_Five\_Board}!is\_lose@{is\_lose}}
+\index{is\_lose@{is\_lose}!Five\_Five\_Board@{Five\_Five\_Board}}
+\doxysubsubsection{\texorpdfstring{is\_lose()}{is\_lose()}}
+{\footnotesize\ttfamily \label{class_five___five___board_a4ae462edd729dd6c3ec679bc6d619e25} 
+bool Five\+\_\+\+Five\+\_\+\+Board\+::is\+\_\+lose (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*}}]{player}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Not used for this game variant. 
+
+Not applicable for Five-\/\+Five variant; placeholder for interface.
+
+\begin{DoxyReturn}{Returns}
+Always returns false.
+\end{DoxyReturn}
+
+\begin{DoxyParams}{Parameters}
+{\em player} & Unused \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+false always 
+\end{DoxyReturn}
+
+
+Implements \mbox{\hyperlink{class_board_a207d5f6feb77f81c51d1462f0245890d}{Board$<$ char $>$}}.
+
+\Hypertarget{class_five___five___board_ac2d8d897549ccc84c42871c933430064}\index{Five\_Five\_Board@{Five\_Five\_Board}!is\_win@{is\_win}}
+\index{is\_win@{is\_win}!Five\_Five\_Board@{Five\_Five\_Board}}
+\doxysubsubsection{\texorpdfstring{is\_win()}{is\_win()}}
+{\footnotesize\ttfamily \label{class_five___five___board_ac2d8d897549ccc84c42871c933430064} 
+bool Five\+\_\+\+Five\+\_\+\+Board\+::is\+\_\+win (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*}}]{player}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Determine whether the given player is a winner after 24 moves. 
+
+Determine whether the specified player wins after all moves.
+
+
+\begin{DoxyParams}{Parameters}
+{\em player} & Pointer to player to evaluate \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if the player has more three-\/in-\/a-\/row sequences than opponent
+\end{DoxyReturn}
+
+\begin{DoxyParams}{Parameters}
+{\em player} & Pointer to the player to evaluate \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if the player has strictly more three-\/in-\/a-\/row sequences than the opponent when n\+\_\+moves == 24 
+\end{DoxyReturn}
+\begin{DoxyPrecond}{Precondition}
+This check is meaningful only when n\+\_\+moves == 24 
+\end{DoxyPrecond}
+
+
+Implements \mbox{\hyperlink{class_board_ab316fe3e79677b4617fc3d90d6c48f33}{Board$<$ char $>$}}.
+
+\Hypertarget{class_five___five___board_a4cc2eba1d275b585de837c16a93c4240}\index{Five\_Five\_Board@{Five\_Five\_Board}!update\_board@{update\_board}}
+\index{update\_board@{update\_board}!Five\_Five\_Board@{Five\_Five\_Board}}
+\doxysubsubsection{\texorpdfstring{update\_board()}{update\_board()}}
+{\footnotesize\ttfamily \label{class_five___five___board_a4cc2eba1d275b585de837c16a93c4240} 
+bool Five\+\_\+\+Five\+\_\+\+Board\+::update\+\_\+board (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_move}{Move}}$<$ char $>$ \texorpdfstring{$\ast$}{*}}]{move}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Place a symbol on the board. 
+
+Apply a move on the 5x5 board.
+
+\begin{DoxyPrecond}{Precondition}
+move coordinates must be between 0 and 4 (inclusive) 
+\end{DoxyPrecond}
+
+\begin{DoxyParams}{Parameters}
+{\em move} & Pointer to \doxylink{class_move}{Move$<$char$>$} containing (x,y) and symbol \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if the move was valid and applied 
+\end{DoxyReturn}
+\begin{DoxyPostcond}{Postcondition}
+n\+\_\+moves is incremented on successful placement
+\end{DoxyPostcond}
+\begin{DoxyPrecond}{Precondition}
+move coordinates must be in the range 0..4 or sentinel (-\/1,-\/1) for pass 
+\end{DoxyPrecond}
+
+\begin{DoxyParams}{Parameters}
+{\em move} & Pointer to \doxylink{class_move}{Move$<$char$>$} containing x, y and symbol \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if the move was valid and applied; false otherwise 
+\end{DoxyReturn}
+\begin{DoxyPostcond}{Postcondition}
+On success, the board cell is set and n\+\_\+moves is incremented 
+\end{DoxyPostcond}
+\begin{DoxyNote}{Note}
+If n\+\_\+moves \texorpdfstring{$>$}{>}= 24 the function allows a final placeholder write as part of end-\/of-\/game handling. 
+\end{DoxyNote}
+
+
+Implements \mbox{\hyperlink{class_board_a93d9dec601dda58b7e206ccb47633e57}{Board$<$ char $>$}}.
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+include/Four-\/individual-\/games-\/part2.\+h\item 
+src/Four-\/individual-\/games-\/part2.\+cpp\end{DoxyCompactItemize}

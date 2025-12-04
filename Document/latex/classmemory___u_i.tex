@@ -1,0 +1,138 @@
+\doxysection{memory\+\_\+\+UI Class Reference}
+\hypertarget{classmemory___u_i}{}\label{classmemory___u_i}\index{memory\_UI@{memory\_UI}}
+
+
+\doxylink{class_u_i}{UI} for the Memory Tic-\/\+Tac-\/\+Toe game.  
+
+
+
+
+{\ttfamily \#include $<$group\+\_\+games\+\_\+bonus.\+h$>$}
+
+Inheritance diagram for memory\+\_\+\+UI\+:\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=2.000000cm]{classmemory___u_i}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classmemory___u_i_af0e56efd4579853130df9f326e2f7c25}\label{classmemory___u_i_af0e56efd4579853130df9f326e2f7c25} 
+{\bfseries memory\+\_\+\+UI} ()
+\begin{DoxyCompactList}\small\item\em Construct a new \doxylink{classmemory___u_i}{memory\+\_\+\+UI} displaying a welcome message. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classmemory___u_i_ab0f2a8024bc93241ced0fc9dd29b72a0}{create\+\_\+player}} (string \&name, char symbol, \mbox{\hyperlink{_board_game___classes_8h_abe590f3c9109f404f003d5d7e4f0fccf}{Player\+Type}} type) override
+\begin{DoxyCompactList}\small\item\em Create a player for the memory game. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{class_move}{Move}}$<$ char $>$ \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classmemory___u_i_adcd17feb8f3d84b7ee514be774267475}{get\+\_\+move}} (\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*}player) override
+\begin{DoxyCompactList}\small\item\em Request the next move from a player (human or computer). \end{DoxyCompactList}\item 
+\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classmemory___u_i_a185d28248add00f6184fe322dccfd891}{setup\+\_\+players}} () override
+\begin{DoxyCompactList}\small\item\em Interactive setup for two players in memory game. \end{DoxyCompactList}\item 
+\Hypertarget{classmemory___u_i_a75431ca071c1a6a0d8c8414cdf4a6941}\label{classmemory___u_i_a75431ca071c1a6a0d8c8414cdf4a6941} 
+void {\bfseries display\+\_\+memory\+\_\+rules} ()
+\begin{DoxyCompactList}\small\item\em Print the memory game rules to standard output. \end{DoxyCompactList}\item 
+\Hypertarget{classmemory___u_i_ab3488af43b0b97c30d006de0989712e3}\label{classmemory___u_i_ab3488af43b0b97c30d006de0989712e3} 
+bool {\bfseries is\+\_\+move\+\_\+valid} (int x, int y)
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{class_u_i}{UI$<$ char $>$}}}
+\begin{DoxyCompactItemize}
+\item 
+{\bfseries UI} (string message, int cell\+\_\+display\+\_\+width)
+\begin{DoxyCompactList}\small\item\em Construct the \doxylink{class_u_i}{UI} and display a welcome message. \end{DoxyCompactList}\item 
+void {\bfseries display\+\_\+message} (string message)
+\begin{DoxyCompactList}\small\item\em Display any message to the user. \end{DoxyCompactList}\item 
+void {\bfseries display\+\_\+board\+\_\+matrix} (const vector$<$ vector$<$ char $>$ $>$ \&matrix) const
+\begin{DoxyCompactList}\small\item\em Display the current board matrix in formatted form. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Additional Inherited Members}
+\doxysubsection*{Protected Member Functions inherited from \mbox{\hyperlink{class_u_i}{UI$<$ char $>$}}}
+\begin{DoxyCompactItemize}
+\item 
+string {\bfseries get\+\_\+player\+\_\+name} (string player\+\_\+label)
+\begin{DoxyCompactList}\small\item\em Ask the user for the player\textquotesingle{}s name. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{_board_game___classes_8h_abe590f3c9109f404f003d5d7e4f0fccf}{Player\+Type}} {\bfseries get\+\_\+player\+\_\+type\+\_\+choice} (string player\+\_\+label, const vector$<$ string $>$ \&options)
+\begin{DoxyCompactList}\small\item\em Ask the user to choose the player type from a list. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Protected Attributes inherited from \mbox{\hyperlink{class_u_i}{UI$<$ char $>$}}}
+\begin{DoxyCompactItemize}
+\item 
+int {\bfseries cell\+\_\+width}
+\begin{DoxyCompactList}\small\item\em Width of each displayed board cell. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\doxylink{class_u_i}{UI} for the Memory Tic-\/\+Tac-\/\+Toe game. 
+
+Handles interactive player setup, move entry, and rule display for the hidden-\/symbol memory variant. 
+
+\label{doc-func-members}
+\Hypertarget{classmemory___u_i_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classmemory___u_i_ab0f2a8024bc93241ced0fc9dd29b72a0}\index{memory\_UI@{memory\_UI}!create\_player@{create\_player}}
+\index{create\_player@{create\_player}!memory\_UI@{memory\_UI}}
+\doxysubsubsection{\texorpdfstring{create\_player()}{create\_player()}}
+{\footnotesize\ttfamily \label{classmemory___u_i_ab0f2a8024bc93241ced0fc9dd29b72a0} 
+\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*} memory\+\_\+\+UI\+::create\+\_\+player (\begin{DoxyParamCaption}\item[{string \&}]{name}{, }\item[{char}]{symbol}{, }\item[{\mbox{\hyperlink{_board_game___classes_8h_abe590f3c9109f404f003d5d7e4f0fccf}{Player\+Type}}}]{type}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Create a player for the memory game. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em name} & \doxylink{class_player}{Player} name \\
+\hline
+{\em symbol} & Symbol assigned to player (\textquotesingle{}X\textquotesingle{}/\textquotesingle{}O\textquotesingle{}) \\
+\hline
+{\em type} & \doxylink{_board_game___classes_8h_abe590f3c9109f404f003d5d7e4f0fccf}{Player\+Type} (HUMAN/\+COMPUTER) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Allocated \doxylink{class_player}{Player$<$char$>$}\texorpdfstring{$\ast$}{*} 
+\end{DoxyReturn}
+
+
+Implements \mbox{\hyperlink{class_u_i_af9f043033208286cd56240a1f060dd7b}{UI$<$ char $>$}}.
+
+\Hypertarget{classmemory___u_i_adcd17feb8f3d84b7ee514be774267475}\index{memory\_UI@{memory\_UI}!get\_move@{get\_move}}
+\index{get\_move@{get\_move}!memory\_UI@{memory\_UI}}
+\doxysubsubsection{\texorpdfstring{get\_move()}{get\_move()}}
+{\footnotesize\ttfamily \label{classmemory___u_i_adcd17feb8f3d84b7ee514be774267475} 
+\mbox{\hyperlink{class_move}{Move}}$<$ char $>$ \texorpdfstring{$\ast$}{*} memory\+\_\+\+UI\+::get\+\_\+move (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*}}]{player}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Request the next move from a player (human or computer). 
+
+
+\begin{DoxyParams}{Parameters}
+{\em player} & Pointer to the active player \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Dynamically allocated \doxylink{class_move}{Move$<$char$>$}\texorpdfstring{$\ast$}{*} describing the chosen move 
+\end{DoxyReturn}
+
+
+Implements \mbox{\hyperlink{class_u_i_a8befa259c38c57e6ae2e8ed81c476337}{UI$<$ char $>$}}.
+
+\Hypertarget{classmemory___u_i_a185d28248add00f6184fe322dccfd891}\index{memory\_UI@{memory\_UI}!setup\_players@{setup\_players}}
+\index{setup\_players@{setup\_players}!memory\_UI@{memory\_UI}}
+\doxysubsubsection{\texorpdfstring{setup\_players()}{setup\_players()}}
+{\footnotesize\ttfamily \label{classmemory___u_i_a185d28248add00f6184fe322dccfd891} 
+\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*} memory\+\_\+\+UI\+::setup\+\_\+players (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Interactive setup for two players in memory game. 
+
+\begin{DoxyReturn}{Returns}
+Dynamically allocated array of two \doxylink{class_player}{Player$<$char$>$}\texorpdfstring{$\ast$}{*} 
+\end{DoxyReturn}
+
+
+Reimplemented from \mbox{\hyperlink{class_u_i_a6966a040c995b2292e5edddaa94f889a}{UI$<$ char $>$}}.
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+include/\mbox{\hyperlink{group__games__bonus_8h}{group\+\_\+games\+\_\+bonus.\+h}}\item 
+src/group\+\_\+games\+\_\+bonus.\+cpp\end{DoxyCompactItemize}

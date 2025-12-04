@@ -1,0 +1,322 @@
+\doxysection{Misere\+\_\+\+Board Class Reference}
+\hypertarget{class_misere___board}{}\label{class_misere___board}\index{Misere\_Board@{Misere\_Board}}
+
+
+Game board for Misere Tic-\/\+Tac-\/\+Toe with reversed win condition.  
+
+
+
+
+{\ttfamily \#include $<$Four-\/individual-\/games-\/part1.\+h$>$}
+
+Inheritance diagram for Misere\+\_\+\+Board\+:\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=2.000000cm]{class_misere___board}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_misere___board_af98de28668fd6c3a9b6d6b1da82c643e}{Misere\+\_\+\+Board}} ()
+\begin{DoxyCompactList}\small\item\em Default constructor for \doxylink{class_misere___board}{Misere\+\_\+\+Board}. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_misere___board_a32c93d676416311b19754f60b1468450}{update\+\_\+board}} (\mbox{\hyperlink{class_move}{Move}}$<$ char $>$ \texorpdfstring{$\ast$}{*}move) override
+\begin{DoxyCompactList}\small\item\em Updates the board with a new move. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_misere___board_aea6c6a5249f718caa00e52219dd90b14}{is\+\_\+win}} (\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*}player) override
+\begin{DoxyCompactList}\small\item\em Checks if player has won. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_misere___board_a186fb7b780c5d17db6919b352dcb3194}{is\+\_\+lose}} (\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*}player) override
+\begin{DoxyCompactList}\small\item\em Checks if player has lost the game. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_misere___board_aab74b353342b36b268bd2c46f5c788f9}{is\+\_\+draw}} (\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*}player) override
+\begin{DoxyCompactList}\small\item\em Checks if game ended in a draw. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_misere___board_afcca94e613d7d43fac5f6fe841d1d760}{game\+\_\+is\+\_\+over}} (\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*}player) override
+\begin{DoxyCompactList}\small\item\em Checks if game has ended. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{class_board}{Board$<$ char $>$}}}
+\begin{DoxyCompactItemize}
+\item 
+{\bfseries Board} (int \mbox{\hyperlink{class_board_a948d978e3b5fc460559b588f5dee9572}{rows}}, int \mbox{\hyperlink{class_board_afaf8842d9d52ac724e8c2f5642ecafc7}{columns}})
+\begin{DoxyCompactList}\small\item\em Construct a board with given dimensions. \end{DoxyCompactList}\item 
+virtual {\bfseries \texorpdfstring{$\sim$}{\string~}\+Board} ()
+\begin{DoxyCompactList}\small\item\em Virtual destructor. Frees allocated board memory. \end{DoxyCompactList}\item 
+vector$<$ vector$<$ char $>$ $>$ {\bfseries get\+\_\+board\+\_\+matrix} () const
+\begin{DoxyCompactList}\small\item\em Return a copy of the current board as a 2D vector. \end{DoxyCompactList}\item 
+int {\bfseries get\+\_\+rows} () const
+\begin{DoxyCompactList}\small\item\em Get number of rows. \end{DoxyCompactList}\item 
+int {\bfseries get\+\_\+columns} () const
+\begin{DoxyCompactList}\small\item\em Get number of columns. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Additional Inherited Members}
+\doxysubsection*{Protected Attributes inherited from \mbox{\hyperlink{class_board}{Board$<$ char $>$}}}
+\begin{DoxyCompactItemize}
+\item 
+int {\bfseries rows}
+\begin{DoxyCompactList}\small\item\em Number of rows. \end{DoxyCompactList}\item 
+int {\bfseries columns}
+\begin{DoxyCompactList}\small\item\em Number of columns. \end{DoxyCompactList}\item 
+vector$<$ vector$<$ char $>$ $>$ {\bfseries board}
+\begin{DoxyCompactList}\small\item\em 2D vector for the board \end{DoxyCompactList}\item 
+int {\bfseries n\+\_\+moves}
+\begin{DoxyCompactList}\small\item\em Number of moves made. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Game board for Misere Tic-\/\+Tac-\/\+Toe with reversed win condition. 
+
+Manages a standard 3x3 board where the rules are inverted\+:
+\begin{DoxyItemize}
+\item Getting 3 in a row = LOSS (not win)
+\item Goal\+: Force opponent to get 3 in a row
+\item Draw\+: \doxylink{class_board}{Board} full with no one getting 3 in a row
+\end{DoxyItemize}
+
+Key differences from standard Tic-\/\+Tac-\/\+Toe\+:
+\begin{DoxyItemize}
+\item \doxylink{class_misere___board_aea6c6a5249f718caa00e52219dd90b14}{is\+\_\+win()} always returns false
+\item \doxylink{class_misere___board_a186fb7b780c5d17db6919b352dcb3194}{is\+\_\+lose()} checks for 3 in a row (which means you lost)
+\item Strategic gameplay requires avoiding creating lines 
+\end{DoxyItemize}
+
+\label{doc-constructors}
+\Hypertarget{class_misere___board_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_misere___board_af98de28668fd6c3a9b6d6b1da82c643e}\index{Misere\_Board@{Misere\_Board}!Misere\_Board@{Misere\_Board}}
+\index{Misere\_Board@{Misere\_Board}!Misere\_Board@{Misere\_Board}}
+\doxysubsubsection{\texorpdfstring{Misere\_Board()}{Misere\_Board()}}
+{\footnotesize\ttfamily \label{class_misere___board_af98de28668fd6c3a9b6d6b1da82c643e} 
+Misere\+\_\+\+Board\+::\+Misere\+\_\+\+Board (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Default constructor for \doxylink{class_misere___board}{Misere\+\_\+\+Board}. 
+
+Constructor implementation for \doxylink{class_misere___board}{Misere\+\_\+\+Board}.
+
+Initializes a 3x3 board with all cells empty (\textquotesingle{} \textquotesingle{})
+
+Initializes board by\+:
+\begin{DoxyItemize}
+\item Calling base \doxylink{class_board}{Board} constructor with 3x3 dimensions
+\item Setting all cells to empty (\textquotesingle{} \textquotesingle{})
+\item Resetting move counter 
+\end{DoxyItemize}
+
+\label{doc-func-members}
+\Hypertarget{class_misere___board_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_misere___board_afcca94e613d7d43fac5f6fe841d1d760}\index{Misere\_Board@{Misere\_Board}!game\_is\_over@{game\_is\_over}}
+\index{game\_is\_over@{game\_is\_over}!Misere\_Board@{Misere\_Board}}
+\doxysubsubsection{\texorpdfstring{game\_is\_over()}{game\_is\_over()}}
+{\footnotesize\ttfamily \label{class_misere___board_afcca94e613d7d43fac5f6fe841d1d760} 
+bool Misere\+\_\+\+Board\+::game\+\_\+is\+\_\+over (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*}}]{player}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Checks if game has ended. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em player} & Pointer to \doxylink{class_player}{Player} object \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if player lost or game is drawn
+\end{DoxyReturn}
+
+\begin{DoxyParams}{Parameters}
+{\em player} & Pointer to \doxylink{class_player}{Player} object \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if player lost or game is drawn
+\end{DoxyReturn}
+Game ends when\+:
+\begin{DoxyItemize}
+\item \doxylink{class_player}{Player} gets 3 in a row (loses)
+\item \doxylink{class_board}{Board} is full without anyone losing (draw) 
+\end{DoxyItemize}
+
+Implements \mbox{\hyperlink{class_board_ae0e4575ec3cc4b6eb9f367ffb2beed13}{Board$<$ char $>$}}.
+
+\Hypertarget{class_misere___board_aab74b353342b36b268bd2c46f5c788f9}\index{Misere\_Board@{Misere\_Board}!is\_draw@{is\_draw}}
+\index{is\_draw@{is\_draw}!Misere\_Board@{Misere\_Board}}
+\doxysubsubsection{\texorpdfstring{is\_draw()}{is\_draw()}}
+{\footnotesize\ttfamily \label{class_misere___board_aab74b353342b36b268bd2c46f5c788f9} 
+bool Misere\+\_\+\+Board\+::is\+\_\+draw (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*}}]{player}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Checks if game ended in a draw. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em player} & Pointer to \doxylink{class_player}{Player} object \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if board full (9 moves) and player didn\textquotesingle{}t lose
+\end{DoxyReturn}
+Draw condition\+: All cells filled without anyone getting 3 in a row
+
+
+\begin{DoxyParams}{Parameters}
+{\em player} & Pointer to \doxylink{class_player}{Player} object \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if board full and no one lost, false otherwise
+\end{DoxyReturn}
+Draw occurs when\+:
+\begin{DoxyItemize}
+\item All 9 cells are filled (n\+\_\+moves == 9)
+\item Current player hasn\textquotesingle{}t lost (no 3 in a row)
+\end{DoxyItemize}
+
+In Misere, a draw means both players successfully avoided creating 3 in a row throughout the entire game. 
+
+Implements \mbox{\hyperlink{class_board_a8dbe2a243881986f3e53b45799d377fc}{Board$<$ char $>$}}.
+
+\Hypertarget{class_misere___board_a186fb7b780c5d17db6919b352dcb3194}\index{Misere\_Board@{Misere\_Board}!is\_lose@{is\_lose}}
+\index{is\_lose@{is\_lose}!Misere\_Board@{Misere\_Board}}
+\doxysubsubsection{\texorpdfstring{is\_lose()}{is\_lose()}}
+{\footnotesize\ttfamily \label{class_misere___board_a186fb7b780c5d17db6919b352dcb3194} 
+bool Misere\+\_\+\+Board\+::is\+\_\+lose (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*}}]{player}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Checks if player has lost the game. 
+
+Checks if player has lost by getting 3 in a row.
+
+
+\begin{DoxyParams}{Parameters}
+{\em player} & Pointer to \doxylink{class_player}{Player} object \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if player got 3 of their symbols in a row (loss condition)
+\end{DoxyReturn}
+Checks all possible 3-\/in-\/a-\/row combinations\+:
+\begin{DoxyItemize}
+\item All 3 rows (horizontal)
+\item All 3 columns (vertical)
+\item 2 diagonals (main and anti)
+\end{DoxyItemize}
+
+Loss occurs when player creates\+:
+\begin{DoxyItemize}
+\item XXX or OOO in any row
+\item XXX or OOO in any column
+\item XXX or OOO in any diagonal
+\end{DoxyItemize}
+
+
+\begin{DoxyParams}{Parameters}
+{\em player} & Pointer to \doxylink{class_player}{Player} object \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if player has 3 of their symbols in a row, false otherwise
+\end{DoxyReturn}
+Uses lambda function to check if three cells match player\textquotesingle{}s symbol. Checks all 8 possible winning lines\+:
+\begin{DoxyItemize}
+\item 3 rows\+: (0,0-\/0,2), (1,0-\/1,2), (2,0-\/2,2)
+\item 3 columns\+: (0,0-\/2,0), (0,1-\/2,1), (0,2-\/2,2)
+\item 2 diagonals\+: (0,0-\/2,2), (0,2-\/2,0)
+\end{DoxyItemize}
+
+Important\+: In Misere, achieving 3 in a row = LOSS, not win!
+
+\begin{DoxyNote}{Note}
+Lambda function three() simplifies checking if 3 cells match 
+\end{DoxyNote}
+
+
+Implements \mbox{\hyperlink{class_board_a207d5f6feb77f81c51d1462f0245890d}{Board$<$ char $>$}}.
+
+\Hypertarget{class_misere___board_aea6c6a5249f718caa00e52219dd90b14}\index{Misere\_Board@{Misere\_Board}!is\_win@{is\_win}}
+\index{is\_win@{is\_win}!Misere\_Board@{Misere\_Board}}
+\doxysubsubsection{\texorpdfstring{is\_win()}{is\_win()}}
+{\footnotesize\ttfamily \label{class_misere___board_aea6c6a5249f718caa00e52219dd90b14} 
+bool Misere\+\_\+\+Board\+::is\+\_\+win (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*}}]{player}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Checks if player has won. 
+
+Checks if player has won (always false in Misere).
+
+
+\begin{DoxyParams}{Parameters}
+{\em player} & Pointer to \doxylink{class_player}{Player} object \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Always returns false (no winning in Misere -\/ only losing) 
+\end{DoxyReturn}
+\begin{DoxyNote}{Note}
+In Misere, getting 3 in a row means you LOSE, not win
+\end{DoxyNote}
+
+\begin{DoxyParams}{Parameters}
+{\em player} & Pointer to \doxylink{class_player}{Player} object (unused) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Always returns false
+\end{DoxyReturn}
+In Misere Tic-\/\+Tac-\/\+Toe, there is no "{}winning"{} -\/ only "{}not losing"{}. Getting 3 in a row means you LOSE, so \doxylink{class_misere___board_aea6c6a5249f718caa00e52219dd90b14}{is\+\_\+win()} always returns false. The game focuses on the \doxylink{class_misere___board_a186fb7b780c5d17db6919b352dcb3194}{is\+\_\+lose()} condition instead. 
+
+Implements \mbox{\hyperlink{class_board_ab316fe3e79677b4617fc3d90d6c48f33}{Board$<$ char $>$}}.
+
+\Hypertarget{class_misere___board_a32c93d676416311b19754f60b1468450}\index{Misere\_Board@{Misere\_Board}!update\_board@{update\_board}}
+\index{update\_board@{update\_board}!Misere\_Board@{Misere\_Board}}
+\doxysubsubsection{\texorpdfstring{update\_board()}{update\_board()}}
+{\footnotesize\ttfamily \label{class_misere___board_a32c93d676416311b19754f60b1468450} 
+bool Misere\+\_\+\+Board\+::update\+\_\+board (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_move}{Move}}$<$ char $>$ \texorpdfstring{$\ast$}{*}}]{move}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Updates the board with a new move. 
+
+Updates board with player\textquotesingle{}s move.
+
+
+\begin{DoxyParams}{Parameters}
+{\em move} & Pointer to \doxylink{class_move}{Move} object containing position and symbol \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if move valid and applied, false otherwise
+\end{DoxyReturn}
+Validation\+:
+\begin{DoxyItemize}
+\item Position must be within bounds (0-\/2 for both x and y)
+\item Cell must be empty (\textquotesingle{} \textquotesingle{})
+\end{DoxyItemize}
+
+
+\begin{DoxyParams}{Parameters}
+{\em move} & Pointer to \doxylink{class_move}{Move} object with x, y coordinates and symbol \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if move successfully applied, false if invalid
+\end{DoxyReturn}
+Validation process\+:
+\begin{DoxyEnumerate}
+\item Check if position within bounds (0 \texorpdfstring{$<$}{<}= x,y \texorpdfstring{$<$}{<} 3)
+\item Check if cell is empty
+\item Apply move and increment move counter
+\end{DoxyEnumerate}
+
+\begin{DoxyNote}{Note}
+No special validation for Misere rules -\/ just standard move validation 
+\end{DoxyNote}
+
+
+Implements \mbox{\hyperlink{class_board_a93d9dec601dda58b7e206ccb47633e57}{Board$<$ char $>$}}.
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+include/Four-\/individual-\/games-\/part1.\+h\item 
+src/Four-\/individual-\/games-\/part1.\+cpp\end{DoxyCompactItemize}

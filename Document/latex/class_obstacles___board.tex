@@ -1,0 +1,305 @@
+\doxysection{Obstacles\+\_\+\+Board Class Reference}
+\hypertarget{class_obstacles___board}{}\label{class_obstacles___board}\index{Obstacles\_Board@{Obstacles\_Board}}
+
+
+\doxylink{class_board}{Board} implementation for Obstacles Tic-\/\+Tac-\/\+Toe variant.  
+
+
+
+
+{\ttfamily \#include $<$group\+\_\+games.\+h$>$}
+
+Inheritance diagram for Obstacles\+\_\+\+Board\+:\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=2.000000cm]{class_obstacles___board}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_obstacles___board_ab219a07e9715b32d2ce8dcbacd653447}{Obstacles\+\_\+\+Board}} ()
+\begin{DoxyCompactList}\small\item\em Constructs an \doxylink{class_obstacles___board}{Obstacles\+\_\+\+Board} object. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_obstacles___board_a51f3c83c61219c03b6c66231448b93b8}{update\+\_\+board}} (\mbox{\hyperlink{class_move}{Move}}$<$ char $>$ \texorpdfstring{$\ast$}{*}move) override
+\begin{DoxyCompactList}\small\item\em Updates board with a player\textquotesingle{}s move. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_obstacles___board_aac85c909cd7d0e59c4ba2dea35789c26}{is\+\_\+win}} (\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*}player) override
+\begin{DoxyCompactList}\small\item\em Checks if player has won the game. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_obstacles___board_a8cfc2aeca16df3eed8c6fa739a7c1a4d}{is\+\_\+lose}} (\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*}player) override
+\begin{DoxyCompactList}\small\item\em Checks if player has lost (not used in this variant). \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_obstacles___board_a727f0d88ad486a7fb74142f590f7eda0}{is\+\_\+draw}} (\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*}player) override
+\begin{DoxyCompactList}\small\item\em Checks if game ended in a draw. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_obstacles___board_aa1db0075134ef87705583442ca91ca4a}{game\+\_\+is\+\_\+over}} (\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*}player) override
+\begin{DoxyCompactList}\small\item\em Checks if game has ended. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_obstacles___board_a9b0e45d8d3d42d52c6785391e1da46b4}{add\+\_\+random\+\_\+obstacles}} (int count)
+\begin{DoxyCompactList}\small\item\em Adds random obstacles to the board. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_obstacles___board_af5db20ed9854fee20ca8d74f0009437b}{end\+\_\+round}} ()
+\begin{DoxyCompactList}\small\item\em Finalizes current round by adding pending obstacles. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{class_board}{Board$<$ char $>$}}}
+\begin{DoxyCompactItemize}
+\item 
+{\bfseries Board} (int \mbox{\hyperlink{class_board_a948d978e3b5fc460559b588f5dee9572}{rows}}, int \mbox{\hyperlink{class_board_afaf8842d9d52ac724e8c2f5642ecafc7}{columns}})
+\begin{DoxyCompactList}\small\item\em Construct a board with given dimensions. \end{DoxyCompactList}\item 
+virtual {\bfseries \texorpdfstring{$\sim$}{\string~}\+Board} ()
+\begin{DoxyCompactList}\small\item\em Virtual destructor. Frees allocated board memory. \end{DoxyCompactList}\item 
+vector$<$ vector$<$ char $>$ $>$ {\bfseries get\+\_\+board\+\_\+matrix} () const
+\begin{DoxyCompactList}\small\item\em Return a copy of the current board as a 2D vector. \end{DoxyCompactList}\item 
+int {\bfseries get\+\_\+rows} () const
+\begin{DoxyCompactList}\small\item\em Get number of rows. \end{DoxyCompactList}\item 
+int {\bfseries get\+\_\+columns} () const
+\begin{DoxyCompactList}\small\item\em Get number of columns. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{class_obstacles___board_a2e38d22b4cc1e8a79affc9d77845293f}\label{class_obstacles___board_a2e38d22b4cc1e8a79affc9d77845293f} 
+static constexpr char {\bfseries EMPTY} = \textquotesingle{}.\textquotesingle{}
+\item 
+\Hypertarget{class_obstacles___board_a56d9b8bd81ad9b5eccc25cc27f5e01d1}\label{class_obstacles___board_a56d9b8bd81ad9b5eccc25cc27f5e01d1} 
+static constexpr char {\bfseries OBST} = \textquotesingle{}\#\textquotesingle{}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Additional Inherited Members}
+\doxysubsection*{Protected Attributes inherited from \mbox{\hyperlink{class_board}{Board$<$ char $>$}}}
+\begin{DoxyCompactItemize}
+\item 
+int {\bfseries rows}
+\begin{DoxyCompactList}\small\item\em Number of rows. \end{DoxyCompactList}\item 
+int {\bfseries columns}
+\begin{DoxyCompactList}\small\item\em Number of columns. \end{DoxyCompactList}\item 
+vector$<$ vector$<$ char $>$ $>$ {\bfseries board}
+\begin{DoxyCompactList}\small\item\em 2D vector for the board \end{DoxyCompactList}\item 
+int {\bfseries n\+\_\+moves}
+\begin{DoxyCompactList}\small\item\em Number of moves made. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\doxylink{class_board}{Board} implementation for Obstacles Tic-\/\+Tac-\/\+Toe variant. 
+
+A 6x6 board where obstacles (\textquotesingle{}\#\textquotesingle{}) are randomly added after every 2 moves. Players must form 4 consecutive symbols to win, while avoiding blocked cells.
+
+Game Features\+:
+\begin{DoxyItemize}
+\item 6x6 board size
+\item Obstacles (\textquotesingle{}\#\textquotesingle{}) block cells permanently
+\item Win condition\+: 4 consecutive symbols (horizontal/vertical/diagonal)
+\item Obstacles added every 2 moves (2 obstacles per round) 
+\end{DoxyItemize}
+
+\label{doc-constructors}
+\Hypertarget{class_obstacles___board_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_obstacles___board_ab219a07e9715b32d2ce8dcbacd653447}\index{Obstacles\_Board@{Obstacles\_Board}!Obstacles\_Board@{Obstacles\_Board}}
+\index{Obstacles\_Board@{Obstacles\_Board}!Obstacles\_Board@{Obstacles\_Board}}
+\doxysubsubsection{\texorpdfstring{Obstacles\_Board()}{Obstacles\_Board()}}
+{\footnotesize\ttfamily \label{class_obstacles___board_ab219a07e9715b32d2ce8dcbacd653447} 
+Obstacles\+\_\+\+Board\+::\+Obstacles\+\_\+\+Board (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Constructs an \doxylink{class_obstacles___board}{Obstacles\+\_\+\+Board} object. 
+
+-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/--- game \#10 Implementation Infinity \doxylink{class_board}{Board} -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/---//
+
+Initializes 6x6 board with all cells set to EMPTY. Seeds random number generator for obstacle placement.
+
+Constructs an \doxylink{class_obstacles___board}{Obstacles\+\_\+\+Board} object.
+
+Initializes 6x6 board with all cells set to EMPTY (\textquotesingle{}.\textquotesingle{}). Seeds random number generator for obstacle placement. \begin{DoxyPostcond}{Postcondition}
+\doxylink{class_board}{Board} is 6x6, all cells are EMPTY, n\+\_\+moves = 0 
+\end{DoxyPostcond}
+
+
+\label{doc-func-members}
+\Hypertarget{class_obstacles___board_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_obstacles___board_a9b0e45d8d3d42d52c6785391e1da46b4}\index{Obstacles\_Board@{Obstacles\_Board}!add\_random\_obstacles@{add\_random\_obstacles}}
+\index{add\_random\_obstacles@{add\_random\_obstacles}!Obstacles\_Board@{Obstacles\_Board}}
+\doxysubsubsection{\texorpdfstring{add\_random\_obstacles()}{add\_random\_obstacles()}}
+{\footnotesize\ttfamily \label{class_obstacles___board_a9b0e45d8d3d42d52c6785391e1da46b4} 
+void Obstacles\+\_\+\+Board\+::add\+\_\+random\+\_\+obstacles (\begin{DoxyParamCaption}\item[{int}]{count}{}\end{DoxyParamCaption})}
+
+
+
+Adds random obstacles to the board. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em count} & Number of obstacles to add\\
+\hline
+\end{DoxyParams}
+Randomly selects empty cells and converts them to obstacles. Used internally after every 2 moves.
+
+
+\begin{DoxyParams}{Parameters}
+{\em count} & Number of obstacles to add\\
+\hline
+\end{DoxyParams}
+Randomly selects empty cells and converts them to obstacles. Uses random shuffle to ensure uniform distribution. \Hypertarget{class_obstacles___board_af5db20ed9854fee20ca8d74f0009437b}\index{Obstacles\_Board@{Obstacles\_Board}!end\_round@{end\_round}}
+\index{end\_round@{end\_round}!Obstacles\_Board@{Obstacles\_Board}}
+\doxysubsubsection{\texorpdfstring{end\_round()}{end\_round()}}
+{\footnotesize\ttfamily \label{class_obstacles___board_af5db20ed9854fee20ca8d74f0009437b} 
+void Obstacles\+\_\+\+Board\+::end\+\_\+round (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Finalizes current round by adding pending obstacles. 
+
+Ensures any pending obstacles are added at game end. Called from main game loop when game finishes.
+
+Called at game end to ensure any pending obstacles are placed. Resets moves\+\_\+in\+\_\+round counter to zero. \Hypertarget{class_obstacles___board_aa1db0075134ef87705583442ca91ca4a}\index{Obstacles\_Board@{Obstacles\_Board}!game\_is\_over@{game\_is\_over}}
+\index{game\_is\_over@{game\_is\_over}!Obstacles\_Board@{Obstacles\_Board}}
+\doxysubsubsection{\texorpdfstring{game\_is\_over()}{game\_is\_over()}}
+{\footnotesize\ttfamily \label{class_obstacles___board_aa1db0075134ef87705583442ca91ca4a} 
+bool Obstacles\+\_\+\+Board\+::game\+\_\+is\+\_\+over (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*}}]{player}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Checks if game has ended. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em player} & \doxylink{class_player}{Player} pointer to evaluate \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if player won or board is full 
+\end{DoxyReturn}
+
+
+Implements \mbox{\hyperlink{class_board_ae0e4575ec3cc4b6eb9f367ffb2beed13}{Board$<$ char $>$}}.
+
+\Hypertarget{class_obstacles___board_a727f0d88ad486a7fb74142f590f7eda0}\index{Obstacles\_Board@{Obstacles\_Board}!is\_draw@{is\_draw}}
+\index{is\_draw@{is\_draw}!Obstacles\_Board@{Obstacles\_Board}}
+\doxysubsubsection{\texorpdfstring{is\_draw()}{is\_draw()}}
+{\footnotesize\ttfamily \label{class_obstacles___board_a727f0d88ad486a7fb74142f590f7eda0} 
+bool Obstacles\+\_\+\+Board\+::is\+\_\+draw (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*}}]{player}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Checks if game ended in a draw. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em player} & \doxylink{class_player}{Player} pointer (unused) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if board completely filled (no EMPTY cells)
+\end{DoxyReturn}
+
+\begin{DoxyParams}{Parameters}
+{\em player} & \doxylink{class_player}{Player} pointer (unused) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if board completely filled (no EMPTY cells)
+\end{DoxyReturn}
+Only checks for EMPTY cells, obstacles don\textquotesingle{}t count as empty. 
+
+Implements \mbox{\hyperlink{class_board_a8dbe2a243881986f3e53b45799d377fc}{Board$<$ char $>$}}.
+
+\Hypertarget{class_obstacles___board_a8cfc2aeca16df3eed8c6fa739a7c1a4d}\index{Obstacles\_Board@{Obstacles\_Board}!is\_lose@{is\_lose}}
+\index{is\_lose@{is\_lose}!Obstacles\_Board@{Obstacles\_Board}}
+\doxysubsubsection{\texorpdfstring{is\_lose()}{is\_lose()}}
+{\footnotesize\ttfamily \label{class_obstacles___board_a8cfc2aeca16df3eed8c6fa739a7c1a4d} 
+bool Obstacles\+\_\+\+Board\+::is\+\_\+lose (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*}}]{player}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Checks if player has lost (not used in this variant). 
+
+
+\begin{DoxyParams}{Parameters}
+{\em player} & \doxylink{class_player}{Player} pointer (unused) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Always returns false
+\end{DoxyReturn}
+
+\begin{DoxyParams}{Parameters}
+{\em player} & \doxylink{class_player}{Player} pointer (unused) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Always returns false 
+\end{DoxyReturn}
+\begin{DoxyNote}{Note}
+This function exists for framework compatibility only. 
+\end{DoxyNote}
+
+
+Implements \mbox{\hyperlink{class_board_a207d5f6feb77f81c51d1462f0245890d}{Board$<$ char $>$}}.
+
+\Hypertarget{class_obstacles___board_aac85c909cd7d0e59c4ba2dea35789c26}\index{Obstacles\_Board@{Obstacles\_Board}!is\_win@{is\_win}}
+\index{is\_win@{is\_win}!Obstacles\_Board@{Obstacles\_Board}}
+\doxysubsubsection{\texorpdfstring{is\_win()}{is\_win()}}
+{\footnotesize\ttfamily \label{class_obstacles___board_aac85c909cd7d0e59c4ba2dea35789c26} 
+bool Obstacles\+\_\+\+Board\+::is\+\_\+win (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*}}]{player}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Checks if player has won the game. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em player} & Pointer to player to evaluate \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if player has 4 consecutive symbols anywhere
+\end{DoxyReturn}
+
+\begin{DoxyParams}{Parameters}
+{\em player} & Pointer to player to evaluate \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if player has 4 consecutive symbols anywhere on board
+\end{DoxyReturn}
+Checks all possible 4-\/in-\/a-\/row configurations\+:
+\begin{DoxyItemize}
+\item Horizontal (left to right)
+\item Vertical (top to bottom)
+\item Diagonal down-\/right
+\item Diagonal up-\/right 
+\end{DoxyItemize}
+
+Implements \mbox{\hyperlink{class_board_ab316fe3e79677b4617fc3d90d6c48f33}{Board$<$ char $>$}}.
+
+\Hypertarget{class_obstacles___board_a51f3c83c61219c03b6c66231448b93b8}\index{Obstacles\_Board@{Obstacles\_Board}!update\_board@{update\_board}}
+\index{update\_board@{update\_board}!Obstacles\_Board@{Obstacles\_Board}}
+\doxysubsubsection{\texorpdfstring{update\_board()}{update\_board()}}
+{\footnotesize\ttfamily \label{class_obstacles___board_a51f3c83c61219c03b6c66231448b93b8} 
+bool Obstacles\+\_\+\+Board\+::update\+\_\+board (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_move}{Move}}$<$ char $>$ \texorpdfstring{$\ast$}{*}}]{move}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Updates board with a player\textquotesingle{}s move. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em move} & Pointer to \doxylink{class_move}{Move} object containing coordinates and symbol \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if move valid and applied, false otherwise
+\end{DoxyReturn}
+After every 2 moves, adds 2 random obstacles to the board.
+
+
+\begin{DoxyParams}{Parameters}
+{\em move} & Pointer to \doxylink{class_move}{Move} object containing coordinates and symbol \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if move valid and applied, false otherwise
+\end{DoxyReturn}
+Validates coordinates are within bounds (0-\/5) and cell is EMPTY. After every 2 moves, adds 2 random obstacles to the board. 
+
+Implements \mbox{\hyperlink{class_board_a93d9dec601dda58b7e206ccb47633e57}{Board$<$ char $>$}}.
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+include/group\+\_\+games.\+h\item 
+src/group\+\_\+games.\+cpp\end{DoxyCompactItemize}

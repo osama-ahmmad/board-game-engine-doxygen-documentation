@@ -1,0 +1,201 @@
+\doxysection{Diamond\+\_\+\+UI Class Reference}
+\hypertarget{class_diamond___u_i}{}\label{class_diamond___u_i}\index{Diamond\_UI@{Diamond\_UI}}
+
+
+User Interface for Diamond Tic-\/\+Tac-\/\+Toe game.  
+
+
+
+
+{\ttfamily \#include $<$Four-\/individual-\/games-\/part2.\+h$>$}
+
+Inheritance diagram for Diamond\+\_\+\+UI\+:\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=2.000000cm]{class_diamond___u_i}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_diamond___u_i_ab324b9b8948308b1480ded25a7081e7a}{Diamond\+\_\+\+UI}} ()
+\begin{DoxyCompactList}\small\item\em Default constructor for \doxylink{class_diamond___u_i}{Diamond\+\_\+\+UI}. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_diamond___u_i_a3edaa217ff84fc5b8ff2233d17aa831a}{create\+\_\+player}} (string \&name, char symbol, \mbox{\hyperlink{_board_game___classes_8h_abe590f3c9109f404f003d5d7e4f0fccf}{Player\+Type}} type) override
+\begin{DoxyCompactList}\small\item\em Creates a new player. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{class_move}{Move}}$<$ char $>$ \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_diamond___u_i_aff9b6acc0c3cc49a4877d33139d1776a}{get\+\_\+move}} (\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*}player) override
+\begin{DoxyCompactList}\small\item\em Gets the next move from a player. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_diamond___u_i_af494b3823e26b4bbaa63239f6e500fbc}{display\+\_\+board\+\_\+matrix}} (const vector$<$ vector$<$ char $>$ $>$ \&matrix) const
+\begin{DoxyCompactList}\small\item\em Displays the board matrix. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_diamond___u_i_adb2a4c80db089ca4f4e69d87ec580030}{display\+\_\+diamond\+\_\+board}} (\mbox{\hyperlink{class_diamond___board}{Diamond\+\_\+\+Board}} \texorpdfstring{$\ast$}{*}board)
+\begin{DoxyCompactList}\small\item\em Displays the diamond board. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{class_u_i}{UI$<$ char $>$}}}
+\begin{DoxyCompactItemize}
+\item 
+{\bfseries UI} (string message, int cell\+\_\+display\+\_\+width)
+\begin{DoxyCompactList}\small\item\em Construct the \doxylink{class_u_i}{UI} and display a welcome message. \end{DoxyCompactList}\item 
+void {\bfseries display\+\_\+message} (string message)
+\begin{DoxyCompactList}\small\item\em Display any message to the user. \end{DoxyCompactList}\item 
+virtual \mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_u_i_a6966a040c995b2292e5edddaa94f889a}{setup\+\_\+players}} ()
+\begin{DoxyCompactList}\small\item\em Set up players for the game. \end{DoxyCompactList}\item 
+void {\bfseries display\+\_\+board\+\_\+matrix} (const vector$<$ vector$<$ char $>$ $>$ \&matrix) const
+\begin{DoxyCompactList}\small\item\em Display the current board matrix in formatted form. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Additional Inherited Members}
+\doxysubsection*{Protected Member Functions inherited from \mbox{\hyperlink{class_u_i}{UI$<$ char $>$}}}
+\begin{DoxyCompactItemize}
+\item 
+string {\bfseries get\+\_\+player\+\_\+name} (string player\+\_\+label)
+\begin{DoxyCompactList}\small\item\em Ask the user for the player\textquotesingle{}s name. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{_board_game___classes_8h_abe590f3c9109f404f003d5d7e4f0fccf}{Player\+Type}} {\bfseries get\+\_\+player\+\_\+type\+\_\+choice} (string player\+\_\+label, const vector$<$ string $>$ \&options)
+\begin{DoxyCompactList}\small\item\em Ask the user to choose the player type from a list. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Protected Attributes inherited from \mbox{\hyperlink{class_u_i}{UI$<$ char $>$}}}
+\begin{DoxyCompactItemize}
+\item 
+int {\bfseries cell\+\_\+width}
+\begin{DoxyCompactList}\small\item\em Width of each displayed board cell. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+User Interface for Diamond Tic-\/\+Tac-\/\+Toe game. 
+
+Handles all user interactions, display of board, and input/output 
+
+\label{doc-constructors}
+\Hypertarget{class_diamond___u_i_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_diamond___u_i_ab324b9b8948308b1480ded25a7081e7a}\index{Diamond\_UI@{Diamond\_UI}!Diamond\_UI@{Diamond\_UI}}
+\index{Diamond\_UI@{Diamond\_UI}!Diamond\_UI@{Diamond\_UI}}
+\doxysubsubsection{\texorpdfstring{Diamond\_UI()}{Diamond\_UI()}}
+{\footnotesize\ttfamily \label{class_diamond___u_i_ab324b9b8948308b1480ded25a7081e7a} 
+Diamond\+\_\+\+UI\+::\+Diamond\+\_\+\+UI (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Default constructor for \doxylink{class_diamond___u_i}{Diamond\+\_\+\+UI}. 
+
+Constructor for \doxylink{class_diamond___u_i}{Diamond\+\_\+\+UI}.
+
+Initializes \doxylink{class_u_i}{UI} with game title and 3 players max
+
+Sets game title and maximum number of players 
+
+\label{doc-func-members}
+\Hypertarget{class_diamond___u_i_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_diamond___u_i_a3edaa217ff84fc5b8ff2233d17aa831a}\index{Diamond\_UI@{Diamond\_UI}!create\_player@{create\_player}}
+\index{create\_player@{create\_player}!Diamond\_UI@{Diamond\_UI}}
+\doxysubsubsection{\texorpdfstring{create\_player()}{create\_player()}}
+{\footnotesize\ttfamily \label{class_diamond___u_i_a3edaa217ff84fc5b8ff2233d17aa831a} 
+\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*} Diamond\+\_\+\+UI\+::create\+\_\+player (\begin{DoxyParamCaption}\item[{string \&}]{name}{, }\item[{char}]{symbol}{, }\item[{\mbox{\hyperlink{_board_game___classes_8h_abe590f3c9109f404f003d5d7e4f0fccf}{Player\+Type}}}]{type}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Creates a new player. 
+
+Creates a new player object.
+
+
+\begin{DoxyParams}{Parameters}
+{\em name} & \doxylink{class_player}{Player} name \\
+\hline
+{\em symbol} & \doxylink{class_player}{Player} symbol (\textquotesingle{}X\textquotesingle{} or \textquotesingle{}O\textquotesingle{}) \\
+\hline
+{\em type} & \doxylink{class_player}{Player} type (HUMAN or COMPUTER) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to newly created \doxylink{class_player}{Player} object
+\end{DoxyReturn}
+
+\begin{DoxyParams}{Parameters}
+{\em name} & \doxylink{class_player}{Player}\textquotesingle{}s name \\
+\hline
+{\em symbol} & \doxylink{class_player}{Player}\textquotesingle{}s symbol (\textquotesingle{}X\textquotesingle{} or \textquotesingle{}O\textquotesingle{}) \\
+\hline
+{\em type} & \doxylink{class_player}{Player} type (HUMAN or COMPUTER) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to newly allocated \doxylink{class_player}{Player} object 
+\end{DoxyReturn}
+
+
+Implements \mbox{\hyperlink{class_u_i_af9f043033208286cd56240a1f060dd7b}{UI$<$ char $>$}}.
+
+\Hypertarget{class_diamond___u_i_af494b3823e26b4bbaa63239f6e500fbc}\index{Diamond\_UI@{Diamond\_UI}!display\_board\_matrix@{display\_board\_matrix}}
+\index{display\_board\_matrix@{display\_board\_matrix}!Diamond\_UI@{Diamond\_UI}}
+\doxysubsubsection{\texorpdfstring{display\_board\_matrix()}{display\_board\_matrix()}}
+{\footnotesize\ttfamily \label{class_diamond___u_i_af494b3823e26b4bbaa63239f6e500fbc} 
+void Diamond\+\_\+\+UI\+::display\+\_\+board\+\_\+matrix (\begin{DoxyParamCaption}\item[{const vector$<$ vector$<$ char $>$ $>$ \&}]{matrix}{}\end{DoxyParamCaption}) const}
+
+
+
+Displays the board matrix. 
+
+Displays board matrix in diamond shape.
+
+
+\begin{DoxyParams}{Parameters}
+{\em matrix} & 2D vector representing board state\\
+\hline
+{\em matrix} & 2D vector of board state \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_diamond___u_i_adb2a4c80db089ca4f4e69d87ec580030}\index{Diamond\_UI@{Diamond\_UI}!display\_diamond\_board@{display\_diamond\_board}}
+\index{display\_diamond\_board@{display\_diamond\_board}!Diamond\_UI@{Diamond\_UI}}
+\doxysubsubsection{\texorpdfstring{display\_diamond\_board()}{display\_diamond\_board()}}
+{\footnotesize\ttfamily \label{class_diamond___u_i_adb2a4c80db089ca4f4e69d87ec580030} 
+void Diamond\+\_\+\+UI\+::display\+\_\+diamond\+\_\+board (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_diamond___board}{Diamond\+\_\+\+Board}} \texorpdfstring{$\ast$}{*}}]{board}{}\end{DoxyParamCaption})}
+
+
+
+Displays the diamond board. 
+
+Displays \doxylink{class_diamond___board}{Diamond\+\_\+\+Board} object.
+
+
+\begin{DoxyParams}{Parameters}
+{\em board} & Pointer to \doxylink{class_diamond___board}{Diamond\+\_\+\+Board} object\\
+\hline
+{\em board} & Pointer to \doxylink{class_diamond___board}{Diamond\+\_\+\+Board} \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_diamond___u_i_aff9b6acc0c3cc49a4877d33139d1776a}\index{Diamond\_UI@{Diamond\_UI}!get\_move@{get\_move}}
+\index{get\_move@{get\_move}!Diamond\_UI@{Diamond\_UI}}
+\doxysubsubsection{\texorpdfstring{get\_move()}{get\_move()}}
+{\footnotesize\ttfamily \label{class_diamond___u_i_aff9b6acc0c3cc49a4877d33139d1776a} 
+\mbox{\hyperlink{class_move}{Move}}$<$ char $>$ \texorpdfstring{$\ast$}{*} Diamond\+\_\+\+UI\+::get\+\_\+move (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*}}]{player}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Gets the next move from a player. 
+
+Gets move from player (human input or computer AI).
+
+
+\begin{DoxyParams}{Parameters}
+{\em player} & Pointer to current \doxylink{class_player}{Player} \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to \doxylink{class_move}{Move} object containing player\textquotesingle{}s move
+\end{DoxyReturn}
+For HUMAN\+: prompts for row and column input For COMPUTER\+: generates random valid move
+
+
+\begin{DoxyParams}{Parameters}
+{\em player} & Pointer to current player \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to \doxylink{class_move}{Move} object
+\end{DoxyReturn}
+For HUMAN\+: prompts for keyboard input with validation For COMPUTER\+: generates random valid move from available cells 
+
+Implements \mbox{\hyperlink{class_u_i_a8befa259c38c57e6ae2e8ed81c476337}{UI$<$ char $>$}}.
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+include/Four-\/individual-\/games-\/part2.\+h\item 
+src/Four-\/individual-\/games-\/part2.\+cpp\end{DoxyCompactItemize}

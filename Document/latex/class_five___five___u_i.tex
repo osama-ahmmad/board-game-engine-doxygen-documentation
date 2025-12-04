@@ -1,0 +1,175 @@
+\doxysection{Five\+\_\+\+Five\+\_\+\+UI Class Reference}
+\hypertarget{class_five___five___u_i}{}\label{class_five___five___u_i}\index{Five\_Five\_UI@{Five\_Five\_UI}}
+
+
+\doxylink{class_u_i}{UI} helper class for the 5x5 Tic-\/\+Tac-\/\+Toe game.  
+
+
+
+
+{\ttfamily \#include $<$Four-\/individual-\/games-\/part2.\+h$>$}
+
+Inheritance diagram for Five\+\_\+\+Five\+\_\+\+UI\+:\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=2.000000cm]{class_five___five___u_i}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_five___five___u_i_acfff0c5a5a0763841ab6ab75b8809063}{Five\+\_\+\+Five\+\_\+\+UI}} ()
+\begin{DoxyCompactList}\small\item\em Construct a new \doxylink{class_five___five___u_i}{Five\+\_\+\+Five\+\_\+\+UI} with welcome message. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_five___five___u_i_a50952a870909ccf29bf370f58d5a2fc5}{create\+\_\+player}} (string \&name, char symbol, \mbox{\hyperlink{_board_game___classes_8h_abe590f3c9109f404f003d5d7e4f0fccf}{Player\+Type}} type) override
+\begin{DoxyCompactList}\small\item\em Create a player instance for the 5x5 game. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{class_move}{Move}}$<$ char $>$ \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_five___five___u_i_a6f8419a86f0b402ad04a3dc5b158deea}{get\+\_\+move}} (\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*}player) override
+\begin{DoxyCompactList}\small\item\em Request the next move from the given player. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_five___five___u_i_aab2e092527c71329a496319377450bb9}{display\+\_\+board\+\_\+matrix}} (const vector$<$ vector$<$ char $>$ $>$ \&mat) const
+\begin{DoxyCompactList}\small\item\em Display the board matrix in a compact 5x5 grid. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{class_u_i}{UI$<$ char $>$}}}
+\begin{DoxyCompactItemize}
+\item 
+{\bfseries UI} (string message, int cell\+\_\+display\+\_\+width)
+\begin{DoxyCompactList}\small\item\em Construct the \doxylink{class_u_i}{UI} and display a welcome message. \end{DoxyCompactList}\item 
+void {\bfseries display\+\_\+message} (string message)
+\begin{DoxyCompactList}\small\item\em Display any message to the user. \end{DoxyCompactList}\item 
+virtual \mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_u_i_a6966a040c995b2292e5edddaa94f889a}{setup\+\_\+players}} ()
+\begin{DoxyCompactList}\small\item\em Set up players for the game. \end{DoxyCompactList}\item 
+void {\bfseries display\+\_\+board\+\_\+matrix} (const vector$<$ vector$<$ char $>$ $>$ \&matrix) const
+\begin{DoxyCompactList}\small\item\em Display the current board matrix in formatted form. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Additional Inherited Members}
+\doxysubsection*{Protected Member Functions inherited from \mbox{\hyperlink{class_u_i}{UI$<$ char $>$}}}
+\begin{DoxyCompactItemize}
+\item 
+string {\bfseries get\+\_\+player\+\_\+name} (string player\+\_\+label)
+\begin{DoxyCompactList}\small\item\em Ask the user for the player\textquotesingle{}s name. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{_board_game___classes_8h_abe590f3c9109f404f003d5d7e4f0fccf}{Player\+Type}} {\bfseries get\+\_\+player\+\_\+type\+\_\+choice} (string player\+\_\+label, const vector$<$ string $>$ \&options)
+\begin{DoxyCompactList}\small\item\em Ask the user to choose the player type from a list. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Protected Attributes inherited from \mbox{\hyperlink{class_u_i}{UI$<$ char $>$}}}
+\begin{DoxyCompactItemize}
+\item 
+int {\bfseries cell\+\_\+width}
+\begin{DoxyCompactList}\small\item\em Width of each displayed board cell. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\doxylink{class_u_i}{UI} helper class for the 5x5 Tic-\/\+Tac-\/\+Toe game. 
+
+Handles player creation, input, and a formatted board display. 
+
+\label{doc-constructors}
+\Hypertarget{class_five___five___u_i_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_five___five___u_i_acfff0c5a5a0763841ab6ab75b8809063}\index{Five\_Five\_UI@{Five\_Five\_UI}!Five\_Five\_UI@{Five\_Five\_UI}}
+\index{Five\_Five\_UI@{Five\_Five\_UI}!Five\_Five\_UI@{Five\_Five\_UI}}
+\doxysubsubsection{\texorpdfstring{Five\_Five\_UI()}{Five\_Five\_UI()}}
+{\footnotesize\ttfamily \label{class_five___five___u_i_acfff0c5a5a0763841ab6ab75b8809063} 
+Five\+\_\+\+Five\+\_\+\+UI\+::\+Five\+\_\+\+Five\+\_\+\+UI (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Construct a new \doxylink{class_five___five___u_i}{Five\+\_\+\+Five\+\_\+\+UI} with welcome message. 
+
+Construct a new \doxylink{class_five___five___u_i}{Five\+\_\+\+Five\+\_\+\+UI} and show game rules. 
+
+\label{doc-func-members}
+\Hypertarget{class_five___five___u_i_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_five___five___u_i_a50952a870909ccf29bf370f58d5a2fc5}\index{Five\_Five\_UI@{Five\_Five\_UI}!create\_player@{create\_player}}
+\index{create\_player@{create\_player}!Five\_Five\_UI@{Five\_Five\_UI}}
+\doxysubsubsection{\texorpdfstring{create\_player()}{create\_player()}}
+{\footnotesize\ttfamily \label{class_five___five___u_i_a50952a870909ccf29bf370f58d5a2fc5} 
+\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*} Five\+\_\+\+Five\+\_\+\+UI\+::create\+\_\+player (\begin{DoxyParamCaption}\item[{string \&}]{name}{, }\item[{char}]{symbol}{, }\item[{\mbox{\hyperlink{_board_game___classes_8h_abe590f3c9109f404f003d5d7e4f0fccf}{Player\+Type}}}]{type}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Create a player instance for the 5x5 game. 
+
+Create a \doxylink{class_player}{Player} for the 5x5 game.
+
+
+\begin{DoxyParams}{Parameters}
+{\em name} & \doxylink{class_player}{Player} name \\
+\hline
+{\em symbol} & \doxylink{class_player}{Player} character symbol \\
+\hline
+{\em type} & \doxylink{_board_game___classes_8h_abe590f3c9109f404f003d5d7e4f0fccf}{Player\+Type} (HUMAN/\+COMPUTER) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to new \doxylink{class_player}{Player$<$char$>$}
+\end{DoxyReturn}
+
+\begin{DoxyParams}{Parameters}
+{\em name} & \doxylink{class_player}{Player} name \\
+\hline
+{\em symbol} & \doxylink{class_player}{Player} symbol (\textquotesingle{}X\textquotesingle{} or \textquotesingle{}O\textquotesingle{}) \\
+\hline
+{\em type} & \doxylink{_board_game___classes_8h_abe590f3c9109f404f003d5d7e4f0fccf}{Player\+Type} (HUMAN/\+COMPUTER) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to newly allocated \doxylink{class_player}{Player$<$char$>$} 
+\end{DoxyReturn}
+
+
+Implements \mbox{\hyperlink{class_u_i_af9f043033208286cd56240a1f060dd7b}{UI$<$ char $>$}}.
+
+\Hypertarget{class_five___five___u_i_aab2e092527c71329a496319377450bb9}\index{Five\_Five\_UI@{Five\_Five\_UI}!display\_board\_matrix@{display\_board\_matrix}}
+\index{display\_board\_matrix@{display\_board\_matrix}!Five\_Five\_UI@{Five\_Five\_UI}}
+\doxysubsubsection{\texorpdfstring{display\_board\_matrix()}{display\_board\_matrix()}}
+{\footnotesize\ttfamily \label{class_five___five___u_i_aab2e092527c71329a496319377450bb9} 
+void Five\+\_\+\+Five\+\_\+\+UI\+::display\+\_\+board\+\_\+matrix (\begin{DoxyParamCaption}\item[{const vector$<$ vector$<$ char $>$ $>$ \&}]{mat}{}\end{DoxyParamCaption}) const}
+
+
+
+Display the board matrix in a compact 5x5 grid. 
+
+Display the 5x5 board matrix in a compact textual format.
+
+
+\begin{DoxyParams}{Parameters}
+{\em mat} & 2D vector representing the board state \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_five___five___u_i_a6f8419a86f0b402ad04a3dc5b158deea}\index{Five\_Five\_UI@{Five\_Five\_UI}!get\_move@{get\_move}}
+\index{get\_move@{get\_move}!Five\_Five\_UI@{Five\_Five\_UI}}
+\doxysubsubsection{\texorpdfstring{get\_move()}{get\_move()}}
+{\footnotesize\ttfamily \label{class_five___five___u_i_a6f8419a86f0b402ad04a3dc5b158deea} 
+\mbox{\hyperlink{class_move}{Move}}$<$ char $>$ \texorpdfstring{$\ast$}{*} Five\+\_\+\+Five\+\_\+\+UI\+::get\+\_\+move (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*}}]{p}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Request the next move from the given player. 
+
+Request the next move from a Five\+\_\+\+Five player (human or AI).
+
+
+\begin{DoxyParams}{Parameters}
+{\em player} & Pointer to the active player \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Dynamically allocated \doxylink{class_move}{Move$<$char$>$} representing the chosen move
+\end{DoxyReturn}
+
+\begin{DoxyParams}{Parameters}
+{\em p} & Pointer to the active \doxylink{class_player}{Player$<$char$>$} \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Dynamically allocated \doxylink{class_move}{Move$<$char$>$} describing the chosen move 
+\end{DoxyReturn}
+\begin{DoxyPostcond}{Postcondition}
+Caller is responsible for deleting the returned \doxylink{class_move}{Move} pointer. 
+\end{DoxyPostcond}
+
+
+Implements \mbox{\hyperlink{class_u_i_a8befa259c38c57e6ae2e8ed81c476337}{UI$<$ char $>$}}.
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+include/Four-\/individual-\/games-\/part2.\+h\item 
+src/Four-\/individual-\/games-\/part2.\+cpp\end{DoxyCompactItemize}

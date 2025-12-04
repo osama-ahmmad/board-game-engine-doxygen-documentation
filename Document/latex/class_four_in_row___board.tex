@@ -1,0 +1,213 @@
+\doxysection{Four\+In\+Row\+\_\+\+Board Class Reference}
+\hypertarget{class_four_in_row___board}{}\label{class_four_in_row___board}\index{FourInRow\_Board@{FourInRow\_Board}}
+
+
+\doxylink{class_board}{Board} implementation for the Connect Four (Four-\/in-\/a-\/\+Row) game.  
+
+
+
+
+{\ttfamily \#include $<$Four-\/individual-\/games-\/part2.\+h$>$}
+
+Inheritance diagram for Four\+In\+Row\+\_\+\+Board\+:\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=2.000000cm]{class_four_in_row___board}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_four_in_row___board_af18d4fbb54e1affa153cbb362c23dbea}{Four\+In\+Row\+\_\+\+Board}} ()
+\begin{DoxyCompactList}\small\item\em Constructs a \doxylink{class_four_in_row___board}{Four\+In\+Row\+\_\+\+Board}. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_four_in_row___board_a9c75246df4c0e6e0d1193f9de1113c9f}{update\+\_\+board}} (\mbox{\hyperlink{class_move}{Move}}$<$ char $>$ \texorpdfstring{$\ast$}{*}move) override
+\begin{DoxyCompactList}\small\item\em Updates board with a new move (column drop). \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_four_in_row___board_a928a7af5cfcd825be474bf498e4c1765}{is\+\_\+win}} (\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*}player) override
+\begin{DoxyCompactList}\small\item\em Checks if player has won the game. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_four_in_row___board_a180520c47491fe143d1dccb4f25cd22e}{is\+\_\+lose}} (\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*}player) override
+\begin{DoxyCompactList}\small\item\em Loss detection not used for Four-\/in-\/a-\/\+Row. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_four_in_row___board_a0d3ea4552badba1849be73bf223ed3f7}{is\+\_\+draw}} (\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*}player) override
+\begin{DoxyCompactList}\small\item\em Checks for draw condition. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_four_in_row___board_ae1e3a41a3f3d3582afc7cfdfedafe240}{game\+\_\+is\+\_\+over}} (\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*}player) override
+\begin{DoxyCompactList}\small\item\em Checks if game has ended. \end{DoxyCompactList}\item 
+\Hypertarget{class_four_in_row___board_abf96e9d147cbc718126b57f132ca0bc8}\label{class_four_in_row___board_abf96e9d147cbc718126b57f132ca0bc8} 
+void {\bfseries display\+\_\+board} ()
+\begin{DoxyCompactList}\small\item\em Displays the board (optional, overrides base if needed). \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{class_board}{Board$<$ char $>$}}}
+\begin{DoxyCompactItemize}
+\item 
+{\bfseries Board} (int \mbox{\hyperlink{class_board_a948d978e3b5fc460559b588f5dee9572}{rows}}, int \mbox{\hyperlink{class_board_afaf8842d9d52ac724e8c2f5642ecafc7}{columns}})
+\begin{DoxyCompactList}\small\item\em Construct a board with given dimensions. \end{DoxyCompactList}\item 
+virtual {\bfseries \texorpdfstring{$\sim$}{\string~}\+Board} ()
+\begin{DoxyCompactList}\small\item\em Virtual destructor. Frees allocated board memory. \end{DoxyCompactList}\item 
+vector$<$ vector$<$ char $>$ $>$ {\bfseries get\+\_\+board\+\_\+matrix} () const
+\begin{DoxyCompactList}\small\item\em Return a copy of the current board as a 2D vector. \end{DoxyCompactList}\item 
+int {\bfseries get\+\_\+rows} () const
+\begin{DoxyCompactList}\small\item\em Get number of rows. \end{DoxyCompactList}\item 
+int {\bfseries get\+\_\+columns} () const
+\begin{DoxyCompactList}\small\item\em Get number of columns. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Additional Inherited Members}
+\doxysubsection*{Protected Attributes inherited from \mbox{\hyperlink{class_board}{Board$<$ char $>$}}}
+\begin{DoxyCompactItemize}
+\item 
+int {\bfseries rows}
+\begin{DoxyCompactList}\small\item\em Number of rows. \end{DoxyCompactList}\item 
+int {\bfseries columns}
+\begin{DoxyCompactList}\small\item\em Number of columns. \end{DoxyCompactList}\item 
+vector$<$ vector$<$ char $>$ $>$ {\bfseries board}
+\begin{DoxyCompactList}\small\item\em 2D vector for the board \end{DoxyCompactList}\item 
+int {\bfseries n\+\_\+moves}
+\begin{DoxyCompactList}\small\item\em Number of moves made. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\doxylink{class_board}{Board} implementation for the Connect Four (Four-\/in-\/a-\/\+Row) game. 
+
+A 6x7 board where players drop symbols into columns. First player to get 4 consecutive symbols in a row, column, or diagonal wins. 
+
+\label{doc-constructors}
+\Hypertarget{class_four_in_row___board_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_four_in_row___board_af18d4fbb54e1affa153cbb362c23dbea}\index{FourInRow\_Board@{FourInRow\_Board}!FourInRow\_Board@{FourInRow\_Board}}
+\index{FourInRow\_Board@{FourInRow\_Board}!FourInRow\_Board@{FourInRow\_Board}}
+\doxysubsubsection{\texorpdfstring{FourInRow\_Board()}{FourInRow\_Board()}}
+{\footnotesize\ttfamily \label{class_four_in_row___board_af18d4fbb54e1affa153cbb362c23dbea} 
+Four\+In\+Row\+\_\+\+Board\+::\+Four\+In\+Row\+\_\+\+Board (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Constructs a \doxylink{class_four_in_row___board}{Four\+In\+Row\+\_\+\+Board}. 
+
+Initializes 6x7 board with blank symbols and sets move count to zero. 
+
+\label{doc-func-members}
+\Hypertarget{class_four_in_row___board_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_four_in_row___board_ae1e3a41a3f3d3582afc7cfdfedafe240}\index{FourInRow\_Board@{FourInRow\_Board}!game\_is\_over@{game\_is\_over}}
+\index{game\_is\_over@{game\_is\_over}!FourInRow\_Board@{FourInRow\_Board}}
+\doxysubsubsection{\texorpdfstring{game\_is\_over()}{game\_is\_over()}}
+{\footnotesize\ttfamily \label{class_four_in_row___board_ae1e3a41a3f3d3582afc7cfdfedafe240} 
+bool Four\+In\+Row\+\_\+\+Board\+::game\+\_\+is\+\_\+over (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*}}]{player}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Checks if game has ended. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em player} & \doxylink{class_player}{Player} pointer to evaluate \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if player won or game is drawn 
+\end{DoxyReturn}
+
+
+Implements \mbox{\hyperlink{class_board_ae0e4575ec3cc4b6eb9f367ffb2beed13}{Board$<$ char $>$}}.
+
+\Hypertarget{class_four_in_row___board_a0d3ea4552badba1849be73bf223ed3f7}\index{FourInRow\_Board@{FourInRow\_Board}!is\_draw@{is\_draw}}
+\index{is\_draw@{is\_draw}!FourInRow\_Board@{FourInRow\_Board}}
+\doxysubsubsection{\texorpdfstring{is\_draw()}{is\_draw()}}
+{\footnotesize\ttfamily \label{class_four_in_row___board_a0d3ea4552badba1849be73bf223ed3f7} 
+bool Four\+In\+Row\+\_\+\+Board\+::is\+\_\+draw (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*}}]{player}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Checks for draw condition. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em player} & \doxylink{class_player}{Player} pointer (unused) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if board full (42 moves) and no winner 
+\end{DoxyReturn}
+
+
+Implements \mbox{\hyperlink{class_board_a8dbe2a243881986f3e53b45799d377fc}{Board$<$ char $>$}}.
+
+\Hypertarget{class_four_in_row___board_a180520c47491fe143d1dccb4f25cd22e}\index{FourInRow\_Board@{FourInRow\_Board}!is\_lose@{is\_lose}}
+\index{is\_lose@{is\_lose}!FourInRow\_Board@{FourInRow\_Board}}
+\doxysubsubsection{\texorpdfstring{is\_lose()}{is\_lose()}}
+{\footnotesize\ttfamily \label{class_four_in_row___board_a180520c47491fe143d1dccb4f25cd22e} 
+bool Four\+In\+Row\+\_\+\+Board\+::is\+\_\+lose (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*}}]{player}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Loss detection not used for Four-\/in-\/a-\/\+Row. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em player} & \doxylink{class_player}{Player} pointer (unused) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Always false 
+\end{DoxyReturn}
+
+
+Implements \mbox{\hyperlink{class_board_a207d5f6feb77f81c51d1462f0245890d}{Board$<$ char $>$}}.
+
+\Hypertarget{class_four_in_row___board_a928a7af5cfcd825be474bf498e4c1765}\index{FourInRow\_Board@{FourInRow\_Board}!is\_win@{is\_win}}
+\index{is\_win@{is\_win}!FourInRow\_Board@{FourInRow\_Board}}
+\doxysubsubsection{\texorpdfstring{is\_win()}{is\_win()}}
+{\footnotesize\ttfamily \label{class_four_in_row___board_a928a7af5cfcd825be474bf498e4c1765} 
+bool Four\+In\+Row\+\_\+\+Board\+::is\+\_\+win (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*}}]{player}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Checks if player has won the game. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em player} & Pointer to player to evaluate \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if player has 4 consecutive symbols anywhere 
+\end{DoxyReturn}
+
+
+Implements \mbox{\hyperlink{class_board_ab316fe3e79677b4617fc3d90d6c48f33}{Board$<$ char $>$}}.
+
+\Hypertarget{class_four_in_row___board_a9c75246df4c0e6e0d1193f9de1113c9f}\index{FourInRow\_Board@{FourInRow\_Board}!update\_board@{update\_board}}
+\index{update\_board@{update\_board}!FourInRow\_Board@{FourInRow\_Board}}
+\doxysubsubsection{\texorpdfstring{update\_board()}{update\_board()}}
+{\footnotesize\ttfamily \label{class_four_in_row___board_a9c75246df4c0e6e0d1193f9de1113c9f} 
+bool Four\+In\+Row\+\_\+\+Board\+::update\+\_\+board (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_move}{Move}}$<$ char $>$ \texorpdfstring{$\ast$}{*}}]{move}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Updates board with a new move (column drop). 
+
+Updates board with a column drop move.
+
+
+\begin{DoxyParams}{Parameters}
+{\em move} & Pointer to \doxylink{class_move}{Move} containing column index and symbol \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if move valid and applied, false otherwise
+\end{DoxyReturn}
+Symbol drops to lowest available position in the column
+
+
+\begin{DoxyParams}{Parameters}
+{\em move} & Pointer to \doxylink{class_move}{Move} containing column and symbol \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if move valid and applied, false otherwise
+\end{DoxyReturn}
+Validates column bounds and availability, then places symbol in the lowest empty position in that column. 
+
+Implements \mbox{\hyperlink{class_board_a93d9dec601dda58b7e206ccb47633e57}{Board$<$ char $>$}}.
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+include/Four-\/individual-\/games-\/part2.\+h\item 
+src/Four-\/individual-\/games-\/part2.\+cpp\end{DoxyCompactItemize}

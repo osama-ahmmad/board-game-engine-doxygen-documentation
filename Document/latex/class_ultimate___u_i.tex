@@ -1,0 +1,296 @@
+\doxysection{Ultimate\+\_\+\+UI Class Reference}
+\hypertarget{class_ultimate___u_i}{}\label{class_ultimate___u_i}\index{Ultimate\_UI@{Ultimate\_UI}}
+
+
+User Interface for Ultimate Tic-\/\+Tac-\/\+Toe game.  
+
+
+
+
+{\ttfamily \#include $<$group\+\_\+games\+\_\+bonus.\+h$>$}
+
+Inheritance diagram for Ultimate\+\_\+\+UI\+:\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=2.000000cm]{class_ultimate___u_i}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_ultimate___u_i_a9e3b3b9207e382ffc43d8e34bcb34ce0}{Ultimate\+\_\+\+UI}} ()
+\begin{DoxyCompactList}\small\item\em Constructor for \doxylink{class_ultimate___u_i}{Ultimate\+\_\+\+UI}. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_ultimate___u_i_a8b7c8b09278cdef5dc878ef89eaa83e7}{create\+\_\+player}} (string \&name, char symbol, \mbox{\hyperlink{_board_game___classes_8h_abe590f3c9109f404f003d5d7e4f0fccf}{Player\+Type}} type) override
+\begin{DoxyCompactList}\small\item\em Creates a new player. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{class_move}{Move}}$<$ char $>$ \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_ultimate___u_i_a4c3e6b4f77e281d67a946df1620ef822}{get\+\_\+move}} (\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*}player) override
+\begin{DoxyCompactList}\small\item\em Gets move from player. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_ultimate___u_i_aa5ae31f35e8f3432aa80976454c6fca9}{setup\+\_\+players}} () override
+\begin{DoxyCompactList}\small\item\em Sets up both players for the game. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_ultimate___u_i_a81d2c06ac4a60e6bd72a0a3718d931a7}{display\+\_\+ultimate\+\_\+board}} (\mbox{\hyperlink{class_ultimate___board}{Ultimate\+\_\+\+Board}} \texorpdfstring{$\ast$}{*}board)
+\begin{DoxyCompactList}\small\item\em Displays the complete Ultimate board. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{class_u_i}{UI$<$ char $>$}}}
+\begin{DoxyCompactItemize}
+\item 
+{\bfseries UI} (string message, int cell\+\_\+display\+\_\+width)
+\begin{DoxyCompactList}\small\item\em Construct the \doxylink{class_u_i}{UI} and display a welcome message. \end{DoxyCompactList}\item 
+void {\bfseries display\+\_\+message} (string message)
+\begin{DoxyCompactList}\small\item\em Display any message to the user. \end{DoxyCompactList}\item 
+void {\bfseries display\+\_\+board\+\_\+matrix} (const vector$<$ vector$<$ char $>$ $>$ \&matrix) const
+\begin{DoxyCompactList}\small\item\em Display the current board matrix in formatted form. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Additional Inherited Members}
+\doxysubsection*{Protected Member Functions inherited from \mbox{\hyperlink{class_u_i}{UI$<$ char $>$}}}
+\begin{DoxyCompactItemize}
+\item 
+string {\bfseries get\+\_\+player\+\_\+name} (string player\+\_\+label)
+\begin{DoxyCompactList}\small\item\em Ask the user for the player\textquotesingle{}s name. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{_board_game___classes_8h_abe590f3c9109f404f003d5d7e4f0fccf}{Player\+Type}} {\bfseries get\+\_\+player\+\_\+type\+\_\+choice} (string player\+\_\+label, const vector$<$ string $>$ \&options)
+\begin{DoxyCompactList}\small\item\em Ask the user to choose the player type from a list. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Protected Attributes inherited from \mbox{\hyperlink{class_u_i}{UI$<$ char $>$}}}
+\begin{DoxyCompactItemize}
+\item 
+int {\bfseries cell\+\_\+width}
+\begin{DoxyCompactList}\small\item\em Width of each displayed board cell. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+User Interface for Ultimate Tic-\/\+Tac-\/\+Toe game. 
+
+Handles all user interactions, display, and game setup 
+
+\label{doc-constructors}
+\Hypertarget{class_ultimate___u_i_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_ultimate___u_i_a9e3b3b9207e382ffc43d8e34bcb34ce0}\index{Ultimate\_UI@{Ultimate\_UI}!Ultimate\_UI@{Ultimate\_UI}}
+\index{Ultimate\_UI@{Ultimate\_UI}!Ultimate\_UI@{Ultimate\_UI}}
+\doxysubsubsection{\texorpdfstring{Ultimate\_UI()}{Ultimate\_UI()}}
+{\footnotesize\ttfamily \label{class_ultimate___u_i_a9e3b3b9207e382ffc43d8e34bcb34ce0} 
+Ultimate\+\_\+\+UI\+::\+Ultimate\+\_\+\+UI (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Constructor for \doxylink{class_ultimate___u_i}{Ultimate\+\_\+\+UI}. 
+
+Initializes \doxylink{class_u_i}{UI} and displays game rules\+:
+\begin{DoxyItemize}
+\item 9 small 3x3 boards in 3x3 grid
+\item Play anywhere you want
+\item Win small board = 3 in a row
+\item Win game = 3 small boards in a row
+\item Can\textquotesingle{}t play in finished boards
+\end{DoxyItemize}
+
+Initializes \doxylink{class_u_i}{UI} and displays comprehensive game rules\+:
+\begin{DoxyItemize}
+\item \doxylink{class_board}{Board} structure (9 boards, each 3x3)
+\item Play mechanics (choose any board, any cell)
+\item Small board win condition (3 in a row)
+\item Game win condition (3 small boards in a row)
+\item Restrictions (can\textquotesingle{}t play in finished boards) 
+\end{DoxyItemize}
+
+\label{doc-func-members}
+\Hypertarget{class_ultimate___u_i_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_ultimate___u_i_a8b7c8b09278cdef5dc878ef89eaa83e7}\index{Ultimate\_UI@{Ultimate\_UI}!create\_player@{create\_player}}
+\index{create\_player@{create\_player}!Ultimate\_UI@{Ultimate\_UI}}
+\doxysubsubsection{\texorpdfstring{create\_player()}{create\_player()}}
+{\footnotesize\ttfamily \label{class_ultimate___u_i_a8b7c8b09278cdef5dc878ef89eaa83e7} 
+\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*} Ultimate\+\_\+\+UI\+::create\+\_\+player (\begin{DoxyParamCaption}\item[{string \&}]{name}{, }\item[{char}]{symbol}{, }\item[{\mbox{\hyperlink{_board_game___classes_8h_abe590f3c9109f404f003d5d7e4f0fccf}{Player\+Type}}}]{type}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Creates a new player. 
+
+Creates a new player instance.
+
+
+\begin{DoxyParams}{Parameters}
+{\em name} & \doxylink{class_player}{Player}\textquotesingle{}s name \\
+\hline
+{\em symbol} & \doxylink{class_player}{Player}\textquotesingle{}s symbol (\textquotesingle{}X\textquotesingle{} or \textquotesingle{}O\textquotesingle{}) \\
+\hline
+{\em type} & \doxylink{class_player}{Player} type (HUMAN or COMPUTER) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to newly created \doxylink{class_player}{Player} object
+\end{DoxyReturn}
+
+\begin{DoxyParams}{Parameters}
+{\em name} & \doxylink{class_player}{Player}\textquotesingle{}s name \\
+\hline
+{\em symbol} & \doxylink{class_player}{Player}\textquotesingle{}s symbol (\textquotesingle{}X\textquotesingle{} or \textquotesingle{}O\textquotesingle{}) \\
+\hline
+{\em type} & \doxylink{class_player}{Player} type (HUMAN or COMPUTER) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to newly allocated \doxylink{class_player}{Player} object 
+\end{DoxyReturn}
+
+
+Implements \mbox{\hyperlink{class_u_i_af9f043033208286cd56240a1f060dd7b}{UI$<$ char $>$}}.
+
+\Hypertarget{class_ultimate___u_i_a81d2c06ac4a60e6bd72a0a3718d931a7}\index{Ultimate\_UI@{Ultimate\_UI}!display\_ultimate\_board@{display\_ultimate\_board}}
+\index{display\_ultimate\_board@{display\_ultimate\_board}!Ultimate\_UI@{Ultimate\_UI}}
+\doxysubsubsection{\texorpdfstring{display\_ultimate\_board()}{display\_ultimate\_board()}}
+{\footnotesize\ttfamily \label{class_ultimate___u_i_a81d2c06ac4a60e6bd72a0a3718d931a7} 
+void Ultimate\+\_\+\+UI\+::display\+\_\+ultimate\+\_\+board (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_ultimate___board}{Ultimate\+\_\+\+Board}} \texorpdfstring{$\ast$}{*}}]{board}{}\end{DoxyParamCaption})}
+
+
+
+Displays the complete Ultimate board. 
+
+Displays complete Ultimate board state.
+
+
+\begin{DoxyParams}{Parameters}
+{\em board} & Pointer to \doxylink{class_ultimate___board}{Ultimate\+\_\+\+Board} object\\
+\hline
+\end{DoxyParams}
+Display includes\+:
+\begin{DoxyEnumerate}
+\item Big \doxylink{class_board}{Board} Status\+: 3x3 grid showing each board\textquotesingle{}s status
+\item All Small Boards\+: 3x3 arrangement of 3x3 boards
+\end{DoxyEnumerate}
+
+Display format\+:
+\begin{DoxyItemize}
+\item Empty cells show their index (0-\/8)
+\item Occupied cells show player symbol (X/O)
+\item Finished boards marked in big board status
+\end{DoxyItemize}
+
+Example small board cell numbering\+: 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{0\ 1\ 2}
+\DoxyCodeLine{3\ 4\ 5}
+\DoxyCodeLine{6\ 7\ 8}
+
+\end{DoxyCode}
+
+
+
+\begin{DoxyParams}{Parameters}
+{\em board} & Pointer to \doxylink{class_ultimate___board}{Ultimate\+\_\+\+Board} object\\
+\hline
+\end{DoxyParams}
+Display consists of two parts\+:
+
+
+\begin{DoxyEnumerate}
+\item Big \doxylink{class_board}{Board} Status (3x3 grid)\+: Shows which player won each small board Format\+: \mbox{[}index\+:status\mbox{]} where status is X, O, D, or .
+\item All Small Boards (3x3 arrangement of 3x3 boards)\+:
+\begin{DoxyItemize}
+\item Empty cells show their index (0-\/8)
+\item Occupied cells show player symbol
+\item Boards separated by vertical bars and horizontal lines
+\end{DoxyItemize}
+\end{DoxyEnumerate}
+
+Example display structure\+: 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Big\ Board\ Status:}
+\DoxyCodeLine{\ [0:.]\ [1:.]\ [2:.]}
+\DoxyCodeLine{\ [3:X]\ [4:.]\ [5:.]}
+\DoxyCodeLine{\ [6:.]\ [7:O]\ [8:.]}
+\DoxyCodeLine{}
+\DoxyCodeLine{Small\ Boards:}
+\DoxyCodeLine{0\ 1\ 2\ |\ 0\ 1\ 2\ |\ 0\ 1\ 2}
+\DoxyCodeLine{3\ X\ 5\ |\ 3\ 4\ 5\ |\ 3\ 4\ 5}
+\DoxyCodeLine{6\ 7\ 8\ |\ 6\ 7\ 8\ |\ 6\ 7\ 8}
+\DoxyCodeLine{-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/-\/+-\/-\/-\/-\/-\/-\/}
+\DoxyCodeLine{...}
+
+\end{DoxyCode}
+ \Hypertarget{class_ultimate___u_i_a4c3e6b4f77e281d67a946df1620ef822}\index{Ultimate\_UI@{Ultimate\_UI}!get\_move@{get\_move}}
+\index{get\_move@{get\_move}!Ultimate\_UI@{Ultimate\_UI}}
+\doxysubsubsection{\texorpdfstring{get\_move()}{get\_move()}}
+{\footnotesize\ttfamily \label{class_ultimate___u_i_a4c3e6b4f77e281d67a946df1620ef822} 
+\mbox{\hyperlink{class_move}{Move}}$<$ char $>$ \texorpdfstring{$\ast$}{*} Ultimate\+\_\+\+UI\+::get\+\_\+move (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*}}]{player}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Gets move from player. 
+
+Gets move from player (human or computer).
+
+
+\begin{DoxyParams}{Parameters}
+{\em player} & Pointer to current player \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to \doxylink{class_move}{Move} object with board\+\_\+idx and cell\+\_\+idx
+\end{DoxyReturn}
+For HUMAN\+: Prompts for board index (0-\/8) and cell index (0-\/8) For COMPUTER\+: Selects random valid move
+
+Input validation for humans\+:
+\begin{DoxyItemize}
+\item \doxylink{class_board}{Board} index must be 0-\/8
+\item \doxylink{class_board}{Board} must not be finished
+\item Cell index must be 0-\/8
+\end{DoxyItemize}
+
+
+\begin{DoxyParams}{Parameters}
+{\em player} & Pointer to current player \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to \doxylink{class_move}{Move} object with board and cell indices
+\end{DoxyReturn}
+Human input process\+:
+\begin{DoxyEnumerate}
+\item Prompt for board index (0-\/8)
+\item Validate board is not finished
+\item Prompt for cell index (0-\/8)
+\item Input validation with error recovery
+\end{DoxyEnumerate}
+
+Computer AI\+:
+\begin{DoxyItemize}
+\item Gets all valid moves
+\item Selects random move
+\item Displays choice to user 
+\end{DoxyItemize}
+
+Implements \mbox{\hyperlink{class_u_i_a8befa259c38c57e6ae2e8ed81c476337}{UI$<$ char $>$}}.
+
+\Hypertarget{class_ultimate___u_i_aa5ae31f35e8f3432aa80976454c6fca9}\index{Ultimate\_UI@{Ultimate\_UI}!setup\_players@{setup\_players}}
+\index{setup\_players@{setup\_players}!Ultimate\_UI@{Ultimate\_UI}}
+\doxysubsubsection{\texorpdfstring{setup\_players()}{setup\_players()}}
+{\footnotesize\ttfamily \label{class_ultimate___u_i_aa5ae31f35e8f3432aa80976454c6fca9} 
+\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*} Ultimate\+\_\+\+UI\+::setup\+\_\+players (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Sets up both players for the game. 
+
+\begin{DoxyReturn}{Returns}
+Array of 2 \doxylink{class_player}{Player} pointers \mbox{[}\doxylink{class_player}{Player} X, \doxylink{class_player}{Player} O\mbox{]}
+\end{DoxyReturn}
+Prompts for\+:
+\begin{DoxyItemize}
+\item \doxylink{class_player}{Player} X\+: name and type (Human/\+Computer)
+\item \doxylink{class_player}{Player} O\+: name and type (Human/\+Computer)
+\end{DoxyItemize}
+
+\begin{DoxyReturn}{Returns}
+Array of 2 \doxylink{class_player}{Player} pointers \mbox{[}\doxylink{class_player}{Player} X, \doxylink{class_player}{Player} O\mbox{]}
+\end{DoxyReturn}
+Interactive setup process\+:
+\begin{DoxyEnumerate}
+\item Get \doxylink{class_player}{Player} X name and type (Human/\+Computer)
+\item Get \doxylink{class_player}{Player} O name and type (Human/\+Computer)
+\item Create and return both players 
+\end{DoxyEnumerate}
+
+Reimplemented from \mbox{\hyperlink{class_u_i_a6966a040c995b2292e5edddaa94f889a}{UI$<$ char $>$}}.
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+include/\mbox{\hyperlink{group__games__bonus_8h}{group\+\_\+games\+\_\+bonus.\+h}}\item 
+src/group\+\_\+games\+\_\+bonus.\+cpp\end{DoxyCompactItemize}

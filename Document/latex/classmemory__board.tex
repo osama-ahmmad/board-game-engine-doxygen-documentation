@@ -1,0 +1,185 @@
+\doxysection{memory\+\_\+board Class Reference}
+\hypertarget{classmemory__board}{}\label{classmemory__board}\index{memory\_board@{memory\_board}}
+
+
+\doxylink{class_board}{Board} for Memory Tic-\/\+Tac-\/\+Toe (hidden-\/symbol variant).  
+
+
+
+
+{\ttfamily \#include $<$group\+\_\+games\+\_\+bonus.\+h$>$}
+
+Inheritance diagram for memory\+\_\+board\+:\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=2.000000cm]{classmemory__board}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classmemory__board_aca62a70e819b0edf3da13f18fb321279}\label{classmemory__board_aca62a70e819b0edf3da13f18fb321279} 
+{\bfseries memory\+\_\+board} ()
+\begin{DoxyCompactList}\small\item\em Construct a new \doxylink{classmemory__board}{memory\+\_\+board} and initialize hidden state. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classmemory__board_a390dd44bfd02485d0cb78a9568c0b38c}{update\+\_\+board}} (\mbox{\hyperlink{class_move}{Move}}$<$ char $>$ \texorpdfstring{$\ast$}{*}move) override
+\begin{DoxyCompactList}\small\item\em Place a hidden symbol and show a \textquotesingle{}?\textquotesingle{} in the visible board. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classmemory__board_a2144916847198d4974c9f24b465dbb74}{is\+\_\+win}} (\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*}player) override
+\begin{DoxyCompactList}\small\item\em Check hidden board for 3-\/in-\/a-\/row for the given player. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classmemory__board_adbab1ed387c9b079881259b6adf02122}{is\+\_\+lose}} (\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*}player) override
+\begin{DoxyCompactList}\small\item\em Not used in Memory variant. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classmemory__board_a9ab2287be83570719cc15026edc5dc51}{is\+\_\+draw}} (\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*}player) override
+\begin{DoxyCompactList}\small\item\em Check whether hidden board is completely filled. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classmemory__board_a2de0c773788ea575515f25f9ed71746f}{game\+\_\+is\+\_\+over}} (\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*}player) override
+\begin{DoxyCompactList}\small\item\em Determine whether the memory game has ended. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{class_board}{Board$<$ char $>$}}}
+\begin{DoxyCompactItemize}
+\item 
+{\bfseries Board} (int \mbox{\hyperlink{class_board_a948d978e3b5fc460559b588f5dee9572}{rows}}, int \mbox{\hyperlink{class_board_afaf8842d9d52ac724e8c2f5642ecafc7}{columns}})
+\begin{DoxyCompactList}\small\item\em Construct a board with given dimensions. \end{DoxyCompactList}\item 
+virtual {\bfseries \texorpdfstring{$\sim$}{\string~}\+Board} ()
+\begin{DoxyCompactList}\small\item\em Virtual destructor. Frees allocated board memory. \end{DoxyCompactList}\item 
+vector$<$ vector$<$ char $>$ $>$ {\bfseries get\+\_\+board\+\_\+matrix} () const
+\begin{DoxyCompactList}\small\item\em Return a copy of the current board as a 2D vector. \end{DoxyCompactList}\item 
+int {\bfseries get\+\_\+rows} () const
+\begin{DoxyCompactList}\small\item\em Get number of rows. \end{DoxyCompactList}\item 
+int {\bfseries get\+\_\+columns} () const
+\begin{DoxyCompactList}\small\item\em Get number of columns. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Additional Inherited Members}
+\doxysubsection*{Protected Attributes inherited from \mbox{\hyperlink{class_board}{Board$<$ char $>$}}}
+\begin{DoxyCompactItemize}
+\item 
+int {\bfseries rows}
+\begin{DoxyCompactList}\small\item\em Number of rows. \end{DoxyCompactList}\item 
+int {\bfseries columns}
+\begin{DoxyCompactList}\small\item\em Number of columns. \end{DoxyCompactList}\item 
+vector$<$ vector$<$ char $>$ $>$ {\bfseries board}
+\begin{DoxyCompactList}\small\item\em 2D vector for the board \end{DoxyCompactList}\item 
+int {\bfseries n\+\_\+moves}
+\begin{DoxyCompactList}\small\item\em Number of moves made. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\doxylink{class_board}{Board} for Memory Tic-\/\+Tac-\/\+Toe (hidden-\/symbol variant). 
+
+Maintains an internal hidden board of actual symbols while the visible board shows \textquotesingle{}?\textquotesingle{} for played cells. Players must remember their moves to form three-\/in-\/a-\/row on the hidden board. 
+
+\label{doc-func-members}
+\Hypertarget{classmemory__board_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classmemory__board_a2de0c773788ea575515f25f9ed71746f}\index{memory\_board@{memory\_board}!game\_is\_over@{game\_is\_over}}
+\index{game\_is\_over@{game\_is\_over}!memory\_board@{memory\_board}}
+\doxysubsubsection{\texorpdfstring{game\_is\_over()}{game\_is\_over()}}
+{\footnotesize\ttfamily \label{classmemory__board_a2de0c773788ea575515f25f9ed71746f} 
+bool memory\+\_\+board\+::game\+\_\+is\+\_\+over (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*}}]{player}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Determine whether the memory game has ended. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em player} & \doxylink{class_player}{Player} pointer (unused) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if win or draw condition met 
+\end{DoxyReturn}
+
+
+Implements \mbox{\hyperlink{class_board_ae0e4575ec3cc4b6eb9f367ffb2beed13}{Board$<$ char $>$}}.
+
+\Hypertarget{classmemory__board_a9ab2287be83570719cc15026edc5dc51}\index{memory\_board@{memory\_board}!is\_draw@{is\_draw}}
+\index{is\_draw@{is\_draw}!memory\_board@{memory\_board}}
+\doxysubsubsection{\texorpdfstring{is\_draw()}{is\_draw()}}
+{\footnotesize\ttfamily \label{classmemory__board_a9ab2287be83570719cc15026edc5dc51} 
+bool memory\+\_\+board\+::is\+\_\+draw (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*}}]{player}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Check whether hidden board is completely filled. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em player} & \doxylink{class_player}{Player} pointer (unused) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if no blank cells remain in hidden board 
+\end{DoxyReturn}
+
+
+Implements \mbox{\hyperlink{class_board_a8dbe2a243881986f3e53b45799d377fc}{Board$<$ char $>$}}.
+
+\Hypertarget{classmemory__board_adbab1ed387c9b079881259b6adf02122}\index{memory\_board@{memory\_board}!is\_lose@{is\_lose}}
+\index{is\_lose@{is\_lose}!memory\_board@{memory\_board}}
+\doxysubsubsection{\texorpdfstring{is\_lose()}{is\_lose()}}
+{\footnotesize\ttfamily \label{classmemory__board_adbab1ed387c9b079881259b6adf02122} 
+bool memory\+\_\+board\+::is\+\_\+lose (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*}}]{player}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Not used in Memory variant. 
+
+\begin{DoxyReturn}{Returns}
+Always false 
+\end{DoxyReturn}
+
+
+Implements \mbox{\hyperlink{class_board_a207d5f6feb77f81c51d1462f0245890d}{Board$<$ char $>$}}.
+
+\Hypertarget{classmemory__board_a2144916847198d4974c9f24b465dbb74}\index{memory\_board@{memory\_board}!is\_win@{is\_win}}
+\index{is\_win@{is\_win}!memory\_board@{memory\_board}}
+\doxysubsubsection{\texorpdfstring{is\_win()}{is\_win()}}
+{\footnotesize\ttfamily \label{classmemory__board_a2144916847198d4974c9f24b465dbb74} 
+bool memory\+\_\+board\+::is\+\_\+win (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*}}]{player}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Check hidden board for 3-\/in-\/a-\/row for the given player. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em player} & \doxylink{class_player}{Player} pointer to evaluate \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if player has a three-\/in-\/a-\/row on hidden board 
+\end{DoxyReturn}
+
+
+Implements \mbox{\hyperlink{class_board_ab316fe3e79677b4617fc3d90d6c48f33}{Board$<$ char $>$}}.
+
+\Hypertarget{classmemory__board_a390dd44bfd02485d0cb78a9568c0b38c}\index{memory\_board@{memory\_board}!update\_board@{update\_board}}
+\index{update\_board@{update\_board}!memory\_board@{memory\_board}}
+\doxysubsubsection{\texorpdfstring{update\_board()}{update\_board()}}
+{\footnotesize\ttfamily \label{classmemory__board_a390dd44bfd02485d0cb78a9568c0b38c} 
+bool memory\+\_\+board\+::update\+\_\+board (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_move}{Move}}$<$ char $>$ \texorpdfstring{$\ast$}{*}}]{move}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Place a hidden symbol and show a \textquotesingle{}?\textquotesingle{} in the visible board. 
+
+\begin{DoxyPrecond}{Precondition}
+x,y must be within 0..2 and target hidden cell must be empty 
+\end{DoxyPrecond}
+
+\begin{DoxyParams}{Parameters}
+{\em move} & Pointer to \doxylink{class_move}{Move$<$char$>$} specifying coordinates and symbol \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if the move was applied successfully 
+\end{DoxyReturn}
+\begin{DoxyPostcond}{Postcondition}
+visible board cell will contain \textquotesingle{}?\textquotesingle{} and hidden\+\_\+board will store symbol 
+\end{DoxyPostcond}
+
+
+Implements \mbox{\hyperlink{class_board_a93d9dec601dda58b7e206ccb47633e57}{Board$<$ char $>$}}.
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+include/\mbox{\hyperlink{group__games__bonus_8h}{group\+\_\+games\+\_\+bonus.\+h}}\item 
+src/group\+\_\+games\+\_\+bonus.\+cpp\end{DoxyCompactItemize}

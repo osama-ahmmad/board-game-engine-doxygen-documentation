@@ -1,0 +1,176 @@
+\doxysection{Numerical\+\_\+\+UI Class Reference}
+\hypertarget{class_numerical___u_i}{}\label{class_numerical___u_i}\index{Numerical\_UI@{Numerical\_UI}}
+
+
+User Interface class for the Numerical Tic-\/\+Tac-\/\+Toe game.  
+
+
+
+
+{\ttfamily \#include $<$group\+\_\+games.\+h$>$}
+
+Inheritance diagram for Numerical\+\_\+\+UI\+:\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=2.000000cm]{class_numerical___u_i}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_numerical___u_i_a2df77448a71627dbeb30f4c1694e5b2d}{Numerical\+\_\+\+UI}} ()
+\begin{DoxyCompactList}\small\item\em Constructs an \doxylink{class_numerical___u_i}{Numerical\+\_\+\+UI} object. \end{DoxyCompactList}\item 
+\Hypertarget{class_numerical___u_i_af5f69a5877592105d787a4549e490be8}\label{class_numerical___u_i_af5f69a5877592105d787a4549e490be8} 
+{\bfseries \texorpdfstring{$\sim$}{\string~}\+Numerical\+\_\+\+UI} ()
+\begin{DoxyCompactList}\small\item\em Destructor for \doxylink{class_numerical___u_i}{Numerical\+\_\+\+UI}. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{class_player}{Player}}$<$ int $>$ \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_numerical___u_i_a877118eca08b1864619094bdf9dd4ec2}{create\+\_\+player}} (string \&name, int symbol, \mbox{\hyperlink{_board_game___classes_8h_abe590f3c9109f404f003d5d7e4f0fccf}{Player\+Type}} type)
+\begin{DoxyCompactList}\small\item\em Creates a player of the specified type. \end{DoxyCompactList}\item 
+virtual \mbox{\hyperlink{class_move}{Move}}$<$ int $>$ \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_numerical___u_i_a29f2b736f05100b3204ba5289bc01625}{get\+\_\+move}} (\mbox{\hyperlink{class_player}{Player}}$<$ int $>$ \texorpdfstring{$\ast$}{*}player)
+\begin{DoxyCompactList}\small\item\em Retrieves the next move from a player. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{class_player}{Player}}$<$ int $>$ \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_numerical___u_i_a04803c425d64f478554d7c2794a277e5}{setup\+\_\+players}} () override
+\begin{DoxyCompactList}\small\item\em Sets up two players for the Numerical Tic-\/\+Tac-\/\+Toe game. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_numerical___u_i_aa81a3a41684b272b0a8558a38ddaaf25}{display\+\_\+board\+\_\+matrix}} (const vector$<$ vector$<$ int $>$ $>$ \&matrix) const
+\begin{DoxyCompactList}\small\item\em Displays the current state of the Numerical Tic-\/\+Tac-\/\+Toe board. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{class_u_i}{UI$<$ int $>$}}}
+\begin{DoxyCompactItemize}
+\item 
+{\bfseries UI} (string message, int cell\+\_\+display\+\_\+width)
+\begin{DoxyCompactList}\small\item\em Construct the \doxylink{class_u_i}{UI} and display a welcome message. \end{DoxyCompactList}\item 
+void {\bfseries display\+\_\+message} (string message)
+\begin{DoxyCompactList}\small\item\em Display any message to the user. \end{DoxyCompactList}\item 
+void {\bfseries display\+\_\+board\+\_\+matrix} (const vector$<$ vector$<$ int $>$ $>$ \&matrix) const
+\begin{DoxyCompactList}\small\item\em Display the current board matrix in formatted form. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Additional Inherited Members}
+\doxysubsection*{Protected Member Functions inherited from \mbox{\hyperlink{class_u_i}{UI$<$ int $>$}}}
+\begin{DoxyCompactItemize}
+\item 
+string {\bfseries get\+\_\+player\+\_\+name} (string player\+\_\+label)
+\begin{DoxyCompactList}\small\item\em Ask the user for the player\textquotesingle{}s name. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{_board_game___classes_8h_abe590f3c9109f404f003d5d7e4f0fccf}{Player\+Type}} {\bfseries get\+\_\+player\+\_\+type\+\_\+choice} (string player\+\_\+label, const vector$<$ string $>$ \&options)
+\begin{DoxyCompactList}\small\item\em Ask the user to choose the player type from a list. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Protected Attributes inherited from \mbox{\hyperlink{class_u_i}{UI$<$ int $>$}}}
+\begin{DoxyCompactItemize}
+\item 
+int {\bfseries cell\+\_\+width}
+\begin{DoxyCompactList}\small\item\em Width of each displayed board cell. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+User Interface class for the Numerical Tic-\/\+Tac-\/\+Toe game. 
+
+Inherits from the generic \doxylink{class_u_i}{UI$<$int$>$} base class and provides Numerical Tic-\/\+Tac-\/\+Toe specific functionality for player setup and move input.
+
+\begin{DoxySeeAlso}{See also}
+\doxylink{class_u_i}{UI} 
+\end{DoxySeeAlso}
+
+
+\label{doc-constructors}
+\Hypertarget{class_numerical___u_i_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_numerical___u_i_a2df77448a71627dbeb30f4c1694e5b2d}\index{Numerical\_UI@{Numerical\_UI}!Numerical\_UI@{Numerical\_UI}}
+\index{Numerical\_UI@{Numerical\_UI}!Numerical\_UI@{Numerical\_UI}}
+\doxysubsubsection{\texorpdfstring{Numerical\_UI()}{Numerical\_UI()}}
+{\footnotesize\ttfamily \label{class_numerical___u_i_a2df77448a71627dbeb30f4c1694e5b2d} 
+Numerical\+\_\+\+UI\+::\+Numerical\+\_\+\+UI (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Constructs an \doxylink{class_numerical___u_i}{Numerical\+\_\+\+UI} object. 
+
+Initializes the base \doxylink{class_u_i}{UI$<$int$>$} class with the welcome message. 
+
+\label{doc-func-members}
+\Hypertarget{class_numerical___u_i_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_numerical___u_i_a877118eca08b1864619094bdf9dd4ec2}\index{Numerical\_UI@{Numerical\_UI}!create\_player@{create\_player}}
+\index{create\_player@{create\_player}!Numerical\_UI@{Numerical\_UI}}
+\doxysubsubsection{\texorpdfstring{create\_player()}{create\_player()}}
+{\footnotesize\ttfamily \label{class_numerical___u_i_a877118eca08b1864619094bdf9dd4ec2} 
+\mbox{\hyperlink{class_player}{Player}}$<$ int $>$ \texorpdfstring{$\ast$}{*} Numerical\+\_\+\+UI\+::create\+\_\+player (\begin{DoxyParamCaption}\item[{string \&}]{name}{, }\item[{int}]{symbol}{, }\item[{\mbox{\hyperlink{_board_game___classes_8h_abe590f3c9109f404f003d5d7e4f0fccf}{Player\+Type}}}]{type}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}}
+
+
+
+Creates a player of the specified type. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em name} & Name of the player. \\
+\hline
+{\em symbol} & Character symbol assigned to the player. \\
+\hline
+{\em type} & The type of the player (Human or Computer). \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to the newly created \doxylink{class_player}{Player$<$int$>$} instance. 
+\end{DoxyReturn}
+
+
+Implements \mbox{\hyperlink{class_u_i_af9f043033208286cd56240a1f060dd7b}{UI$<$ int $>$}}.
+
+\Hypertarget{class_numerical___u_i_aa81a3a41684b272b0a8558a38ddaaf25}\index{Numerical\_UI@{Numerical\_UI}!display\_board\_matrix@{display\_board\_matrix}}
+\index{display\_board\_matrix@{display\_board\_matrix}!Numerical\_UI@{Numerical\_UI}}
+\doxysubsubsection{\texorpdfstring{display\_board\_matrix()}{display\_board\_matrix()}}
+{\footnotesize\ttfamily \label{class_numerical___u_i_aa81a3a41684b272b0a8558a38ddaaf25} 
+void Numerical\+\_\+\+UI\+::display\+\_\+board\+\_\+matrix (\begin{DoxyParamCaption}\item[{const vector$<$ vector$<$ int $>$ $>$ \&}]{matrix}{}\end{DoxyParamCaption}) const}
+
+
+
+Displays the current state of the Numerical Tic-\/\+Tac-\/\+Toe board. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em matrix} & 2D vector representing the board state. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_numerical___u_i_a29f2b736f05100b3204ba5289bc01625}\index{Numerical\_UI@{Numerical\_UI}!get\_move@{get\_move}}
+\index{get\_move@{get\_move}!Numerical\_UI@{Numerical\_UI}}
+\doxysubsubsection{\texorpdfstring{get\_move()}{get\_move()}}
+{\footnotesize\ttfamily \label{class_numerical___u_i_a29f2b736f05100b3204ba5289bc01625} 
+\mbox{\hyperlink{class_move}{Move}}$<$ int $>$ \texorpdfstring{$\ast$}{*} Numerical\+\_\+\+UI\+::get\+\_\+move (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_player}{Player}}$<$ int $>$ \texorpdfstring{$\ast$}{*}}]{player}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}}
+
+
+
+Retrieves the next move from a player. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em player} & Pointer to the player whose move is being requested. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A pointer to a new \doxylink{class_move}{Move$<$int$>$} object representing the player\textquotesingle{}s action. 
+\end{DoxyReturn}
+
+
+Implements \mbox{\hyperlink{class_u_i_a8befa259c38c57e6ae2e8ed81c476337}{UI$<$ int $>$}}.
+
+\Hypertarget{class_numerical___u_i_a04803c425d64f478554d7c2794a277e5}\index{Numerical\_UI@{Numerical\_UI}!setup\_players@{setup\_players}}
+\index{setup\_players@{setup\_players}!Numerical\_UI@{Numerical\_UI}}
+\doxysubsubsection{\texorpdfstring{setup\_players()}{setup\_players()}}
+{\footnotesize\ttfamily \label{class_numerical___u_i_a04803c425d64f478554d7c2794a277e5} 
+\mbox{\hyperlink{class_player}{Player}}$<$ int $>$ \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*} Numerical\+\_\+\+UI\+::setup\+\_\+players (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Sets up two players for the Numerical Tic-\/\+Tac-\/\+Toe game. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em player} & Pointer to the player whose move is being requested. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+An array of two pointers to \doxylink{class_player}{Player$<$int$>$} objects. 
+\end{DoxyReturn}
+
+
+Reimplemented from \mbox{\hyperlink{class_u_i_a6966a040c995b2292e5edddaa94f889a}{UI$<$ int $>$}}.
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+include/group\+\_\+games.\+h\item 
+src/group\+\_\+games.\+cpp\end{DoxyCompactItemize}

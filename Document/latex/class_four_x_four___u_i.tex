@@ -1,0 +1,192 @@
+\doxysection{Four\+XFour\+\_\+\+UI Class Reference}
+\hypertarget{class_four_x_four___u_i}{}\label{class_four_x_four___u_i}\index{FourXFour\_UI@{FourXFour\_UI}}
+
+
+User Interface class for the 4x4 Tic-\/\+Tac-\/\+Toe game.  
+
+
+
+
+{\ttfamily \#include $<$Four-\/individual-\/games-\/part1.\+h$>$}
+
+Inheritance diagram for Four\+XFour\+\_\+\+UI\+:\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=2.000000cm]{class_four_x_four___u_i}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_four_x_four___u_i_a78c80862d88ca90f738ad888943c5f65}{Four\+XFour\+\_\+\+UI}} ()
+\begin{DoxyCompactList}\small\item\em Constructs a \doxylink{class_four_x_four___u_i}{Four\+XFour\+\_\+\+UI} object. \end{DoxyCompactList}\item 
+\Hypertarget{class_four_x_four___u_i_a1b9671e4c1c2fdf66361e714259a8d06}\label{class_four_x_four___u_i_a1b9671e4c1c2fdf66361e714259a8d06} 
+{\bfseries \texorpdfstring{$\sim$}{\string~}\+Four\+XFour\+\_\+\+UI} ()
+\begin{DoxyCompactList}\small\item\em Destructor for \doxylink{class_four_x_four___u_i}{Four\+XFour\+\_\+\+UI}. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_four_x_four___u_i_aec559df39b8bb0c6aeb3c8b951efc42e}{create\+\_\+player}} (string \&name, char symbol, \mbox{\hyperlink{_board_game___classes_8h_abe590f3c9109f404f003d5d7e4f0fccf}{Player\+Type}} type)
+\begin{DoxyCompactList}\small\item\em Creates a player of the specified type. \end{DoxyCompactList}\item 
+virtual \mbox{\hyperlink{class_move}{Move}}$<$ char $>$ \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_four_x_four___u_i_a0dc9bbddd13d96c98e8371ecb90da13a}{get\+\_\+move}} (\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*}player)
+\begin{DoxyCompactList}\small\item\em Retrieves the next move from a player. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_four_x_four___u_i_aae36990031718bd8b2758d34db40e6c7}{setup\+\_\+players}} () override
+\begin{DoxyCompactList}\small\item\em Sets up two players for the 4x4 Tic-\/\+Tac-\/\+Toe game. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_four_x_four___u_i_a38378fca5d0e80831ddb5eb874735687}{display\+\_\+board\+\_\+matrix}} (const vector$<$ vector$<$ char $>$ $>$ \&matrix) const
+\begin{DoxyCompactList}\small\item\em Displays the current state of the board. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_four_x_four___u_i_acfc39ffb4c17e176656a2c2e588e658b}{initialize\+\_\+player\+\_\+tokens}} (\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*}player, int player\+\_\+index)
+\begin{DoxyCompactList}\small\item\em Initialize player tokens with starting positions. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{class_u_i}{UI$<$ char $>$}}}
+\begin{DoxyCompactItemize}
+\item 
+{\bfseries UI} (string message, int cell\+\_\+display\+\_\+width)
+\begin{DoxyCompactList}\small\item\em Construct the \doxylink{class_u_i}{UI} and display a welcome message. \end{DoxyCompactList}\item 
+void {\bfseries display\+\_\+message} (string message)
+\begin{DoxyCompactList}\small\item\em Display any message to the user. \end{DoxyCompactList}\item 
+void {\bfseries display\+\_\+board\+\_\+matrix} (const vector$<$ vector$<$ char $>$ $>$ \&matrix) const
+\begin{DoxyCompactList}\small\item\em Display the current board matrix in formatted form. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Additional Inherited Members}
+\doxysubsection*{Protected Member Functions inherited from \mbox{\hyperlink{class_u_i}{UI$<$ char $>$}}}
+\begin{DoxyCompactItemize}
+\item 
+string {\bfseries get\+\_\+player\+\_\+name} (string player\+\_\+label)
+\begin{DoxyCompactList}\small\item\em Ask the user for the player\textquotesingle{}s name. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{_board_game___classes_8h_abe590f3c9109f404f003d5d7e4f0fccf}{Player\+Type}} {\bfseries get\+\_\+player\+\_\+type\+\_\+choice} (string player\+\_\+label, const vector$<$ string $>$ \&options)
+\begin{DoxyCompactList}\small\item\em Ask the user to choose the player type from a list. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Protected Attributes inherited from \mbox{\hyperlink{class_u_i}{UI$<$ char $>$}}}
+\begin{DoxyCompactItemize}
+\item 
+int {\bfseries cell\+\_\+width}
+\begin{DoxyCompactList}\small\item\em Width of each displayed board cell. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+User Interface class for the 4x4 Tic-\/\+Tac-\/\+Toe game. 
+
+\doxylink{class_u_i}{UI} for the 4x4 movable-\/token Tic-\/\+Tac-\/\+Toe game.
+
+Inherits from the generic {\ttfamily \doxylink{class_u_i}{UI}\texorpdfstring{$<$}{<}char\texorpdfstring{$>$}{>}} base class and provides 4x4 X-\/\+O–specific functionality for player setup, move input, and token tracking.
+
+\begin{DoxySeeAlso}{See also}
+\doxylink{class_u_i}{UI} 
+\end{DoxySeeAlso}
+
+
+\label{doc-constructors}
+\Hypertarget{class_four_x_four___u_i_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_four_x_four___u_i_a78c80862d88ca90f738ad888943c5f65}\index{FourXFour\_UI@{FourXFour\_UI}!FourXFour\_UI@{FourXFour\_UI}}
+\index{FourXFour\_UI@{FourXFour\_UI}!FourXFour\_UI@{FourXFour\_UI}}
+\doxysubsubsection{\texorpdfstring{FourXFour\_UI()}{FourXFour\_UI()}}
+{\footnotesize\ttfamily \label{class_four_x_four___u_i_a78c80862d88ca90f738ad888943c5f65} 
+Four\+XFour\+\_\+\+UI\+::\+Four\+XFour\+\_\+\+UI (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Constructs a \doxylink{class_four_x_four___u_i}{Four\+XFour\+\_\+\+UI} object. 
+
+Initializes the base {\ttfamily \doxylink{class_u_i}{UI}\texorpdfstring{$<$}{<}char\texorpdfstring{$>$}{>}} class with an appropriate welcome message. 
+
+\label{doc-func-members}
+\Hypertarget{class_four_x_four___u_i_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_four_x_four___u_i_aec559df39b8bb0c6aeb3c8b951efc42e}\index{FourXFour\_UI@{FourXFour\_UI}!create\_player@{create\_player}}
+\index{create\_player@{create\_player}!FourXFour\_UI@{FourXFour\_UI}}
+\doxysubsubsection{\texorpdfstring{create\_player()}{create\_player()}}
+{\footnotesize\ttfamily \label{class_four_x_four___u_i_aec559df39b8bb0c6aeb3c8b951efc42e} 
+\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*} Four\+XFour\+\_\+\+UI\+::create\+\_\+player (\begin{DoxyParamCaption}\item[{string \&}]{name}{, }\item[{char}]{symbol}{, }\item[{\mbox{\hyperlink{_board_game___classes_8h_abe590f3c9109f404f003d5d7e4f0fccf}{Player\+Type}}}]{type}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}}
+
+
+
+Creates a player of the specified type. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em name} & Name of the player. \\
+\hline
+{\em symbol} & Character symbol (\textquotesingle{}X\textquotesingle{} or \textquotesingle{}O\textquotesingle{}) assigned to the player. \\
+\hline
+{\em type} & The type of the player (Human or Computer). \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to the newly created \doxylink{class_player}{Player$<$char$>$} instance. 
+\end{DoxyReturn}
+
+
+Implements \mbox{\hyperlink{class_u_i_af9f043033208286cd56240a1f060dd7b}{UI$<$ char $>$}}.
+
+\Hypertarget{class_four_x_four___u_i_a38378fca5d0e80831ddb5eb874735687}\index{FourXFour\_UI@{FourXFour\_UI}!display\_board\_matrix@{display\_board\_matrix}}
+\index{display\_board\_matrix@{display\_board\_matrix}!FourXFour\_UI@{FourXFour\_UI}}
+\doxysubsubsection{\texorpdfstring{display\_board\_matrix()}{display\_board\_matrix()}}
+{\footnotesize\ttfamily \label{class_four_x_four___u_i_a38378fca5d0e80831ddb5eb874735687} 
+void Four\+XFour\+\_\+\+UI\+::display\+\_\+board\+\_\+matrix (\begin{DoxyParamCaption}\item[{const vector$<$ vector$<$ char $>$ $>$ \&}]{matrix}{}\end{DoxyParamCaption}) const}
+
+
+
+Displays the current state of the board. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em matrix} & The 2D vector representing the game board. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_four_x_four___u_i_a0dc9bbddd13d96c98e8371ecb90da13a}\index{FourXFour\_UI@{FourXFour\_UI}!get\_move@{get\_move}}
+\index{get\_move@{get\_move}!FourXFour\_UI@{FourXFour\_UI}}
+\doxysubsubsection{\texorpdfstring{get\_move()}{get\_move()}}
+{\footnotesize\ttfamily \label{class_four_x_four___u_i_a0dc9bbddd13d96c98e8371ecb90da13a} 
+\mbox{\hyperlink{class_move}{Move}}$<$ char $>$ \texorpdfstring{$\ast$}{*} Four\+XFour\+\_\+\+UI\+::get\+\_\+move (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*}}]{player}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}}
+
+
+
+Retrieves the next move from a player. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em player} & Pointer to the player whose move is being requested. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A pointer to a new {\ttfamily \doxylink{class_four_x_four___move}{Four\+XFour\+\_\+\+Move}} object representing the player\textquotesingle{}s action. 
+\end{DoxyReturn}
+
+
+Implements \mbox{\hyperlink{class_u_i_a8befa259c38c57e6ae2e8ed81c476337}{UI$<$ char $>$}}.
+
+\Hypertarget{class_four_x_four___u_i_acfc39ffb4c17e176656a2c2e588e658b}\index{FourXFour\_UI@{FourXFour\_UI}!initialize\_player\_tokens@{initialize\_player\_tokens}}
+\index{initialize\_player\_tokens@{initialize\_player\_tokens}!FourXFour\_UI@{FourXFour\_UI}}
+\doxysubsubsection{\texorpdfstring{initialize\_player\_tokens()}{initialize\_player\_tokens()}}
+{\footnotesize\ttfamily \label{class_four_x_four___u_i_acfc39ffb4c17e176656a2c2e588e658b} 
+void Four\+XFour\+\_\+\+UI\+::initialize\+\_\+player\+\_\+tokens (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*}}]{player}{, }\item[{int}]{player\+\_\+index}{}\end{DoxyParamCaption})}
+
+
+
+Initialize player tokens with starting positions. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em player} & Pointer to the player. \\
+\hline
+{\em player\+\_\+index} & Index of the player (0 for player 1, 1 for player 2). \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_four_x_four___u_i_aae36990031718bd8b2758d34db40e6c7}\index{FourXFour\_UI@{FourXFour\_UI}!setup\_players@{setup\_players}}
+\index{setup\_players@{setup\_players}!FourXFour\_UI@{FourXFour\_UI}}
+\doxysubsubsection{\texorpdfstring{setup\_players()}{setup\_players()}}
+{\footnotesize\ttfamily \label{class_four_x_four___u_i_aae36990031718bd8b2758d34db40e6c7} 
+\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*} Four\+XFour\+\_\+\+UI\+::setup\+\_\+players (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Sets up two players for the 4x4 Tic-\/\+Tac-\/\+Toe game. 
+
+\begin{DoxyReturn}{Returns}
+Array of two \doxylink{class_player}{Player$<$char$>$} pointers for the two players. 
+\end{DoxyReturn}
+
+
+Reimplemented from \mbox{\hyperlink{class_u_i_a6966a040c995b2292e5edddaa94f889a}{UI$<$ char $>$}}.
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+include/Four-\/individual-\/games-\/part1.\+h\item 
+src/Four-\/individual-\/games-\/part1.\+cpp\end{DoxyCompactItemize}

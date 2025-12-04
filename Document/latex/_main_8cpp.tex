@@ -1,0 +1,51 @@
+\doxysection{code/src/\+Main.cpp File Reference}
+\hypertarget{_main_8cpp}{}\label{_main_8cpp}\index{code/src/Main.cpp@{code/src/Main.cpp}}
+{\ttfamily \#include $<$iostream$>$}\newline
+{\ttfamily \#include $<$memory$>$}\newline
+{\ttfamily \#include $<$string$>$}\newline
+{\ttfamily \#include $<$vector$>$}\newline
+{\ttfamily \#include "{}../include/\+Board\+Game\+\_\+\+Classes.\+h"{}}\newline
+{\ttfamily \#include "{}Four-\/individual-\/games-\/part1.\+cpp"{}}\newline
+{\ttfamily \#include "{}Four-\/individual-\/games-\/part2.\+cpp"{}}\newline
+{\ttfamily \#include "{}group\+\_\+games.\+cpp"{}}\newline
+{\ttfamily \#include "{}group\+\_\+games\+\_\+bonus.\+cpp"{}}\newline
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{_main_8cpp_ad3a3dd4a09119eda2c022b3564e68790}{menu\+Info}} ()
+\begin{DoxyCompactList}\small\item\em Main function to run the Numerical Tic-\/\+Tac-\/\+Toe game. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{_main_8cpp_ae66f6b31b5ad750f1fe042a706a4e3d4}{main}} ()
+\end{DoxyCompactItemize}
+
+
+\label{doc-func-members}
+\Hypertarget{_main_8cpp_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{_main_8cpp_ae66f6b31b5ad750f1fe042a706a4e3d4}\index{Main.cpp@{Main.cpp}!main@{main}}
+\index{main@{main}!Main.cpp@{Main.cpp}}
+\doxysubsubsection{\texorpdfstring{main()}{main()}}
+{\footnotesize\ttfamily \label{_main_8cpp_ae66f6b31b5ad750f1fe042a706a4e3d4} 
+int main (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{_main_8cpp_ad3a3dd4a09119eda2c022b3564e68790}\index{Main.cpp@{Main.cpp}!menuInfo@{menuInfo}}
+\index{menuInfo@{menuInfo}!Main.cpp@{Main.cpp}}
+\doxysubsubsection{\texorpdfstring{menuInfo()}{menuInfo()}}
+{\footnotesize\ttfamily \label{_main_8cpp_ad3a3dd4a09119eda2c022b3564e68790} 
+void menu\+Info (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Main function to run the Numerical Tic-\/\+Tac-\/\+Toe game. 
+
+This function performs the following steps\+:
+\begin{DoxyItemize}
+\item Initializing the random number generator
+\item Displaying the main menu and handling user input
+\item Setting up players using the \doxylink{class_u_i}{UI}
+\item Running the main game loop through the \doxylink{class_game_manager}{Game\+Manager}
+\item Performing cleanup of dynamically allocated memory
+\end{DoxyItemize}
+
+\begin{DoxyReturn}{Returns}
+int Returns 0 on successful execution. 
+\end{DoxyReturn}

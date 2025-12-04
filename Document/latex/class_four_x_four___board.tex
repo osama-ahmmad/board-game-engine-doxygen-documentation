@@ -1,0 +1,213 @@
+\doxysection{Four\+XFour\+\_\+\+Board Class Reference}
+\hypertarget{class_four_x_four___board}{}\label{class_four_x_four___board}\index{FourXFour\_Board@{FourXFour\_Board}}
+
+
+Represents the 4x4 Tic-\/\+Tac-\/\+Toe game board with movable tokens.  
+
+
+
+
+{\ttfamily \#include $<$Four-\/individual-\/games-\/part1.\+h$>$}
+
+Inheritance diagram for Four\+XFour\+\_\+\+Board\+:\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=2.000000cm]{class_four_x_four___board}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{class_four_x_four___board_a27af0bb5781f4a60267603733a4cb24f}\label{class_four_x_four___board_a27af0bb5781f4a60267603733a4cb24f} 
+{\bfseries Four\+XFour\+\_\+\+Board} ()
+\begin{DoxyCompactList}\small\item\em Default constructor that initializes a 4x4 board with starting positions. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_four_x_four___board_a2aa162def393036bcbcb49d35fec1bbd}{update\+\_\+board}} (\mbox{\hyperlink{class_move}{Move}}$<$ char $>$ \texorpdfstring{$\ast$}{*}move) override
+\begin{DoxyCompactList}\small\item\em Updates the board with a player\textquotesingle{}s move. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_four_x_four___board_a3ae125e726f23b6d26ce1c4854780f15}{is\+\_\+win}} (\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*}player) override
+\begin{DoxyCompactList}\small\item\em Checks if the given player has won the game. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_four_x_four___board_a6c94a3673b8e20123fd179bfbdd5d8b6}{is\+\_\+lose}} (\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*}player) override
+\begin{DoxyCompactList}\small\item\em Checks if the given player has lost the game. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_four_x_four___board_ab502d729fa28ce982f9f692e7aee834c}{is\+\_\+draw}} (\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*}player) override
+\begin{DoxyCompactList}\small\item\em Checks if the game has ended in a draw. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_four_x_four___board_a24f4d655efe552753e5b3b71b6ad3926}{game\+\_\+is\+\_\+over}} (\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*}player) override
+\begin{DoxyCompactList}\small\item\em Determines if the game is over (win or draw). \end{DoxyCompactList}\item 
+vector$<$ pair$<$ int, int $>$ $>$ \mbox{\hyperlink{class_four_x_four___board_a08a04e5e0f0de49bbcf768f1d5fa8576}{get\+\_\+valid\+\_\+moves}} (int x, int y)
+\begin{DoxyCompactList}\small\item\em Get valid moves for a player\textquotesingle{}s token at the given position. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{class_board}{Board$<$ char $>$}}}
+\begin{DoxyCompactItemize}
+\item 
+{\bfseries Board} (int \mbox{\hyperlink{class_board_a948d978e3b5fc460559b588f5dee9572}{rows}}, int \mbox{\hyperlink{class_board_afaf8842d9d52ac724e8c2f5642ecafc7}{columns}})
+\begin{DoxyCompactList}\small\item\em Construct a board with given dimensions. \end{DoxyCompactList}\item 
+virtual {\bfseries \texorpdfstring{$\sim$}{\string~}\+Board} ()
+\begin{DoxyCompactList}\small\item\em Virtual destructor. Frees allocated board memory. \end{DoxyCompactList}\item 
+vector$<$ vector$<$ char $>$ $>$ {\bfseries get\+\_\+board\+\_\+matrix} () const
+\begin{DoxyCompactList}\small\item\em Return a copy of the current board as a 2D vector. \end{DoxyCompactList}\item 
+int {\bfseries get\+\_\+rows} () const
+\begin{DoxyCompactList}\small\item\em Get number of rows. \end{DoxyCompactList}\item 
+int {\bfseries get\+\_\+columns} () const
+\begin{DoxyCompactList}\small\item\em Get number of columns. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Additional Inherited Members}
+\doxysubsection*{Protected Attributes inherited from \mbox{\hyperlink{class_board}{Board$<$ char $>$}}}
+\begin{DoxyCompactItemize}
+\item 
+int {\bfseries rows}
+\begin{DoxyCompactList}\small\item\em Number of rows. \end{DoxyCompactList}\item 
+int {\bfseries columns}
+\begin{DoxyCompactList}\small\item\em Number of columns. \end{DoxyCompactList}\item 
+vector$<$ vector$<$ char $>$ $>$ {\bfseries board}
+\begin{DoxyCompactList}\small\item\em 2D vector for the board \end{DoxyCompactList}\item 
+int {\bfseries n\+\_\+moves}
+\begin{DoxyCompactList}\small\item\em Number of moves made. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Represents the 4x4 Tic-\/\+Tac-\/\+Toe game board with movable tokens. 
+
+4x4 Tic-\/\+Tac-\/\+Toe board with movable tokens.
+
+This class inherits from the generic {\ttfamily \doxylink{class_board}{Board}\texorpdfstring{$<$}{<}char\texorpdfstring{$>$}{>}} class and implements the specific logic required for the 4x4 Tic-\/\+Tac-\/\+Toe (X-\/O) game with token movement, including move validation, win/draw detection, and adjacency checking.
+
+\begin{DoxySeeAlso}{See also}
+\doxylink{class_board}{Board}
+\end{DoxySeeAlso}
+Players have a set of tokens and move them to adjacent empty cells to create a three-\/in-\/a-\/row. This class implements movement rules and win/draw detection for the 4x4 variant. 
+
+\label{doc-func-members}
+\Hypertarget{class_four_x_four___board_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_four_x_four___board_a24f4d655efe552753e5b3b71b6ad3926}\index{FourXFour\_Board@{FourXFour\_Board}!game\_is\_over@{game\_is\_over}}
+\index{game\_is\_over@{game\_is\_over}!FourXFour\_Board@{FourXFour\_Board}}
+\doxysubsubsection{\texorpdfstring{game\_is\_over()}{game\_is\_over()}}
+{\footnotesize\ttfamily \label{class_four_x_four___board_a24f4d655efe552753e5b3b71b6ad3926} 
+bool Four\+XFour\+\_\+\+Board\+::game\+\_\+is\+\_\+over (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*}}]{player}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Determines if the game is over (win or draw). 
+
+
+\begin{DoxyParams}{Parameters}
+{\em player} & Pointer to the player to evaluate. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if the game has ended, false otherwise. 
+\end{DoxyReturn}
+
+
+Implements \mbox{\hyperlink{class_board_ae0e4575ec3cc4b6eb9f367ffb2beed13}{Board$<$ char $>$}}.
+
+\Hypertarget{class_four_x_four___board_a08a04e5e0f0de49bbcf768f1d5fa8576}\index{FourXFour\_Board@{FourXFour\_Board}!get\_valid\_moves@{get\_valid\_moves}}
+\index{get\_valid\_moves@{get\_valid\_moves}!FourXFour\_Board@{FourXFour\_Board}}
+\doxysubsubsection{\texorpdfstring{get\_valid\_moves()}{get\_valid\_moves()}}
+{\footnotesize\ttfamily \label{class_four_x_four___board_a08a04e5e0f0de49bbcf768f1d5fa8576} 
+vector$<$ pair$<$ int, int $>$ $>$ Four\+XFour\+\_\+\+Board\+::get\+\_\+valid\+\_\+moves (\begin{DoxyParamCaption}\item[{int}]{x}{, }\item[{int}]{y}{}\end{DoxyParamCaption})}
+
+
+
+Get valid moves for a player\textquotesingle{}s token at the given position. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em x} & X-\/coordinate of the token. \\
+\hline
+{\em y} & Y-\/coordinate of the token. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Vector of valid target positions (x,y pairs) for the token. 
+\end{DoxyReturn}
+\Hypertarget{class_four_x_four___board_ab502d729fa28ce982f9f692e7aee834c}\index{FourXFour\_Board@{FourXFour\_Board}!is\_draw@{is\_draw}}
+\index{is\_draw@{is\_draw}!FourXFour\_Board@{FourXFour\_Board}}
+\doxysubsubsection{\texorpdfstring{is\_draw()}{is\_draw()}}
+{\footnotesize\ttfamily \label{class_four_x_four___board_ab502d729fa28ce982f9f692e7aee834c} 
+bool Four\+XFour\+\_\+\+Board\+::is\+\_\+draw (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*}}]{player}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Checks if the game has ended in a draw. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em player} & Pointer to the player being checked. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if no winning condition is met and game cannot continue, false otherwise. 
+\end{DoxyReturn}
+
+
+Implements \mbox{\hyperlink{class_board_a8dbe2a243881986f3e53b45799d377fc}{Board$<$ char $>$}}.
+
+\Hypertarget{class_four_x_four___board_a6c94a3673b8e20123fd179bfbdd5d8b6}\index{FourXFour\_Board@{FourXFour\_Board}!is\_lose@{is\_lose}}
+\index{is\_lose@{is\_lose}!FourXFour\_Board@{FourXFour\_Board}}
+\doxysubsubsection{\texorpdfstring{is\_lose()}{is\_lose()}}
+{\footnotesize\ttfamily \label{class_four_x_four___board_a6c94a3673b8e20123fd179bfbdd5d8b6} 
+bool Four\+XFour\+\_\+\+Board\+::is\+\_\+lose (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*}}]{player}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Checks if the given player has lost the game. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em player} & Pointer to the player being checked. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Always returns false (not used in 4x4 X-\/O logic). 
+\end{DoxyReturn}
+
+
+Implements \mbox{\hyperlink{class_board_a207d5f6feb77f81c51d1462f0245890d}{Board$<$ char $>$}}.
+
+\Hypertarget{class_four_x_four___board_a3ae125e726f23b6d26ce1c4854780f15}\index{FourXFour\_Board@{FourXFour\_Board}!is\_win@{is\_win}}
+\index{is\_win@{is\_win}!FourXFour\_Board@{FourXFour\_Board}}
+\doxysubsubsection{\texorpdfstring{is\_win()}{is\_win()}}
+{\footnotesize\ttfamily \label{class_four_x_four___board_a3ae125e726f23b6d26ce1c4854780f15} 
+bool Four\+XFour\+\_\+\+Board\+::is\+\_\+win (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*}}]{player}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Checks if the given player has won the game. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em player} & Pointer to the player being checked. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if the player has a winning line, false otherwise. 
+\end{DoxyReturn}
+
+
+Implements \mbox{\hyperlink{class_board_ab316fe3e79677b4617fc3d90d6c48f33}{Board$<$ char $>$}}.
+
+\Hypertarget{class_four_x_four___board_a2aa162def393036bcbcb49d35fec1bbd}\index{FourXFour\_Board@{FourXFour\_Board}!update\_board@{update\_board}}
+\index{update\_board@{update\_board}!FourXFour\_Board@{FourXFour\_Board}}
+\doxysubsubsection{\texorpdfstring{update\_board()}{update\_board()}}
+{\footnotesize\ttfamily \label{class_four_x_four___board_a2aa162def393036bcbcb49d35fec1bbd} 
+bool Four\+XFour\+\_\+\+Board\+::update\+\_\+board (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_move}{Move}}$<$ char $>$ \texorpdfstring{$\ast$}{*}}]{move}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Updates the board with a player\textquotesingle{}s move. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em move} & Pointer to a \doxylink{class_four_x_four___move}{Four\+XFour\+\_\+\+Move} object containing move coordinates and symbol. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if the move is valid and successfully applied, false otherwise. 
+\end{DoxyReturn}
+
+
+Implements \mbox{\hyperlink{class_board_a93d9dec601dda58b7e206ccb47633e57}{Board$<$ char $>$}}.
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+include/Four-\/individual-\/games-\/part1.\+h\item 
+src/Four-\/individual-\/games-\/part1.\+cpp\end{DoxyCompactItemize}

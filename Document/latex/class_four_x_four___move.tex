@@ -1,0 +1,136 @@
+\doxysection{Four\+XFour\+\_\+\+Move Class Reference}
+\hypertarget{class_four_x_four___move}{}\label{class_four_x_four___move}\index{FourXFour\_Move@{FourXFour\_Move}}
+
+
+Custom move class for 4x4 Tic-\/\+Tac-\/\+Toe that handles token movement.  
+
+
+
+
+{\ttfamily \#include $<$Four-\/individual-\/games-\/part1.\+h$>$}
+
+Inheritance diagram for Four\+XFour\+\_\+\+Move\+:\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=2.000000cm]{class_four_x_four___move}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_four_x_four___move_abe2aa19dc97a51ec7ae3a99b3e5594ff}{Four\+XFour\+\_\+\+Move}} (int from\+\_\+x, int from\+\_\+y, int to\+\_\+x, int to\+\_\+y, char symbol)
+\begin{DoxyCompactList}\small\item\em Constructor for \doxylink{class_four_x_four___move}{Four\+XFour\+\_\+\+Move}. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{class_four_x_four___move_a40883979bfd929a48bc6a327c1977a7d}{get\+\_\+from\+\_\+x}} () const
+\begin{DoxyCompactList}\small\item\em Get the current token\textquotesingle{}s X-\/coordinate. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{class_four_x_four___move_a48c86dd6022b243abdb1b021e3871810}{get\+\_\+from\+\_\+y}} () const
+\begin{DoxyCompactList}\small\item\em Get the current token\textquotesingle{}s Y-\/coordinate. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{class_four_x_four___move_a5b9bc61becd46010b910cb38744527a9}{get\+\_\+to\+\_\+x}} () const
+\begin{DoxyCompactList}\small\item\em Get the target X-\/coordinate. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{class_four_x_four___move_a72930c244ffc11745edee70b50cc61c0}{get\+\_\+to\+\_\+y}} () const
+\begin{DoxyCompactList}\small\item\em Get the target Y-\/coordinate. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{class_move}{Move$<$ char $>$}}}
+\begin{DoxyCompactItemize}
+\item 
+{\bfseries Move} (int x, int y, char symbol)
+\begin{DoxyCompactList}\small\item\em Construct a move at (x, y) using a symbol. \end{DoxyCompactList}\item 
+int {\bfseries get\+\_\+x} () const
+\begin{DoxyCompactList}\small\item\em Get row index. \end{DoxyCompactList}\item 
+int {\bfseries get\+\_\+y} () const
+\begin{DoxyCompactList}\small\item\em Get column index. \end{DoxyCompactList}\item 
+char {\bfseries get\+\_\+symbol} () const
+\begin{DoxyCompactList}\small\item\em Get the move symbol. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Custom move class for 4x4 Tic-\/\+Tac-\/\+Toe that handles token movement. 
+
+This class extends the base {\ttfamily \doxylink{class_move}{Move}\texorpdfstring{$<$}{<}char\texorpdfstring{$>$}{>}} class to support token movement from one position to another, rather than just placing a symbol. 
+
+\label{doc-constructors}
+\Hypertarget{class_four_x_four___move_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_four_x_four___move_abe2aa19dc97a51ec7ae3a99b3e5594ff}\index{FourXFour\_Move@{FourXFour\_Move}!FourXFour\_Move@{FourXFour\_Move}}
+\index{FourXFour\_Move@{FourXFour\_Move}!FourXFour\_Move@{FourXFour\_Move}}
+\doxysubsubsection{\texorpdfstring{FourXFour\_Move()}{FourXFour\_Move()}}
+{\footnotesize\ttfamily \label{class_four_x_four___move_abe2aa19dc97a51ec7ae3a99b3e5594ff} 
+Four\+XFour\+\_\+\+Move\+::\+Four\+XFour\+\_\+\+Move (\begin{DoxyParamCaption}\item[{int}]{from\+\_\+x}{, }\item[{int}]{from\+\_\+y}{, }\item[{int}]{to\+\_\+x}{, }\item[{int}]{to\+\_\+y}{, }\item[{char}]{symbol}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Constructor for \doxylink{class_four_x_four___move}{Four\+XFour\+\_\+\+Move}. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em from\+\_\+x} & Current token X-\/coordinate. \\
+\hline
+{\em from\+\_\+y} & Current token Y-\/coordinate. \\
+\hline
+{\em to\+\_\+x} & Target X-\/coordinate. \\
+\hline
+{\em to\+\_\+y} & Target Y-\/coordinate. \\
+\hline
+{\em symbol} & Character symbol (\textquotesingle{}X\textquotesingle{} or \textquotesingle{}O\textquotesingle{}) of the player making the move. \\
+\hline
+\end{DoxyParams}
+
+
+\label{doc-func-members}
+\Hypertarget{class_four_x_four___move_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_four_x_four___move_a40883979bfd929a48bc6a327c1977a7d}\index{FourXFour\_Move@{FourXFour\_Move}!get\_from\_x@{get\_from\_x}}
+\index{get\_from\_x@{get\_from\_x}!FourXFour\_Move@{FourXFour\_Move}}
+\doxysubsubsection{\texorpdfstring{get\_from\_x()}{get\_from\_x()}}
+{\footnotesize\ttfamily \label{class_four_x_four___move_a40883979bfd929a48bc6a327c1977a7d} 
+int Four\+XFour\+\_\+\+Move\+::get\+\_\+from\+\_\+x (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Get the current token\textquotesingle{}s X-\/coordinate. 
+
+\begin{DoxyReturn}{Returns}
+The X-\/coordinate of the token\textquotesingle{}s current position. 
+\end{DoxyReturn}
+\Hypertarget{class_four_x_four___move_a48c86dd6022b243abdb1b021e3871810}\index{FourXFour\_Move@{FourXFour\_Move}!get\_from\_y@{get\_from\_y}}
+\index{get\_from\_y@{get\_from\_y}!FourXFour\_Move@{FourXFour\_Move}}
+\doxysubsubsection{\texorpdfstring{get\_from\_y()}{get\_from\_y()}}
+{\footnotesize\ttfamily \label{class_four_x_four___move_a48c86dd6022b243abdb1b021e3871810} 
+int Four\+XFour\+\_\+\+Move\+::get\+\_\+from\+\_\+y (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Get the current token\textquotesingle{}s Y-\/coordinate. 
+
+\begin{DoxyReturn}{Returns}
+The Y-\/coordinate of the token\textquotesingle{}s current position. 
+\end{DoxyReturn}
+\Hypertarget{class_four_x_four___move_a5b9bc61becd46010b910cb38744527a9}\index{FourXFour\_Move@{FourXFour\_Move}!get\_to\_x@{get\_to\_x}}
+\index{get\_to\_x@{get\_to\_x}!FourXFour\_Move@{FourXFour\_Move}}
+\doxysubsubsection{\texorpdfstring{get\_to\_x()}{get\_to\_x()}}
+{\footnotesize\ttfamily \label{class_four_x_four___move_a5b9bc61becd46010b910cb38744527a9} 
+int Four\+XFour\+\_\+\+Move\+::get\+\_\+to\+\_\+x (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Get the target X-\/coordinate. 
+
+\begin{DoxyReturn}{Returns}
+The X-\/coordinate where the token should move. 
+\end{DoxyReturn}
+\Hypertarget{class_four_x_four___move_a72930c244ffc11745edee70b50cc61c0}\index{FourXFour\_Move@{FourXFour\_Move}!get\_to\_y@{get\_to\_y}}
+\index{get\_to\_y@{get\_to\_y}!FourXFour\_Move@{FourXFour\_Move}}
+\doxysubsubsection{\texorpdfstring{get\_to\_y()}{get\_to\_y()}}
+{\footnotesize\ttfamily \label{class_four_x_four___move_a72930c244ffc11745edee70b50cc61c0} 
+int Four\+XFour\+\_\+\+Move\+::get\+\_\+to\+\_\+y (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Get the target Y-\/coordinate. 
+
+\begin{DoxyReturn}{Returns}
+The Y-\/coordinate where the token should move. 
+\end{DoxyReturn}
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+include/Four-\/individual-\/games-\/part1.\+h\end{DoxyCompactItemize}

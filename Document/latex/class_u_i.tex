@@ -1,0 +1,111 @@
+\doxysection{UI\texorpdfstring{$<$}{<} T \texorpdfstring{$>$}{>} Class Template Reference}
+\hypertarget{class_u_i}{}\label{class_u_i}\index{UI$<$ T $>$@{UI$<$ T $>$}}
+
+
+Base class for handling user interface and input/output.  
+
+
+
+
+{\ttfamily \#include $<$Board\+Game\+\_\+\+Classes.\+h$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{class_u_i_ae50eed41905ca2f8dc103d9bef427fe6}\label{class_u_i_ae50eed41905ca2f8dc103d9bef427fe6} 
+{\bfseries UI} (string message, int cell\+\_\+display\+\_\+width)
+\begin{DoxyCompactList}\small\item\em Construct the \doxylink{class_u_i}{UI} and display a welcome message. \end{DoxyCompactList}\item 
+\Hypertarget{class_u_i_a1eead148ee8726b8ea329c2cd8841d18}\label{class_u_i_a1eead148ee8726b8ea329c2cd8841d18} 
+void {\bfseries display\+\_\+message} (string message)
+\begin{DoxyCompactList}\small\item\em Display any message to the user. \end{DoxyCompactList}\item 
+virtual \mbox{\hyperlink{class_move}{Move}}$<$ T $>$ \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_u_i_a8befa259c38c57e6ae2e8ed81c476337}{get\+\_\+move}} (\mbox{\hyperlink{class_player}{Player}}$<$ T $>$ \texorpdfstring{$\ast$}{*})=0
+\begin{DoxyCompactList}\small\item\em Ask the user (or AI) to make a move. \end{DoxyCompactList}\item 
+virtual \mbox{\hyperlink{class_player}{Player}}$<$ T $>$ \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_u_i_a6966a040c995b2292e5edddaa94f889a}{setup\+\_\+players}} ()
+\begin{DoxyCompactList}\small\item\em Set up players for the game. \end{DoxyCompactList}\item 
+virtual \mbox{\hyperlink{class_player}{Player}}$<$ T $>$ \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_u_i_af9f043033208286cd56240a1f060dd7b}{create\+\_\+player}} (string \&name, T symbol, \mbox{\hyperlink{_board_game___classes_8h_abe590f3c9109f404f003d5d7e4f0fccf}{Player\+Type}} type)=0
+\begin{DoxyCompactList}\small\item\em Create a player object based on input name, symbol, and type. \end{DoxyCompactList}\item 
+\Hypertarget{class_u_i_a5d4655d5ff273e284fd68b8547483a23}\label{class_u_i_a5d4655d5ff273e284fd68b8547483a23} 
+void {\bfseries display\+\_\+board\+\_\+matrix} (const vector$<$ vector$<$ T $>$ $>$ \&matrix) const
+\begin{DoxyCompactList}\small\item\em Display the current board matrix in formatted form. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Protected Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{class_u_i_a8617bbf64a9ddf11ea6231912044805d}\label{class_u_i_a8617bbf64a9ddf11ea6231912044805d} 
+string {\bfseries get\+\_\+player\+\_\+name} (string player\+\_\+label)
+\begin{DoxyCompactList}\small\item\em Ask the user for the player\textquotesingle{}s name. \end{DoxyCompactList}\item 
+\Hypertarget{class_u_i_ae62d61367ea51a5d7532db3b830c6445}\label{class_u_i_ae62d61367ea51a5d7532db3b830c6445} 
+\mbox{\hyperlink{_board_game___classes_8h_abe590f3c9109f404f003d5d7e4f0fccf}{Player\+Type}} {\bfseries get\+\_\+player\+\_\+type\+\_\+choice} (string player\+\_\+label, const vector$<$ string $>$ \&options)
+\begin{DoxyCompactList}\small\item\em Ask the user to choose the player type from a list. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Protected Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{class_u_i_a6c79c489ae9aa3a7860fb58e5a14ddfe}\label{class_u_i_a6c79c489ae9aa3a7860fb58e5a14ddfe} 
+int {\bfseries cell\+\_\+width}
+\begin{DoxyCompactList}\small\item\em Width of each displayed board cell. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\subsubsection*{template$<$typename T$>$\newline
+class UI$<$ T $>$}
+Base class for handling user interface and input/output. 
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em T} & The type of symbol used on the board. \\
+\hline
+\end{DoxyTemplParams}
+
+
+\label{doc-func-members}
+\Hypertarget{class_u_i_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_u_i_af9f043033208286cd56240a1f060dd7b}\index{UI$<$ T $>$@{UI$<$ T $>$}!create\_player@{create\_player}}
+\index{create\_player@{create\_player}!UI$<$ T $>$@{UI$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{create\_player()}{create\_player()}}
+{\footnotesize\ttfamily \label{class_u_i_af9f043033208286cd56240a1f060dd7b} 
+template$<$typename T$>$ \\
+virtual \mbox{\hyperlink{class_player}{Player}}$<$ T $>$ \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_u_i}{UI}}$<$ T $>$\+::create\+\_\+player (\begin{DoxyParamCaption}\item[{string \&}]{name}{, }\item[{T}]{symbol}{, }\item[{\mbox{\hyperlink{_board_game___classes_8h_abe590f3c9109f404f003d5d7e4f0fccf}{Player\+Type}}}]{type}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [pure virtual]}}
+
+
+
+Create a player object based on input name, symbol, and type. 
+
+
+
+Implemented in \mbox{\hyperlink{class_diamond___u_i_a3edaa217ff84fc5b8ff2233d17aa831a}{Diamond\+\_\+\+UI}}, \mbox{\hyperlink{class_five___five___u_i_a50952a870909ccf29bf370f58d5a2fc5}{Five\+\_\+\+Five\+\_\+\+UI}}, \mbox{\hyperlink{class_four_in_row___u_i_aa09a5ccc815f80282545e1875805d7e1}{Four\+In\+Row\+\_\+\+UI}}, \mbox{\hyperlink{class_four_x_four___u_i_aec559df39b8bb0c6aeb3c8b951efc42e}{Four\+XFour\+\_\+\+UI}}, \mbox{\hyperlink{class_infinity___u_i_a53a5386f88fc799512023584a0cef274}{Infinity\+\_\+\+UI}}, \mbox{\hyperlink{classmemory___u_i_ab0f2a8024bc93241ced0fc9dd29b72a0}{memory\+\_\+\+UI}}, \mbox{\hyperlink{class_misere___u_i_a82dbeacd5352a48f9ed367a76d4c0f5f}{Misere\+\_\+\+UI}}, \mbox{\hyperlink{class_numerical___u_i_a877118eca08b1864619094bdf9dd4ec2}{Numerical\+\_\+\+UI}}, \mbox{\hyperlink{class_obstacles___u_i_a2558b22c959e23a7a6b61e1ff7055981}{Obstacles\+\_\+\+UI}}, \mbox{\hyperlink{class_pyramid_u_i_adf238d7a84e6069ed2fd250f877e4846}{Pyramid\+UI}}, \mbox{\hyperlink{class_s_u_s___u_i_ae510c6c91efc4a17d7dadb4282e00e84}{SUS\+\_\+\+UI}}, \mbox{\hyperlink{class_ultimate___u_i_a8b7c8b09278cdef5dc878ef89eaa83e7}{Ultimate\+\_\+\+UI}}, and \mbox{\hyperlink{class_word___u_i_adf7b7a1e67e1f5fae7dbae6a44aaafc1}{Word\+\_\+\+UI}}.
+
+\Hypertarget{class_u_i_a8befa259c38c57e6ae2e8ed81c476337}\index{UI$<$ T $>$@{UI$<$ T $>$}!get\_move@{get\_move}}
+\index{get\_move@{get\_move}!UI$<$ T $>$@{UI$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{get\_move()}{get\_move()}}
+{\footnotesize\ttfamily \label{class_u_i_a8befa259c38c57e6ae2e8ed81c476337} 
+template$<$typename T$>$ \\
+virtual \mbox{\hyperlink{class_move}{Move}}$<$ T $>$ \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_u_i}{UI}}$<$ T $>$\+::get\+\_\+move (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_player}{Player}}$<$ T $>$ \texorpdfstring{$\ast$}{*}}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [pure virtual]}}
+
+
+
+Ask the user (or AI) to make a move. 
+
+
+
+Implemented in \mbox{\hyperlink{class_diamond___u_i_aff9b6acc0c3cc49a4877d33139d1776a}{Diamond\+\_\+\+UI}}, \mbox{\hyperlink{class_five___five___u_i_a6f8419a86f0b402ad04a3dc5b158deea}{Five\+\_\+\+Five\+\_\+\+UI}}, \mbox{\hyperlink{class_four_in_row___u_i_a9ba7b80a0c71ccaa0317c30f4287f616}{Four\+In\+Row\+\_\+\+UI}}, \mbox{\hyperlink{class_four_x_four___u_i_a0dc9bbddd13d96c98e8371ecb90da13a}{Four\+XFour\+\_\+\+UI}}, \mbox{\hyperlink{class_infinity___u_i_af1c9a4dfd24ae5ceb2e2813b19407845}{Infinity\+\_\+\+UI}}, \mbox{\hyperlink{classmemory___u_i_adcd17feb8f3d84b7ee514be774267475}{memory\+\_\+\+UI}}, \mbox{\hyperlink{class_misere___u_i_a2279d52b8342c2742f7788c48a15d9f0}{Misere\+\_\+\+UI}}, \mbox{\hyperlink{class_numerical___u_i_a29f2b736f05100b3204ba5289bc01625}{Numerical\+\_\+\+UI}}, \mbox{\hyperlink{class_obstacles___u_i_aaf8a700063b544107b0ec92929b7242d}{Obstacles\+\_\+\+UI}}, \mbox{\hyperlink{class_pyramid_u_i_a34a4e8b4b65dd03ef587f20727529d74}{Pyramid\+UI}}, \mbox{\hyperlink{class_s_u_s___u_i_a9c7a3c09a5e18a3d89f448ea93b6dea6}{SUS\+\_\+\+UI}}, \mbox{\hyperlink{class_ultimate___u_i_a4c3e6b4f77e281d67a946df1620ef822}{Ultimate\+\_\+\+UI}}, and \mbox{\hyperlink{class_word___u_i_af531d7f4e2ed7ac86f37fe17c2f83365}{Word\+\_\+\+UI}}.
+
+\Hypertarget{class_u_i_a6966a040c995b2292e5edddaa94f889a}\index{UI$<$ T $>$@{UI$<$ T $>$}!setup\_players@{setup\_players}}
+\index{setup\_players@{setup\_players}!UI$<$ T $>$@{UI$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{setup\_players()}{setup\_players()}}
+{\footnotesize\ttfamily \label{class_u_i_a6966a040c995b2292e5edddaa94f889a} 
+template$<$typename T$>$ \\
+\mbox{\hyperlink{class_player}{Player}}$<$ T $>$ \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_u_i}{UI}}$<$ T $>$\+::setup\+\_\+players (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}}
+
+
+
+Set up players for the game. 
+
+Default implementation of setting up two players. 
+
+Reimplemented in \mbox{\hyperlink{class_four_in_row___u_i_abe7486ed4e7ca4a3306b25d3c7fcb419}{Four\+In\+Row\+\_\+\+UI}}, \mbox{\hyperlink{class_four_x_four___u_i_aae36990031718bd8b2758d34db40e6c7}{Four\+XFour\+\_\+\+UI}}, \mbox{\hyperlink{classmemory___u_i_a185d28248add00f6184fe322dccfd891}{memory\+\_\+\+UI}}, \mbox{\hyperlink{class_numerical___u_i_a04803c425d64f478554d7c2794a277e5}{Numerical\+\_\+\+UI}}, \mbox{\hyperlink{class_pyramid_u_i_aca69ae8761b9076cc6ece0171ff9bf5c}{Pyramid\+UI}}, \mbox{\hyperlink{class_s_u_s___u_i_a24c1d67ea76050e7bee6159e9ba39aa2}{SUS\+\_\+\+UI}}, \mbox{\hyperlink{class_ultimate___u_i_aa5ae31f35e8f3432aa80976454c6fca9}{Ultimate\+\_\+\+UI}}, and \mbox{\hyperlink{class_word___u_i_a8a2b68a9f9bdf5282439451a1c04d0c6}{Word\+\_\+\+UI}}.
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+include/\mbox{\hyperlink{_board_game___classes_8h}{Board\+Game\+\_\+\+Classes.\+h}}\end{DoxyCompactItemize}

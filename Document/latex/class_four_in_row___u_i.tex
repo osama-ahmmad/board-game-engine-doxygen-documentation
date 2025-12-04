@@ -1,0 +1,156 @@
+\doxysection{Four\+In\+Row\+\_\+\+UI Class Reference}
+\hypertarget{class_four_in_row___u_i}{}\label{class_four_in_row___u_i}\index{FourInRow\_UI@{FourInRow\_UI}}
+
+
+User Interface for Four-\/in-\/a-\/\+Row game.  
+
+
+
+
+{\ttfamily \#include $<$Four-\/individual-\/games-\/part2.\+h$>$}
+
+Inheritance diagram for Four\+In\+Row\+\_\+\+UI\+:\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=2.000000cm]{class_four_in_row___u_i}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{class_four_in_row___u_i_aa9f45d6a4dc7340a3148685078046af6}\label{class_four_in_row___u_i_aa9f45d6a4dc7340a3148685078046af6} 
+{\bfseries Four\+In\+Row\+\_\+\+UI} ()
+\begin{DoxyCompactList}\small\item\em Constructs a \doxylink{class_four_in_row___u_i}{Four\+In\+Row\+\_\+\+UI} with welcome message. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_four_in_row___u_i_aa09a5ccc815f80282545e1875805d7e1}{create\+\_\+player}} (string \&name, char symbol, \mbox{\hyperlink{_board_game___classes_8h_abe590f3c9109f404f003d5d7e4f0fccf}{Player\+Type}} type) override
+\begin{DoxyCompactList}\small\item\em Creates a player for Four-\/in-\/a-\/\+Row. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{class_move}{Move}}$<$ char $>$ \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_four_in_row___u_i_a9ba7b80a0c71ccaa0317c30f4287f616}{get\+\_\+move}} (\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*}player) override
+\begin{DoxyCompactList}\small\item\em Gets move from player (column selection). \end{DoxyCompactList}\item 
+\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_four_in_row___u_i_abe7486ed4e7ca4a3306b25d3c7fcb419}{setup\+\_\+players}} () override
+\begin{DoxyCompactList}\small\item\em Sets up two players for the game. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_four_in_row___u_i_a57d69eab3847b015f3e8ea40dd68af55}{display\+\_\+board\+\_\+matrix}} (const vector$<$ vector$<$ char $>$ $>$ \&matrix) const
+\begin{DoxyCompactList}\small\item\em Displays board in Connect Four format. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{class_u_i}{UI$<$ char $>$}}}
+\begin{DoxyCompactItemize}
+\item 
+{\bfseries UI} (string message, int cell\+\_\+display\+\_\+width)
+\begin{DoxyCompactList}\small\item\em Construct the \doxylink{class_u_i}{UI} and display a welcome message. \end{DoxyCompactList}\item 
+void {\bfseries display\+\_\+message} (string message)
+\begin{DoxyCompactList}\small\item\em Display any message to the user. \end{DoxyCompactList}\item 
+void {\bfseries display\+\_\+board\+\_\+matrix} (const vector$<$ vector$<$ char $>$ $>$ \&matrix) const
+\begin{DoxyCompactList}\small\item\em Display the current board matrix in formatted form. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Additional Inherited Members}
+\doxysubsection*{Protected Member Functions inherited from \mbox{\hyperlink{class_u_i}{UI$<$ char $>$}}}
+\begin{DoxyCompactItemize}
+\item 
+string {\bfseries get\+\_\+player\+\_\+name} (string player\+\_\+label)
+\begin{DoxyCompactList}\small\item\em Ask the user for the player\textquotesingle{}s name. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{_board_game___classes_8h_abe590f3c9109f404f003d5d7e4f0fccf}{Player\+Type}} {\bfseries get\+\_\+player\+\_\+type\+\_\+choice} (string player\+\_\+label, const vector$<$ string $>$ \&options)
+\begin{DoxyCompactList}\small\item\em Ask the user to choose the player type from a list. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Protected Attributes inherited from \mbox{\hyperlink{class_u_i}{UI$<$ char $>$}}}
+\begin{DoxyCompactItemize}
+\item 
+int {\bfseries cell\+\_\+width}
+\begin{DoxyCompactList}\small\item\em Width of each displayed board cell. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+User Interface for Four-\/in-\/a-\/\+Row game. 
+
+Handles player setup, move input with column selection, and custom board display for Connect Four. 
+
+\label{doc-func-members}
+\Hypertarget{class_four_in_row___u_i_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_four_in_row___u_i_aa09a5ccc815f80282545e1875805d7e1}\index{FourInRow\_UI@{FourInRow\_UI}!create\_player@{create\_player}}
+\index{create\_player@{create\_player}!FourInRow\_UI@{FourInRow\_UI}}
+\doxysubsubsection{\texorpdfstring{create\_player()}{create\_player()}}
+{\footnotesize\ttfamily \label{class_four_in_row___u_i_aa09a5ccc815f80282545e1875805d7e1} 
+\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*} Four\+In\+Row\+\_\+\+UI\+::create\+\_\+player (\begin{DoxyParamCaption}\item[{string \&}]{name}{, }\item[{char}]{symbol}{, }\item[{\mbox{\hyperlink{_board_game___classes_8h_abe590f3c9109f404f003d5d7e4f0fccf}{Player\+Type}}}]{type}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Creates a player for Four-\/in-\/a-\/\+Row. 
+
+Displays board in Connect Four format.
+
+
+\begin{DoxyParams}{Parameters}
+{\em name} & \doxylink{class_player}{Player} name \\
+\hline
+{\em symbol} & \doxylink{class_player}{Player} symbol (\textquotesingle{}X\textquotesingle{} or \textquotesingle{}O\textquotesingle{}) \\
+\hline
+{\em type} & \doxylink{class_player}{Player} type (HUMAN/\+COMPUTER) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to new \doxylink{class_player}{Player$<$char$>$} object
+\end{DoxyReturn}
+
+\begin{DoxyParams}{Parameters}
+{\em matrix} & 2D vector representing board state\\
+\hline
+\end{DoxyParams}
+Shows column numbers at top and uses ASCII borders 
+
+Implements \mbox{\hyperlink{class_u_i_af9f043033208286cd56240a1f060dd7b}{UI$<$ char $>$}}.
+
+\Hypertarget{class_four_in_row___u_i_a57d69eab3847b015f3e8ea40dd68af55}\index{FourInRow\_UI@{FourInRow\_UI}!display\_board\_matrix@{display\_board\_matrix}}
+\index{display\_board\_matrix@{display\_board\_matrix}!FourInRow\_UI@{FourInRow\_UI}}
+\doxysubsubsection{\texorpdfstring{display\_board\_matrix()}{display\_board\_matrix()}}
+{\footnotesize\ttfamily \label{class_four_in_row___u_i_a57d69eab3847b015f3e8ea40dd68af55} 
+void Four\+In\+Row\+\_\+\+UI\+::display\+\_\+board\+\_\+matrix (\begin{DoxyParamCaption}\item[{const vector$<$ vector$<$ char $>$ $>$ \&}]{matrix}{}\end{DoxyParamCaption}) const}
+
+
+
+Displays board in Connect Four format. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em matrix} & 2D vector representing board state\\
+\hline
+\end{DoxyParams}
+Shows column numbers and uses \textquotesingle{}\texorpdfstring{$\vert$}{|}\textquotesingle{} separators \Hypertarget{class_four_in_row___u_i_a9ba7b80a0c71ccaa0317c30f4287f616}\index{FourInRow\_UI@{FourInRow\_UI}!get\_move@{get\_move}}
+\index{get\_move@{get\_move}!FourInRow\_UI@{FourInRow\_UI}}
+\doxysubsubsection{\texorpdfstring{get\_move()}{get\_move()}}
+{\footnotesize\ttfamily \label{class_four_in_row___u_i_a9ba7b80a0c71ccaa0317c30f4287f616} 
+\mbox{\hyperlink{class_move}{Move}}$<$ char $>$ \texorpdfstring{$\ast$}{*} Four\+In\+Row\+\_\+\+UI\+::get\+\_\+move (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*}}]{player}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Gets move from player (column selection). 
+
+
+\begin{DoxyParams}{Parameters}
+{\em player} & Pointer to active player \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+\doxylink{class_move}{Move} object with column index (row is determined automatically)
+\end{DoxyReturn}
+For human players\+: prompts for column input (0-\/6) For computer players\+: selects random valid column 
+
+Implements \mbox{\hyperlink{class_u_i_a8befa259c38c57e6ae2e8ed81c476337}{UI$<$ char $>$}}.
+
+\Hypertarget{class_four_in_row___u_i_abe7486ed4e7ca4a3306b25d3c7fcb419}\index{FourInRow\_UI@{FourInRow\_UI}!setup\_players@{setup\_players}}
+\index{setup\_players@{setup\_players}!FourInRow\_UI@{FourInRow\_UI}}
+\doxysubsubsection{\texorpdfstring{setup\_players()}{setup\_players()}}
+{\footnotesize\ttfamily \label{class_four_in_row___u_i_abe7486ed4e7ca4a3306b25d3c7fcb419} 
+\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*} Four\+In\+Row\+\_\+\+UI\+::setup\+\_\+players (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Sets up two players for the game. 
+
+\begin{DoxyReturn}{Returns}
+Array of two \doxylink{class_player}{Player$<$char$>$} pointers
+\end{DoxyReturn}
+Interactive setup with name and type selection 
+
+Reimplemented from \mbox{\hyperlink{class_u_i_a6966a040c995b2292e5edddaa94f889a}{UI$<$ char $>$}}.
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+include/Four-\/individual-\/games-\/part2.\+h\item 
+src/Four-\/individual-\/games-\/part2.\+cpp\end{DoxyCompactItemize}

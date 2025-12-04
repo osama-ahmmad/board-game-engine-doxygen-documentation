@@ -1,0 +1,202 @@
+\doxysection{Pyramid\+UI Class Reference}
+\hypertarget{class_pyramid_u_i}{}\label{class_pyramid_u_i}\index{PyramidUI@{PyramidUI}}
+
+
+User Interface class for the Pyramid Tic-\/\+Tac-\/\+Toe game.  
+
+
+
+
+{\ttfamily \#include $<$Four-\/individual-\/games-\/part2.\+h$>$}
+
+Inheritance diagram for Pyramid\+UI\+:\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=2.000000cm]{class_pyramid_u_i}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_pyramid_u_i_ad97a5afd300e4b34f1d4b09402d9a212}{Pyramid\+UI}} ()
+\begin{DoxyCompactList}\small\item\em Constructs a \doxylink{class_pyramid_u_i}{Pyramid\+UI} object. \end{DoxyCompactList}\item 
+\Hypertarget{class_pyramid_u_i_a9995cfa96a314e34ba3869f85cf761b8}\label{class_pyramid_u_i_a9995cfa96a314e34ba3869f85cf761b8} 
+{\bfseries \texorpdfstring{$\sim$}{\string~}\+Pyramid\+UI} ()
+\begin{DoxyCompactList}\small\item\em Destructor for \doxylink{class_pyramid_u_i}{Pyramid\+UI}. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_pyramid_u_i_adf238d7a84e6069ed2fd250f877e4846}{create\+\_\+player}} (string \&name, char symbol, \mbox{\hyperlink{_board_game___classes_8h_abe590f3c9109f404f003d5d7e4f0fccf}{Player\+Type}} type)
+\begin{DoxyCompactList}\small\item\em Creates a player of the specified type. \end{DoxyCompactList}\item 
+virtual \mbox{\hyperlink{class_move}{Move}}$<$ char $>$ \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_pyramid_u_i_a34a4e8b4b65dd03ef587f20727529d74}{get\+\_\+move}} (\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*}player)
+\begin{DoxyCompactList}\small\item\em Retrieves the next move from a player. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_pyramid_u_i_aca69ae8761b9076cc6ece0171ff9bf5c}{setup\+\_\+players}} () override
+\begin{DoxyCompactList}\small\item\em Sets up two players for the Pyramid Tic-\/\+Tac-\/\+Toe game. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_pyramid_u_i_aae092bf966d956ea397d7fad5a881bb6}{set\+\_\+pyramid\+\_\+board}} (\mbox{\hyperlink{class_pyramid_board}{Pyramid\+Board}} \texorpdfstring{$\ast$}{*}board)
+\begin{DoxyCompactList}\small\item\em Sets the pyramid board pointer for custom display. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_pyramid_u_i_a21450807bc45930363bd485cf5aedf27}{display\+\_\+custom\+\_\+board}} ()
+\begin{DoxyCompactList}\small\item\em Override display to show pyramid instead of standard grid. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_pyramid_u_i_a9a541b2ce001cafd0e03e69bfb2754db}{initialize\+\_\+player\+\_\+tokens}} (\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*}player, int player\+\_\+index)
+\begin{DoxyCompactList}\small\item\em Initialize player tokens with starting positions. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{class_u_i}{UI$<$ char $>$}}}
+\begin{DoxyCompactItemize}
+\item 
+{\bfseries UI} (string message, int cell\+\_\+display\+\_\+width)
+\begin{DoxyCompactList}\small\item\em Construct the \doxylink{class_u_i}{UI} and display a welcome message. \end{DoxyCompactList}\item 
+void {\bfseries display\+\_\+message} (string message)
+\begin{DoxyCompactList}\small\item\em Display any message to the user. \end{DoxyCompactList}\item 
+void {\bfseries display\+\_\+board\+\_\+matrix} (const vector$<$ vector$<$ char $>$ $>$ \&matrix) const
+\begin{DoxyCompactList}\small\item\em Display the current board matrix in formatted form. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Additional Inherited Members}
+\doxysubsection*{Protected Member Functions inherited from \mbox{\hyperlink{class_u_i}{UI$<$ char $>$}}}
+\begin{DoxyCompactItemize}
+\item 
+string {\bfseries get\+\_\+player\+\_\+name} (string player\+\_\+label)
+\begin{DoxyCompactList}\small\item\em Ask the user for the player\textquotesingle{}s name. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{_board_game___classes_8h_abe590f3c9109f404f003d5d7e4f0fccf}{Player\+Type}} {\bfseries get\+\_\+player\+\_\+type\+\_\+choice} (string player\+\_\+label, const vector$<$ string $>$ \&options)
+\begin{DoxyCompactList}\small\item\em Ask the user to choose the player type from a list. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Protected Attributes inherited from \mbox{\hyperlink{class_u_i}{UI$<$ char $>$}}}
+\begin{DoxyCompactItemize}
+\item 
+int {\bfseries cell\+\_\+width}
+\begin{DoxyCompactList}\small\item\em Width of each displayed board cell. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+User Interface class for the Pyramid Tic-\/\+Tac-\/\+Toe game. 
+
+Inherits from the generic {\ttfamily \doxylink{class_u_i}{UI}\texorpdfstring{$<$}{<}char\texorpdfstring{$>$}{>}} base class and provides Pyramid Tic-\/\+Tac-\/\+Toe–specific functionality for player setup, move input, and custom pyramid display.
+
+\begin{DoxySeeAlso}{See also}
+\doxylink{class_u_i}{UI} 
+\end{DoxySeeAlso}
+
+
+\label{doc-constructors}
+\Hypertarget{class_pyramid_u_i_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_pyramid_u_i_ad97a5afd300e4b34f1d4b09402d9a212}\index{PyramidUI@{PyramidUI}!PyramidUI@{PyramidUI}}
+\index{PyramidUI@{PyramidUI}!PyramidUI@{PyramidUI}}
+\doxysubsubsection{\texorpdfstring{PyramidUI()}{PyramidUI()}}
+{\footnotesize\ttfamily \label{class_pyramid_u_i_ad97a5afd300e4b34f1d4b09402d9a212} 
+Pyramid\+UI\+::\+Pyramid\+UI (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Constructs a \doxylink{class_pyramid_u_i}{Pyramid\+UI} object. 
+
+Initializes the base {\ttfamily \doxylink{class_u_i}{UI}\texorpdfstring{$<$}{<}char\texorpdfstring{$>$}{>}} class with an appropriate welcome message for the Pyramid Tic-\/\+Tac-\/\+Toe game. 
+
+\label{doc-func-members}
+\Hypertarget{class_pyramid_u_i_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_pyramid_u_i_adf238d7a84e6069ed2fd250f877e4846}\index{PyramidUI@{PyramidUI}!create\_player@{create\_player}}
+\index{create\_player@{create\_player}!PyramidUI@{PyramidUI}}
+\doxysubsubsection{\texorpdfstring{create\_player()}{create\_player()}}
+{\footnotesize\ttfamily \label{class_pyramid_u_i_adf238d7a84e6069ed2fd250f877e4846} 
+\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*} Pyramid\+UI\+::create\+\_\+player (\begin{DoxyParamCaption}\item[{string \&}]{name}{, }\item[{char}]{symbol}{, }\item[{\mbox{\hyperlink{_board_game___classes_8h_abe590f3c9109f404f003d5d7e4f0fccf}{Player\+Type}}}]{type}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}}
+
+
+
+Creates a player of the specified type. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em name} & Name of the player. \\
+\hline
+{\em symbol} & Character symbol (\textquotesingle{}X\textquotesingle{} or \textquotesingle{}O\textquotesingle{}) assigned to the player. \\
+\hline
+{\em type} & The type of the player (Human or Computer). \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to the newly created \doxylink{class_player}{Player$<$char$>$} instance. 
+\end{DoxyReturn}
+
+
+Implements \mbox{\hyperlink{class_u_i_af9f043033208286cd56240a1f060dd7b}{UI$<$ char $>$}}.
+
+\Hypertarget{class_pyramid_u_i_a21450807bc45930363bd485cf5aedf27}\index{PyramidUI@{PyramidUI}!display\_custom\_board@{display\_custom\_board}}
+\index{display\_custom\_board@{display\_custom\_board}!PyramidUI@{PyramidUI}}
+\doxysubsubsection{\texorpdfstring{display\_custom\_board()}{display\_custom\_board()}}
+{\footnotesize\ttfamily \label{class_pyramid_u_i_a21450807bc45930363bd485cf5aedf27} 
+void Pyramid\+UI\+::display\+\_\+custom\+\_\+board (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Override display to show pyramid instead of standard grid. 
+
+Uses the pyramid board\textquotesingle{}s custom display function to show the game in a pyramid format rather than a rectangular grid. \Hypertarget{class_pyramid_u_i_a34a4e8b4b65dd03ef587f20727529d74}\index{PyramidUI@{PyramidUI}!get\_move@{get\_move}}
+\index{get\_move@{get\_move}!PyramidUI@{PyramidUI}}
+\doxysubsubsection{\texorpdfstring{get\_move()}{get\_move()}}
+{\footnotesize\ttfamily \label{class_pyramid_u_i_a34a4e8b4b65dd03ef587f20727529d74} 
+\mbox{\hyperlink{class_move}{Move}}$<$ char $>$ \texorpdfstring{$\ast$}{*} Pyramid\+UI\+::get\+\_\+move (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*}}]{player}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}}
+
+
+
+Retrieves the next move from a player. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em player} & Pointer to the player whose move is being requested. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A pointer to a new {\ttfamily \doxylink{class_move}{Move}\texorpdfstring{$<$}{<}char\texorpdfstring{$>$}{>}} object representing the player\textquotesingle{}s action. 
+\end{DoxyReturn}
+
+
+Implements \mbox{\hyperlink{class_u_i_a8befa259c38c57e6ae2e8ed81c476337}{UI$<$ char $>$}}.
+
+\Hypertarget{class_pyramid_u_i_a9a541b2ce001cafd0e03e69bfb2754db}\index{PyramidUI@{PyramidUI}!initialize\_player\_tokens@{initialize\_player\_tokens}}
+\index{initialize\_player\_tokens@{initialize\_player\_tokens}!PyramidUI@{PyramidUI}}
+\doxysubsubsection{\texorpdfstring{initialize\_player\_tokens()}{initialize\_player\_tokens()}}
+{\footnotesize\ttfamily \label{class_pyramid_u_i_a9a541b2ce001cafd0e03e69bfb2754db} 
+void Pyramid\+UI\+::initialize\+\_\+player\+\_\+tokens (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*}}]{player}{, }\item[{int}]{player\+\_\+index}{}\end{DoxyParamCaption})}
+
+
+
+Initialize player tokens with starting positions. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em player} & Pointer to the player. \\
+\hline
+{\em player\+\_\+index} & Index of the player (0 for player 1, 1 for player 2). \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_pyramid_u_i_aae092bf966d956ea397d7fad5a881bb6}\index{PyramidUI@{PyramidUI}!set\_pyramid\_board@{set\_pyramid\_board}}
+\index{set\_pyramid\_board@{set\_pyramid\_board}!PyramidUI@{PyramidUI}}
+\doxysubsubsection{\texorpdfstring{set\_pyramid\_board()}{set\_pyramid\_board()}}
+{\footnotesize\ttfamily \label{class_pyramid_u_i_aae092bf966d956ea397d7fad5a881bb6} 
+void Pyramid\+UI\+::set\+\_\+pyramid\+\_\+board (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_pyramid_board}{Pyramid\+Board}} \texorpdfstring{$\ast$}{*}}]{board}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Sets the pyramid board pointer for custom display. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em board} & Pointer to the \doxylink{class_pyramid_board}{Pyramid\+Board} instance. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_pyramid_u_i_aca69ae8761b9076cc6ece0171ff9bf5c}\index{PyramidUI@{PyramidUI}!setup\_players@{setup\_players}}
+\index{setup\_players@{setup\_players}!PyramidUI@{PyramidUI}}
+\doxysubsubsection{\texorpdfstring{setup\_players()}{setup\_players()}}
+{\footnotesize\ttfamily \label{class_pyramid_u_i_aca69ae8761b9076cc6ece0171ff9bf5c} 
+\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*} Pyramid\+UI\+::setup\+\_\+players (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Sets up two players for the Pyramid Tic-\/\+Tac-\/\+Toe game. 
+
+\begin{DoxyReturn}{Returns}
+Array of two \doxylink{class_player}{Player$<$char$>$} pointers for the two players. 
+\end{DoxyReturn}
+
+
+Reimplemented from \mbox{\hyperlink{class_u_i_a6966a040c995b2292e5edddaa94f889a}{UI$<$ char $>$}}.
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+include/Four-\/individual-\/games-\/part2.\+h\item 
+src/Four-\/individual-\/games-\/part2.\+cpp\end{DoxyCompactItemize}

@@ -1,0 +1,367 @@
+\doxysection{Ultimate\+\_\+\+Board Class Reference}
+\hypertarget{class_ultimate___board}{}\label{class_ultimate___board}\index{Ultimate\_Board@{Ultimate\_Board}}
+
+
+Manages the Ultimate Tic-\/\+Tac-\/\+Toe game board.  
+
+
+
+
+{\ttfamily \#include $<$group\+\_\+games\+\_\+bonus.\+h$>$}
+
+Inheritance diagram for Ultimate\+\_\+\+Board\+:\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=2.000000cm]{class_ultimate___board}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_ultimate___board_a7217969045637563ae6d47d492a31fa9}{Ultimate\+\_\+\+Board}} ()
+\begin{DoxyCompactList}\small\item\em Default constructor for \doxylink{class_ultimate___board}{Ultimate\+\_\+\+Board}. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_ultimate___board_a9339ec67859e01c726adf55a8a77db72}{update\+\_\+board}} (\mbox{\hyperlink{class_move}{Move}}$<$ char $>$ \texorpdfstring{$\ast$}{*}move) override
+\begin{DoxyCompactList}\small\item\em Updates board with a new move. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_ultimate___board_a34b9605914ffff40dde2acb0be08f857}{is\+\_\+win}} (\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*}player) override
+\begin{DoxyCompactList}\small\item\em Checks if player has won the game. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_ultimate___board_af6444940093ff5b9ce1d9bbe73350248}{is\+\_\+lose}} (\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*}player) override
+\begin{DoxyCompactList}\small\item\em Checks if player has lost. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_ultimate___board_a5737c7a2126711b10d5996eb07644fb1}{is\+\_\+draw}} (\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*}player) override
+\begin{DoxyCompactList}\small\item\em Checks if game ended in a draw. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_ultimate___board_adb5f3ecf194dae9f85a680f384422151}{game\+\_\+is\+\_\+over}} (\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*}player) override
+\begin{DoxyCompactList}\small\item\em Checks if game has ended. \end{DoxyCompactList}\item 
+char \mbox{\hyperlink{class_ultimate___board_a8a768ca236190b403528e1515b9844ad}{get\+\_\+big\+\_\+board\+\_\+status}} (int idx) const
+\begin{DoxyCompactList}\small\item\em Gets status of a small board. \end{DoxyCompactList}\item 
+char \mbox{\hyperlink{class_ultimate___board_a0af2e128277c89cb9e6180758ee029ea}{get\+\_\+small\+\_\+cell}} (int board\+\_\+idx, int row, int col) const
+\begin{DoxyCompactList}\small\item\em Gets content of a specific cell in a small board. \end{DoxyCompactList}\item 
+vector$<$ pair$<$ int, int $>$ $>$ \mbox{\hyperlink{class_ultimate___board_a0f83d09ace63b6aebe2b96515765ad97}{get\+\_\+valid\+\_\+moves}} () const
+\begin{DoxyCompactList}\small\item\em Gets all valid moves currently available. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{class_board}{Board$<$ char $>$}}}
+\begin{DoxyCompactItemize}
+\item 
+{\bfseries Board} (int \mbox{\hyperlink{class_board_a948d978e3b5fc460559b588f5dee9572}{rows}}, int \mbox{\hyperlink{class_board_afaf8842d9d52ac724e8c2f5642ecafc7}{columns}})
+\begin{DoxyCompactList}\small\item\em Construct a board with given dimensions. \end{DoxyCompactList}\item 
+virtual {\bfseries \texorpdfstring{$\sim$}{\string~}\+Board} ()
+\begin{DoxyCompactList}\small\item\em Virtual destructor. Frees allocated board memory. \end{DoxyCompactList}\item 
+vector$<$ vector$<$ char $>$ $>$ {\bfseries get\+\_\+board\+\_\+matrix} () const
+\begin{DoxyCompactList}\small\item\em Return a copy of the current board as a 2D vector. \end{DoxyCompactList}\item 
+int {\bfseries get\+\_\+rows} () const
+\begin{DoxyCompactList}\small\item\em Get number of rows. \end{DoxyCompactList}\item 
+int {\bfseries get\+\_\+columns} () const
+\begin{DoxyCompactList}\small\item\em Get number of columns. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Additional Inherited Members}
+\doxysubsection*{Protected Attributes inherited from \mbox{\hyperlink{class_board}{Board$<$ char $>$}}}
+\begin{DoxyCompactItemize}
+\item 
+int {\bfseries rows}
+\begin{DoxyCompactList}\small\item\em Number of rows. \end{DoxyCompactList}\item 
+int {\bfseries columns}
+\begin{DoxyCompactList}\small\item\em Number of columns. \end{DoxyCompactList}\item 
+vector$<$ vector$<$ char $>$ $>$ {\bfseries board}
+\begin{DoxyCompactList}\small\item\em 2D vector for the board \end{DoxyCompactList}\item 
+int {\bfseries n\+\_\+moves}
+\begin{DoxyCompactList}\small\item\em Number of moves made. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Manages the Ultimate Tic-\/\+Tac-\/\+Toe game board. 
+
+Contains 9 small 3x3 boards arranged in a 3x3 grid. Players can play in any available board, and must win 3 small boards in a row to win the entire game.
+
+Game Structure\+:
+\begin{DoxyItemize}
+\item 9 small boards (each 3x3)
+\item Big board tracks status of each small board
+\item Win condition\+: 3 small boards in a row (like regular tic-\/tac-\/toe) 
+\end{DoxyItemize}
+
+\label{doc-constructors}
+\Hypertarget{class_ultimate___board_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_ultimate___board_a7217969045637563ae6d47d492a31fa9}\index{Ultimate\_Board@{Ultimate\_Board}!Ultimate\_Board@{Ultimate\_Board}}
+\index{Ultimate\_Board@{Ultimate\_Board}!Ultimate\_Board@{Ultimate\_Board}}
+\doxysubsubsection{\texorpdfstring{Ultimate\_Board()}{Ultimate\_Board()}}
+{\footnotesize\ttfamily \label{class_ultimate___board_a7217969045637563ae6d47d492a31fa9} 
+Ultimate\+\_\+\+Board\+::\+Ultimate\+\_\+\+Board (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Default constructor for \doxylink{class_ultimate___board}{Ultimate\+\_\+\+Board}. 
+
+Constructor implementation for \doxylink{class_ultimate___board}{Ultimate\+\_\+\+Board}.
+
+Initializes\+:
+\begin{DoxyItemize}
+\item 9 small boards (3x3 each)
+\item Big board status (9 elements)
+\item All cells set to empty (\textquotesingle{} \textquotesingle{})
+\end{DoxyItemize}
+
+Initializes all data structures\+:
+\begin{DoxyItemize}
+\item Calls base \doxylink{class_board}{Board} constructor with 9x9 dimensions
+\item Creates 9 small boards (3x3 each)
+\item Initializes big board status (9 elements)
+\item Sets all cells to empty 
+\end{DoxyItemize}
+
+\label{doc-func-members}
+\Hypertarget{class_ultimate___board_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_ultimate___board_adb5f3ecf194dae9f85a680f384422151}\index{Ultimate\_Board@{Ultimate\_Board}!game\_is\_over@{game\_is\_over}}
+\index{game\_is\_over@{game\_is\_over}!Ultimate\_Board@{Ultimate\_Board}}
+\doxysubsubsection{\texorpdfstring{game\_is\_over()}{game\_is\_over()}}
+{\footnotesize\ttfamily \label{class_ultimate___board_adb5f3ecf194dae9f85a680f384422151} 
+bool Ultimate\+\_\+\+Board\+::game\+\_\+is\+\_\+over (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*}}]{player}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Checks if game has ended. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em player} & Pointer to \doxylink{class_player}{Player} object \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if game is won or drawn
+\end{DoxyReturn}
+
+\begin{DoxyParams}{Parameters}
+{\em player} & Pointer to \doxylink{class_player}{Player} object \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if game won or drawn 
+\end{DoxyReturn}
+
+
+Implements \mbox{\hyperlink{class_board_ae0e4575ec3cc4b6eb9f367ffb2beed13}{Board$<$ char $>$}}.
+
+\Hypertarget{class_ultimate___board_a8a768ca236190b403528e1515b9844ad}\index{Ultimate\_Board@{Ultimate\_Board}!get\_big\_board\_status@{get\_big\_board\_status}}
+\index{get\_big\_board\_status@{get\_big\_board\_status}!Ultimate\_Board@{Ultimate\_Board}}
+\doxysubsubsection{\texorpdfstring{get\_big\_board\_status()}{get\_big\_board\_status()}}
+{\footnotesize\ttfamily \label{class_ultimate___board_a8a768ca236190b403528e1515b9844ad} 
+char Ultimate\+\_\+\+Board\+::get\+\_\+big\+\_\+board\+\_\+status (\begin{DoxyParamCaption}\item[{int}]{idx}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Gets status of a small board. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em idx} & \doxylink{class_board}{Board} index (0-\/8) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Status character\+: \textquotesingle{} \textquotesingle{}, \textquotesingle{}X\textquotesingle{}, \textquotesingle{}O\textquotesingle{}, or \textquotesingle{}D\textquotesingle{} 
+\end{DoxyReturn}
+\Hypertarget{class_ultimate___board_a0af2e128277c89cb9e6180758ee029ea}\index{Ultimate\_Board@{Ultimate\_Board}!get\_small\_cell@{get\_small\_cell}}
+\index{get\_small\_cell@{get\_small\_cell}!Ultimate\_Board@{Ultimate\_Board}}
+\doxysubsubsection{\texorpdfstring{get\_small\_cell()}{get\_small\_cell()}}
+{\footnotesize\ttfamily \label{class_ultimate___board_a0af2e128277c89cb9e6180758ee029ea} 
+char Ultimate\+\_\+\+Board\+::get\+\_\+small\+\_\+cell (\begin{DoxyParamCaption}\item[{int}]{board\+\_\+idx}{, }\item[{int}]{row}{, }\item[{int}]{col}{}\end{DoxyParamCaption}) const}
+
+
+
+Gets content of a specific cell in a small board. 
+
+Gets content of specific cell in a small board.
+
+
+\begin{DoxyParams}{Parameters}
+{\em board\+\_\+idx} & Small board index (0-\/8) \\
+\hline
+{\em row} & Row within small board (0-\/2) \\
+\hline
+{\em col} & Column within small board (0-\/2) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Character at that position (\textquotesingle{} \textquotesingle{}, \textquotesingle{}X\textquotesingle{}, or \textquotesingle{}O\textquotesingle{})
+\end{DoxyReturn}
+
+\begin{DoxyParams}{Parameters}
+{\em board\+\_\+idx} & Index of small board (0-\/8) \\
+\hline
+{\em row} & Row within board (0-\/2) \\
+\hline
+{\em col} & Column within board (0-\/2) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Character at position, or \textquotesingle{} \textquotesingle{} if invalid coordinates 
+\end{DoxyReturn}
+\Hypertarget{class_ultimate___board_a0f83d09ace63b6aebe2b96515765ad97}\index{Ultimate\_Board@{Ultimate\_Board}!get\_valid\_moves@{get\_valid\_moves}}
+\index{get\_valid\_moves@{get\_valid\_moves}!Ultimate\_Board@{Ultimate\_Board}}
+\doxysubsubsection{\texorpdfstring{get\_valid\_moves()}{get\_valid\_moves()}}
+{\footnotesize\ttfamily \label{class_ultimate___board_a0f83d09ace63b6aebe2b96515765ad97} 
+vector$<$ pair$<$ int, int $>$ $>$ Ultimate\+\_\+\+Board\+::get\+\_\+valid\+\_\+moves (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Gets all valid moves currently available. 
+
+Gets all currently valid moves.
+
+\begin{DoxyReturn}{Returns}
+Vector of (board\+\_\+idx, cell\+\_\+idx) pairs
+\end{DoxyReturn}
+Only includes moves in\+:
+\begin{DoxyItemize}
+\item Small boards that are not finished
+\item Empty cells within those boards
+\end{DoxyItemize}
+
+\begin{DoxyReturn}{Returns}
+Vector of (board\+\_\+idx, cell\+\_\+idx) pairs
+\end{DoxyReturn}
+Iterates through all non-\/finished boards and finds empty cells. Used primarily by computer player AI. \Hypertarget{class_ultimate___board_a5737c7a2126711b10d5996eb07644fb1}\index{Ultimate\_Board@{Ultimate\_Board}!is\_draw@{is\_draw}}
+\index{is\_draw@{is\_draw}!Ultimate\_Board@{Ultimate\_Board}}
+\doxysubsubsection{\texorpdfstring{is\_draw()}{is\_draw()}}
+{\footnotesize\ttfamily \label{class_ultimate___board_a5737c7a2126711b10d5996eb07644fb1} 
+bool Ultimate\+\_\+\+Board\+::is\+\_\+draw (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*}}]{player}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Checks if game ended in a draw. 
+
+Checks if game is a draw.
+
+
+\begin{DoxyParams}{Parameters}
+{\em player} & Pointer to \doxylink{class_player}{Player} object \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if all boards finished but no winner
+\end{DoxyReturn}
+
+\begin{DoxyParams}{Parameters}
+{\em player} & Pointer to \doxylink{class_player}{Player} object \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if all boards finished but no winner
+\end{DoxyReturn}
+Draw occurs when\+:
+\begin{DoxyItemize}
+\item No player won the big board
+\item All 9 small boards are finished 
+\end{DoxyItemize}
+
+Implements \mbox{\hyperlink{class_board_a8dbe2a243881986f3e53b45799d377fc}{Board$<$ char $>$}}.
+
+\Hypertarget{class_ultimate___board_af6444940093ff5b9ce1d9bbe73350248}\index{Ultimate\_Board@{Ultimate\_Board}!is\_lose@{is\_lose}}
+\index{is\_lose@{is\_lose}!Ultimate\_Board@{Ultimate\_Board}}
+\doxysubsubsection{\texorpdfstring{is\_lose()}{is\_lose()}}
+{\footnotesize\ttfamily \label{class_ultimate___board_af6444940093ff5b9ce1d9bbe73350248} 
+bool Ultimate\+\_\+\+Board\+::is\+\_\+lose (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*}}]{player}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Checks if player has lost. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em player} & Pointer to \doxylink{class_player}{Player} object \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Always returns false (no lose condition) 
+\end{DoxyReturn}
+
+
+Implements \mbox{\hyperlink{class_board_a207d5f6feb77f81c51d1462f0245890d}{Board$<$ char $>$}}.
+
+\Hypertarget{class_ultimate___board_a34b9605914ffff40dde2acb0be08f857}\index{Ultimate\_Board@{Ultimate\_Board}!is\_win@{is\_win}}
+\index{is\_win@{is\_win}!Ultimate\_Board@{Ultimate\_Board}}
+\doxysubsubsection{\texorpdfstring{is\_win()}{is\_win()}}
+{\footnotesize\ttfamily \label{class_ultimate___board_a34b9605914ffff40dde2acb0be08f857} 
+bool Ultimate\+\_\+\+Board\+::is\+\_\+win (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_player}{Player}}$<$ char $>$ \texorpdfstring{$\ast$}{*}}]{player}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Checks if player has won the game. 
+
+Checks if player won the game.
+
+
+\begin{DoxyParams}{Parameters}
+{\em player} & Pointer to \doxylink{class_player}{Player} object \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if player won 3 small boards in a row 
+\end{DoxyReturn}
+
+
+Implements \mbox{\hyperlink{class_board_ab316fe3e79677b4617fc3d90d6c48f33}{Board$<$ char $>$}}.
+
+\Hypertarget{class_ultimate___board_a9339ec67859e01c726adf55a8a77db72}\index{Ultimate\_Board@{Ultimate\_Board}!update\_board@{update\_board}}
+\index{update\_board@{update\_board}!Ultimate\_Board@{Ultimate\_Board}}
+\doxysubsubsection{\texorpdfstring{update\_board()}{update\_board()}}
+{\footnotesize\ttfamily \label{class_ultimate___board_a9339ec67859e01c726adf55a8a77db72} 
+bool Ultimate\+\_\+\+Board\+::update\+\_\+board (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_move}{Move}}$<$ char $>$ \texorpdfstring{$\ast$}{*}}]{move}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Updates board with a new move. 
+
+Updates board with player\textquotesingle{}s move.
+
+
+\begin{DoxyParams}{Parameters}
+{\em move} & Pointer to \doxylink{class_move}{Move} object containing board\+\_\+idx and cell\+\_\+idx \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if move valid and applied, false otherwise
+\end{DoxyReturn}
+\doxylink{class_move}{Move} validation\+:
+\begin{DoxyItemize}
+\item board\+\_\+idx must be 0-\/8
+\item cell\+\_\+idx must be 0-\/8
+\item Target small board must not be finished
+\item Target cell must be empty
+\end{DoxyItemize}
+
+\doxylink{class_move}{Move} format\+:
+\begin{DoxyItemize}
+\item x = board\+\_\+idx (which small board)
+\item y = cell\+\_\+idx (which cell in that board, 0-\/8)
+\end{DoxyItemize}
+
+
+\begin{DoxyParams}{Parameters}
+{\em move} & Pointer to \doxylink{class_move}{Move} with x=board\+\_\+idx, y=cell\+\_\+idx \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if move valid and applied, false otherwise
+\end{DoxyReturn}
+Validation steps\+:
+\begin{DoxyEnumerate}
+\item Check bounds (board 0-\/8, cell 0-\/8)
+\item Convert cell\+\_\+idx to (row, col) in small board
+\item Check if small board is finished
+\item Check if cell is empty
+\item Apply move and update statuses
+\end{DoxyEnumerate}
+
+Cell index to (row, col) conversion\+: 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{row\ =\ cell\_idx\ /\ 3}
+\DoxyCodeLine{col\ =\ cell\_idx\ \%\ 3}
+
+\end{DoxyCode}
+ 
+
+Implements \mbox{\hyperlink{class_board_a93d9dec601dda58b7e206ccb47633e57}{Board$<$ char $>$}}.
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+include/\mbox{\hyperlink{group__games__bonus_8h}{group\+\_\+games\+\_\+bonus.\+h}}\item 
+src/group\+\_\+games\+\_\+bonus.\+cpp\end{DoxyCompactItemize}
